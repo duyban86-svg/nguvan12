@@ -1,0 +1,2400 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="sso-bridge.js"></script>
+  <title>HỆ THỐNG ÔN TẬP & ĐÁNH GIÁ NĂNG LỰC NGỮ VĂN 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #831843;
+      --primary-dark: #500724;
+      --primary-light: #fdf2f8;
+      --secondary: #0f766e;
+      --secondary-light: #f0fdfa;
+      --accent: #d97706;
+      --accent-light: #fffbeb;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+      --shadow-hover: 0 20px 30px -10px rgba(131, 24, 67, 0.15), 0 10px 15px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #fff1f2 0%, #f8fafc 40%, #f0fdfa 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 18px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1px solid #fbcfe8;
+      box-shadow: 0 2px 6px rgba(131, 24, 67, 0.08);
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 820px;
+      margin: 0 auto 16px;
+      line-height: 1.55;
+    }
+
+    /* QUICK PILL STATS */
+    .quick-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .stat-pill {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    /* MAIN 3-PART TABS (MATCHING MINDMAP) */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 28px;
+    }
+
+    .nav-tab {
+      padding: 13px 10px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      text-align: center;
+      line-height: 1.35;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .nav-tab.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-weight: 900;
+    }
+
+    .nav-tab:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text);
+    }
+
+    /* TAB PANELS */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTION TITLES & SUB-HEADINGS */
+    .sub-section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 24px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    /* GRID CARDS */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: #cbd5e1;
+    }
+
+    .app-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    .app-card.featured::before {
+      height: 6px;
+      background: linear-gradient(90deg, #e11d48, #f59e0b);
+    }
+
+    .card-top {
+      margin-bottom: 16px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tag-p1 { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .tag-p2 { background: #fdf2f8; color: #9d174d; border: 1px solid #fbcfe8; }
+    .tag-p3 { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .tag-ready { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .tag-soon { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .card-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .card-features {
+      list-style: none;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      color: #475569;
+    }
+    .card-features li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    /* BUTTONS */
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 8px rgba(131, 24, 67, 0.2);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-disabled {
+      background: #f8fafc;
+      color: #94a3b8;
+      border: 1px solid #e2e8f0;
+      cursor: not-allowed;
+    }
+
+    /* PEDAGOGICAL BANNER */
+    .info-banner {
+      background: white;
+      border-left: 4px solid var(--secondary);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #334155;
+    }
+    .info-banner strong { color: var(--secondary); }
+
+    /* MODAL POPUP */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-width: 680px;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 1.45rem; }
+      .grid-container { grid-template-columns: 1fr; }
+      .nav-tabs {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 6px;
+      }
+      .nav-tab {
+        width: 100%;
+        min-width: 0;
+        font-size: 0.9rem;
+        padding: 12px 14px;
+        justify-content: flex-start;
+        text-align: left;
+      }
+      .quick-stats {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .stat-pill {
+        justify-content: center;
+      }
+    }
+  
+    .modal-content.wide-modal { max-width: 960px !important; width: 95% !important; }
+  
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="badge-header">
+      <span>✨</span> CHƯƠNG TRÌNH GDPT 2018 & ĐỊNH HƯỚNG THI TỐT NGHIỆP 2025
+    </div>
+    <h1>HỆ THỐNG ÔN TẬP & ĐÁNH GIÁ NĂNG LỰC NGỮ VĂN 12</h1>
+    <p class="subtitle">
+      Hệ sinh thái học tập 3 Tầng: <strong>Bài học chính khóa SGK</strong> ➔ <strong>Chuyên đề Ôn thi Tốt nghiệp (6 Thể loại & Rèn Viết)</strong> ➔ <strong>Phòng Thi thử Tự luận (Ngữ liệu mở rộng)</strong>.
+    </p>
+
+    
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;">
+      <div class="quick-stats" style="margin-bottom:0;">
+        <div class="stat-pill" id="live-status-pill">🟢 <strong>Trực tuyến:</strong> Đang đồng bộ Google Sheets</div>
+        <div class="stat-pill">📚 <strong>Phần 1:</strong> 9 Bài SGK</div>
+        <div class="stat-pill">🏛️ <strong>Phần 2:</strong> 6 Thể loại</div>
+        <div class="stat-pill">🎯 <strong>Phần 3:</strong> Thi thử Tự luận</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline" id="btn-refresh-status" style="padding:8px 16px; font-size:0.85rem; font-weight:700; border:1.5px solid #0d9488; color:#0f766e; background:#f0fdfa; display:inline-flex; align-items:center; gap:6px; cursor:pointer;" onclick="checkAllRemoteStatus(true)">
+          🔄 Kiểm tra tình trạng
+        </button>
+        <button class="btn btn-outline" style="padding:8px 16px; font-size:0.85rem; font-weight:700; border:1.5px solid #831843; color:#831843; background:#fdf2f8; display:inline-flex; align-items:center; gap:6px; cursor:pointer;" onclick="openFeedbackModal()">
+          💬 Báo cáo sai sót / Góp ý
+        </button>
+      </div>
+    </div>
+
+    <!-- GOOGLE AUTH BRIDGE BAR (LIÊN KẾT VỚI SO-DIEM-12) -->
+    <div id="auth-bridge-bar" style="margin: 16px 0; padding: 12px 16px; border-radius: 14px; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #fff; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid rgba(99, 102, 241, 0.3);">
+      <div id="auth-bridge-info" style="display: flex; align-items: center; gap: 12px; font-size: 0.88rem;"></div>
+      <div id="auth-bridge-actions" style="display: flex; align-items: center; gap: 8px;"></div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS (MATCHING MINDMAP 3 PARTS) -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('p1')">
+      <span>📚</span> PHẦN 1: BÀI HỌC SGK
+    </button>
+    <button class="nav-tab" onclick="switchTab('p2')">
+      <span>🏛️</span> PHẦN 2: ÔN THI TỐT NGHIỆP
+    </button>
+    <button class="nav-tab" onclick="switchTab('p3')">
+      <span>🎯</span> PHẦN 3: THI THỬ (TỰ LUẬN)
+    </button>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TAB 1: PHẦN 1 - BÀI HỌC CHÍNH KHÓA SGK     -->
+  <!-- ========================================== -->
+  <div id="tab-p1" class="tab-panel active">
+    
+    <div class="info-banner">
+      <strong>📘 PHẦN 1: BÀI HỌC CHÍNH KHÓA (TIẾN TRÌNH TRÊN LỚP):</strong> Giúp học sinh hệ thống hóa <strong>Tóm tắt nội dung chính</strong> từng bài và thực hiện <strong>Bộ câu hỏi Tự đánh giá</strong> gồm: Trắc nghiệm 4 lựa chọn, Đúng/Sai, Điền khuyết (Menu thả xuống).
+    </div>
+
+    <div class="grid-container">
+
+      <!-- BÀI 1 -->
+      <div class="app-card featured" id="card-bai1">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="tag tag-p1">Học kì I • Bài 1</span>
+            <span class="tag tag-ready" id="tag-bai1">Đã mở đề</span>
+          </div>
+          <h2 class="card-title">Bài 1: Khả năng lớn lao của tiểu thuyết</h2>
+          <p class="card-meta">Văn bản: <em>"Xuân Tóc Đỏ cứu quốc"</em> (Vũ Trọng Phụng) & <em>"Mùa lá rụng trong vườn"</em> (Ma Văn Kháng). Thực hành TV: Nói mỉa, nghịch ngữ.</p>
+          <ul class="card-features">
+            <li>✓ Kiến thức cốt lõi: Tư duy đời tư cá nhân, không gian - thời gian tâm lý, tính đa thanh</li>
+            <li>✓ Tự đánh giá (40 phút): 30 câu hỏi TN (6.0đ) + Đoạn văn Tự luận 200 chữ (4.0đ)</li>
+          </ul>
+        </div>
+        <div class="card-actions" id="actions-bai1">
+          <a href="P1_BAI_1_TIEU_THUYET.html" class="btn btn-primary">🎯 Tự Đánh Giá</a>
+          <button onclick="openPromptModal('kienthuc_bai1')" class="btn btn-secondary">📖 Tóm tắt nội dung chính</button>
+        </div>
+      </div>
+
+      <!-- BÀI 2 -->
+      <div class="app-card featured" id="card-bai2">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="tag tag-p1">Học kì I • Bài 2</span>
+            <span class="tag tag-ready" id="tag-bai2">Đã mở đề</span>
+          </div>
+          <h2 class="card-title">Bài 2: Những thế giới thơ</h2>
+          <p class="card-meta">Văn bản: <em>"Cảm hoài"</em> (Đặng Dung), <em>"Tây Tiến"</em> (Quang Dũng), <em>"Đàn ghi ta của Lor-ca"</em> (Thanh Thảo), <em>"Bài thơ số 28"</em> (R. Tagore). Thực hành TV: Ẩn dụ đồng cảm giác, biểu tượng, nhạc tính.</p>
+          <ul class="card-features">
+            <li>✓ Kiến thức cốt lõi: Phong cách Cổ điển, Lãng mạn, Tượng trưng - Siêu thực, cấu tứ, biểu tượng đa nghĩa</li>
+            <li>✓ Tự đánh giá (40 phút): 30 câu hỏi TN (6.0đ) + Đoạn văn Tự luận 200 chữ (4.0đ)</li>
+          </ul>
+        </div>
+        <div class="card-actions" id="actions-bai2">
+          <a href="P1_BAI_2_THE_GIOI_THO.html" class="btn btn-primary">🎯 Tự Đánh Giá</a>
+          <button onclick="openPromptModal('kienthuc_bai2')" class="btn btn-secondary">📖 Tóm tắt nội dung chính</button>
+        </div>
+      </div>
+
+      <!-- BÀI 3 -->
+      <div class="app-card" id="card-bai3">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="tag tag-p1">Học kì I • Bài 3</span>
+            <span class="tag tag-soon" id="tag-bai3">Sắp mở</span>
+          </div>
+          <h2 class="card-title">Bài 3: Lập luận trong văn bản nghị luận</h2>
+          <p class="card-meta">Văn bản: <em>Nhìn về vốn văn hóa dân tộc</em> (Trần Đình Hượu) & <em>Bản hòa âm ngôn từ</em> (Chu Văn Sơn).</p>
+          <ul class="card-features">
+            <li>✓ Kiến thức: Luận đề, luận điểm, lí lẽ, dẫn chứng và nghệ thuật lập luận</li>
+            <li>✓ Tự đánh giá: Trắc nghiệm nhận diện phép lập luận và liên kết</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button>
+          <button onclick="openPromptModal('kienthuc_bai3')" class="btn btn-secondary">📖 Tóm tắt nội dung chính</button>
+        </div>
+      </div>
+
+      <!-- BÀI 4 -->
+      <div class="app-card" id="card-bai4">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p1">Học kì I • Bài 4</span><span class="tag tag-soon">Sắp mở</span></div>
+          <h2 class="card-title">Bài 4: Yếu tố kì ảo trong truyện kể</h2>
+          <p class="card-meta">Văn bản: <em>Chuyện chức Phán sự đền Tản Viên</em> (Nguyễn Dữ) & <em>Muối của rừng</em> (Nguyễn Huy Thiệp).</p>
+        </div>
+        <div class="card-actions"><button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button></div>
+      </div>
+
+      <!-- BÀI 5 -->
+      <div class="app-card" id="card-bai5">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p1">Học kì I • Bài 5</span><span class="tag tag-soon">Sắp mở</span></div>
+          <h2 class="card-title">Bài 5: Tiếng cười của hài kịch</h2>
+          <p class="card-meta">Văn bản: <em>Quan thanh tra</em> (N. Gogol) & <em>Hồn Trương Ba, da hàng thịt</em> (Lưu Quang Vũ).</p>
+        </div>
+        <div class="card-actions"><button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button></div>
+      </div>
+
+      <!-- BÀI 6 -->
+      <div class="app-card" id="card-bai6">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p1">Học kì II • Bài 6</span><span class="tag tag-soon">Sắp mở</span></div>
+          <h2 class="card-title">Bài 6: Hồ Chí Minh – "Văn hóa soi đường"</h2>
+          <p class="card-meta">Văn bản: <em>Tuyên ngôn Độc lập</em>, Thơ chữ Hán Hồ Chí Minh.</p>
+        </div>
+        <div class="card-actions"><button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button></div>
+      </div>
+
+      <!-- BÀI 7 -->
+      <div class="app-card" id="card-bai7">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p1">Học kì II • Bài 7</span><span class="tag tag-soon">Sắp mở</span></div>
+          <h2 class="card-title">Bài 7: Sự thật trong tác phẩm kí</h2>
+          <p class="card-meta">Văn bản: <em>Cơm thầy cơm cô</em> (Vũ Trọng Phụng) & <em>Nhật kí Đặng Thùy Trâm</em>.</p>
+        </div>
+        <div class="card-actions"><button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button></div>
+      </div>
+
+      <!-- BÀI 8 -->
+      <div class="app-card" id="card-bai8">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p1">Học kì II • Bài 8</span><span class="tag tag-soon">Sắp mở</span></div>
+          <h2 class="card-title">Bài 8: Dữ liệu trong văn bản thông tin</h2>
+          <p class="card-meta">Văn bản: <em>Nghệ thuật bẫy chim</em>, Infographic Trí tuệ nhân tạo (AI).</p>
+        </div>
+        <div class="card-actions"><button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button></div>
+      </div>
+
+      <!-- BÀI 9 -->
+      <div class="app-card" id="card-bai9">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p1">Học kì II • Bài 9</span><span class="tag tag-soon">Sắp mở</span></div>
+          <h2 class="card-title">Bài 9: Văn học và Cuộc đời (Tổng kết)</h2>
+          <p class="card-meta">Tổng kết tiến trình văn học, phương pháp tiếp nhận và trải nghiệm đọc.</p>
+        </div>
+        <div class="card-actions"><button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TAB 2: PHẦN 2 - ÔN THI TỐT NGHIỆP         -->
+  <!-- ========================================== -->
+  <div id="tab-p2" class="tab-panel">
+    
+    <div class="info-banner">
+      <strong>🏛️ PHẦN 2: CHUYÊN ĐỀ ÔN THI TỐT NGHIỆP (THỂ LOẠI & KỸ NĂNG VIẾT):</strong> Gồm 2 nhánh chiến lược: <strong>A. Tri thức 6 Thể loại</strong> (Tóm tắt nội dung chính & Tự đánh giá) + <strong>B. Rèn Kỹ năng Viết</strong> (Viết đoạn 200 chữ & Viết bài 600 chữ).
+    </div>
+
+    <!-- NHÁNH A: 6 THỂ LOẠI -->
+    <h3 class="sub-section-title"><span>🅰️</span> A. TRI THỨC THỂ LOẠI & TỰ ĐÁNH GIÁ</h3>
+    
+    <div class="grid-container">
+
+      <!-- 1. THƠ -->
+      <div class="app-card featured" id="card-p2-tho">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="tag tag-p2">Thể loại: Thơ</span>
+            <span class="tag tag-ready" id="tag-p2-tho">Đã mở đề</span>
+          </div>
+          <h3 class="card-title">1. Chuyên đề Thể loại Thơ</h3>
+          <p class="card-meta">Ngữ liệu 3 bộ SGK: <em>"Cảm hoài"</em>, <em>"Thu hứng"</em>, <em>"Tây Tiến"</em>, <em>"Đàn ghi ta của Lor-ca"</em>, <em>"Bài thơ số 28"</em>.</p>
+          <ul class="card-features">
+            <li>✓ Tri thức thể loại: Chủ thể trữ tình, cấu tứ, hình ảnh & biểu tượng, tương giao cảm giác, nhạc cảm Bằng - Trắc</li>
+            <li>✓ Tự đánh giá: 30 câu hỏi tư duy cao cấp (Trắc nghiệm, Đúng/Sai, Menu thả xuống) + Viết đoạn 200 chữ</li>
+          </ul>
+        </div>
+        <div class="card-actions" id="actions-p2-tho">
+          <a href="P2_THE_LOAI_THO.html" class="btn btn-primary">🎯 Tự Đánh Giá</a>
+          <button onclick="openPromptModal('trithuc_tho')" class="btn btn-secondary">📖 Đặc trưng thể loại</button>
+        </div>
+      </div>
+
+      <!-- 2. TRUYỆN -->
+      <div class="app-card featured" id="card-p2-truyen">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="tag tag-p2">Thể loại: Truyện</span>
+            <span class="tag tag-ready" id="tag-p2-truyen">Đã mở đề</span>
+          </div>
+          <h3 class="card-title">2. Chuyên đề Truyện & Tiểu thuyết</h3>
+          <p class="card-meta">Ngữ liệu 3 bộ SGK: <em>"Số đỏ"</em>, <em>"Mùa lá rụng trong vườn"</em>, <em>"Muối của rừng"</em>, <em>"Chuyện chức Phán sự đền Tản Viên"</em>, <em>"Lão Hạc"</em>, <em>"Hai đứa trẻ"</em>.</p>
+          <ul class="card-features">
+            <li>✓ Tri thức thể loại: Khái niệm, cốt truyện, nhân vật ước lệ, điểm nhìn toàn tri/hạn tri, lời nửa trực tiếp, 4 loại tình huống</li>
+            <li>✓ Tự đánh giá: 30 câu hỏi tư duy cao cấp (Trắc nghiệm, Đúng/Sai, Menu thả xuống)</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a href="P2_THE_LOAI_TRUYEN.html" class="btn btn-primary">🎯 Tự Đánh Giá</a>
+          <button onclick="openPromptModal('trithuc_truyen')" class="btn btn-secondary">📖 Đặc trưng thể loại</button>
+        </div>
+      </div>
+
+      <!-- 3. NGHỊ LUẬN -->
+      <div class="app-card" id="card-p2-nghiluan">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p2">Văn bản Nghị luận</span><span class="tag tag-soon">Chờ cập nhật</span></div>
+          <h3 class="card-title">3. Chuyên đề Văn bản Nghị luận</h3>
+          <p class="card-meta">Ngữ liệu: <em>"Nhìn về vốn văn hóa dân tộc"</em>, <em>"Bản hòa âm ngôn từ trong Tiếng thu"</em>, <em>"Tuyên ngôn Độc lập"</em>.</p>
+          <ul class="card-features">
+            <li>✓ Tri thức: Luận đề, luận điểm, lí lẽ, bằng chứng, nghệ thuật lập luận</li>
+            <li>✓ Tự đánh giá: Kiểm tra tư duy phản biện & logic lập luận</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button>
+          <button onclick="openPromptModal('trithuc_nghiluan')" class="btn btn-secondary">📖 Tóm tắt nội dung chính</button>
+        </div>
+      </div>
+
+      <!-- 4. THÔNG TIN -->
+      <div class="app-card" id="card-p2-thongtin">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p2">VB Thông tin</span><span class="tag tag-soon">Sắp mở</span></div>
+          <h3 class="card-title">4. Chuyên đề Văn bản Thông tin</h3>
+          <p class="card-meta">Đặc trưng: Ý tưởng chính, dữ liệu số liệu, Infographic, phương tiện phi ngôn ngữ.</p>
+        </div>
+        <div class="card-actions"><button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button></div>
+      </div>
+
+      <!-- 5. KÍ -->
+      <div class="app-card" id="card-p2-ki">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p2">Thể loại: Kí</span><span class="tag tag-soon">Sắp mở</span></div>
+          <h3 class="card-title">5. Chuyên đề Tác phẩm Kí</h3>
+          <p class="card-meta">Đặc trưng: Tính xác thực của sự kiện, sự kết hợp tự sự - trữ tình, cái tôi tác giả.</p>
+        </div>
+        <div class="card-actions"><button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button></div>
+      </div>
+
+      <!-- 6. KỊCH -->
+      <div class="app-card" id="card-p2-kich">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p2">Thể loại: Kịch</span><span class="tag tag-soon">Sắp mở</span></div>
+          <h3 class="card-title">6. Chuyên đề Hài kịch & Bi kịch</h3>
+          <p class="card-meta">Đặc trưng: Xung đột kịch, hành động kịch, đối thoại, độc thoại và triết lí nhân sinh.</p>
+        </div>
+        <div class="card-actions"><button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button></div>
+      </div>
+
+    </div>
+
+    <!-- NHÁNH B: RÈN VIẾT NGHỊ LUẬN -->
+    <h3 class="sub-section-title"><span>🅱️</span> B. RÈN KỸ NĂNG VIẾT NGHỊ LUẬN (ĐOẠN 200C & BÀI 600C)</h3>
+
+    <div class="grid-container">
+
+      <!-- VIẾT ĐOẠN -->
+      <div class="app-card featured" id="card-p2-vietdoan">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p2">Kỹ năng Viết</span><span class="tag tag-ready">Đã mở đề</span></div>
+          <h3 class="card-title">B1. Rèn Viết Đoạn văn (Khoảng 200 chữ)</h3>
+          <p class="card-meta">Tập trung: Viết đoạn NLXH 200 chữ từ ngữ liệu đọc hiểu & Viết đoạn NLVH phân tích hình tượng/đặc sắc nghệ thuật.</p>
+          <ul class="card-features">
+            <li>✓ Kĩ năng: Công thức mở - thân - kết, liên kết câu, triển khai luận điểm</li>
+            <li>✓ Thực hành: Bộ đề viết đoạn bám sát 6 thể loại kèm dàn ý mẫu</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a href="P3_REN_KY_NANG_VIET.html?tab=nlvh" class="btn btn-primary">✍️ Xưởng Viết Đoạn (200 chữ)</a>
+          <button onclick="openPromptModal('viet_doan_tips')" class="btn btn-secondary">📖 Kĩ Năng & Dàn Ý</button>
+        </div>
+      </div>
+
+      <!-- VIẾT BÀI -->
+      <div class="app-card featured" id="card-p2-vietbai">
+        <div class="card-top">
+          <div class="tag-row"><span class="tag tag-p2">Kỹ năng Viết</span><span class="tag tag-ready">Đã mở đề</span></div>
+          <h3 class="card-title">B2. Rèn Viết Bài văn Nghị luận (Khoảng 600 chữ)</h3>
+          <p class="card-meta">Tập trung: Bài văn Nghị luận văn học (so sánh, đánh giá phong cách thi pháp) & Bài văn Nghị luận xã hội đa chiều.</p>
+          <ul class="card-features">
+            <li>✓ Kĩ năng: Phương pháp lập dàn ý 3 phần, cách chọn dẫn chứng xác đáng</li>
+            <li>✓ Thực hành: Bộ đề viết bài hoàn chỉnh kèm ma trận tiêu chí chấm điểm</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a href="P3_REN_KY_NANG_VIET.html?tab=nlvh" class="btn btn-primary">✍️ Xưởng Viết Bài (600 chữ)</a>
+          <button onclick="openPromptModal('viet_bai_tips')" class="btn btn-secondary">📖 Ma Trận Điểm 9.0+</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TAB 3: PHẦN 3 - PHÒNG THI THỬ TỰ LUẬN      -->
+  <!-- ========================================== -->
+  <div id="tab-p3" class="tab-panel">
+    <div class="info-banner">
+      <strong>🎯 PHẦN 3: PHÒNG THI THỬ TỐT NGHIỆP THPT (100% NGỮ LIỆU MỚI NGOÀI SGK):</strong> Mô phỏng trọn vẹn ma trận đề thi chính thức: <strong>Phần I Đọc hiểu (4.0đ)</strong> + <strong>Phần II Viết đoạn NLXH (2.0đ)</strong> + <strong>Viết bài NLVH/NLXH (4.0đ)</strong>.
+    </div>
+
+    <div class="grid-container">
+      
+      <div class="app-card">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="tag tag-p3">Đề thi thử • Đề 01</span>
+            <span class="tag tag-soon">Chờ cập nhật</span>
+          </div>
+          <h3 class="card-title">Đề Khảo sát Chất lượng Số 01: Thơ hiện đại</h3>
+          <p class="card-meta">Ngữ liệu ngoài SGK: Đoạn thơ trữ tình đương đại. Đầy đủ trắc nghiệm đọc hiểu và tự luận viết đoạn, viết bài.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-disabled" disabled>⏳ Chờ đề từ Giáo viên</button>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="tag tag-p3">Đề thi thử • Đề 02</span>
+            <span class="tag tag-soon">Chờ cập nhật</span>
+          </div>
+          <h3 class="card-title">Đề Khảo sát Chất lượng Số 02: Truyện ngắn hiện đại</h3>
+          <p class="card-meta">Ngữ liệu ngoài SGK: Truyện ngắn giai đoạn sau 1975. Phân tích tình huống truyện, nhân vật và viết đoạn văn NLXH 200 chữ.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-disabled" disabled>⏳ Chờ đề từ Giáo viên</button>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="card-top">
+          <div class="tag-row">
+            <span class="tag tag-p3">Đề thi thử • Đề 03</span>
+            <span class="tag tag-soon">Chờ cập nhật</span>
+          </div>
+          <h3 class="card-title">Đề Khảo sát Số 03: Văn bản Thông tin & Nghị luận</h3>
+          <p class="card-meta">Ngữ liệu ngoài SGK: Bài viết về Kỷ nguyên số và Trí tuệ nhân tạo. Rèn kỹ năng xử lý dữ liệu và lập luận xã hội.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-disabled" disabled>⏳ Chờ đề từ Giáo viên</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL POPUP DIALOG -->
+  <div id="generalModal" class="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>HỆ THỐNG ÔN TẬP & ĐÁNH GIÁ NĂNG LỰC NGỮ VĂN 12</strong></p>
+    <p style="margin-top: 4px;">Thiết kế chuẩn Chương trình GDPT 2018 • Điều khiển Đóng/Mở từng bài độc lập từ Google Sheets</p>
+  </footer>
+
+</div>
+
+<script>
+  function switchTab(tabId) {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+
+    event.currentTarget.classList.add('active');
+    document.getElementById('tab-' + tabId).classList.add('active');
+  }
+
+  const modalData = {
+    kienthuc_bai1: {
+      title: "📖 TÓM TẮT NỘI DUNG CHÍNH: BÀI 1 - KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT",
+      content: `
+        <div style="font-size:0.9rem; line-height:1.75; color:#1e293b; max-height:500px; overflow-y:auto; padding-right:8px;">
+          
+          <div style="background:#fdf2f8; padding:12px 16px; border-radius:10px; margin-bottom:14px; border-left:4px solid #831843;">
+            <h4 style="color:#831843; font-weight:800; margin-bottom:4px;">I. TRI THỨC NGỮ VĂN CỐT LÕI: TIỂU THUYẾT HIỆN ĐẠI</h4>
+            <p><strong>• Hệ hình tư duy đời tư:</strong> Hướng thẳng vào đời tư và số phận cá nhân, khám phá thế giới nội tâm bí mật, phức tạp, đa chiều của "con người nếm trải", khước từ sự lý tưởng hóa một chiều.</p>
+            <p><strong>• Không gian & Thời gian tâm lý:</strong> Không gian mang tính chủ quan; Thời gian nghệ thuật phá vỡ trục tuyến tính cơ học để dịch chuyển sang thời gian tâm lý, dòng ý thức (đồng hiện, hồi tưởng, nén dãn).</p>
+            <p><strong>• Điểm nhìn & Tính đa thanh:</strong> Luân chuyển linh hoạt giữa điểm nhìn bên ngoài và điểm nhìn bên trong; ngôn ngữ đa thanh là sự cọ xát, đối thoại bình đẳng giữa nhiều hệ ý thức.</p>
+            <p><strong>• Thực hành TV:</strong> <em>Nói mỉa</em> (lệch pha giữa hiển ngôn và hàm ngôn) & <em>Nghịch ngữ</em> (kết hợp từ ngữ tương phản đối chọi để bộc lộ bản chất đời sống).</p>
+          </div>
+
+          <div style="background:#f8fafc; padding:12px 16px; border-radius:10px; margin-bottom:14px; border:1px solid #e2e8f0;">
+            <h4 style="color:#831843; font-weight:800; margin-bottom:6px;">II. VĂN BẢN 1: "XUÂN TÓC ĐỎ CỨU QUỐC" (VŨ TRỌNG PHỤNG - SỐ ĐỎ)</h4>
+            <p><strong>1. Tình huống trào phúng phi lý & kịch tính:</strong></p>
+            <ul style="margin-left:20px; margin-bottom:6px;">
+              <li>Trận đấu quần vợt ngoại giao giữa Xuân Tóc Đỏ và quán quân Xiêm La. Xuân đánh áp đảo khiến vua Xiêm thịnh nộ đe dọa chiến tranh.</li>
+              <li>Giới cầm quyền thực dân ép Xuân "nhường điểm", chấp nhận thua cuộc. Bản chất trào phúng nằm ở chỗ biến hành vi thua nhục nhã, bán độ thành nghĩa cử "hy sinh cao thượng vì Tổ quốc".</li>
+            </ul>
+            <p><strong>2. Nghệ thuật biếm họa nhân vật & Đám đông:</strong></p>
+            <ul style="margin-left:20px; margin-bottom:6px;">
+              <li><em>Xuân Tóc Đỏ:</em> Nhân vật dị dạng điển hình của thói lưu manh cơ hội; ngôn ngữ hùng biện kết hợp thô tục vỉa hè với khẩu hiệu chính trị salon bịp bợm.</li>
+              <li><em>Đám đông quần chúng:</em> Nông nổi, u mê, bị "thôi miên" xoay chuyển 180 độ từ giận dữ đòi tẩy chay sang sùng bái tung hô "Sự đại bại vạn tuế".</li>
+            </ul>
+            <p><strong>3. Đặc sắc nghệ thuật:</strong> Trần thuật ngôi thứ ba mỉa mai sắc lạnh; sử dụng nghịch ngữ đắc địa (<em>"sự đại bại vạn tuế", "bậc vĩ nhân nhũn nhặn giơ quả đấm chào loài người"</em>); chỉ dẫn hành động mang đậm tính kịch hoạt kê.</p>
+          </div>
+
+          <div style="background:#f0fdfa; padding:12px 16px; border-radius:10px; margin-bottom:14px; border:1px solid #ccfbf1;">
+            <h4 style="color:#0f766e; font-weight:800; margin-bottom:6px;">III. VĂN BẢN 2: "MÙA LÁ RỤNG TRONG VƯỜN" (MA VĂN KHÁNG)</h4>
+            <p><strong>1. Không gian - Thời gian tâm lý:</strong> Bối cảnh chiều 30 Tết mưa phùn, lá rụng xạc xào và bàn thờ gia tiên – "chiếc neo tinh thần" thiêng liêng soi chiếu nề nếp gia phong trước cơn lốc kinh tế thị trường.</p>
+            <p><strong>2. Bút pháp khắc họa nhân vật đời tư:</strong></p>
+            <ul style="margin-left:20px; margin-bottom:6px;">
+              <li><em>Ông Bằng:</em> Trí thức già nề nếp, trăn trở giữ gìn gia phong, nghẹn ngào xúc động khi gặp lại con dâu cũ; nỗi đau xót lặng lẽ bỏ qua tên Cừ trong giờ cúng tất niên để giữ sự thanh sạch cho nếp nhà.</li>
+              <li><em>Chị Hoài:</em> Người phụ nữ nông thôn mộc mạc (áo bông chần, tay nải quà quê), giàu ân tình; là "chất keo kết dính" đánh thức tình cảm ruột thịt và sưởi ấm những rạn nứt trong gia đình.</li>
+            </ul>
+            <p><strong>3. Đặc sắc nghệ thuật:</strong> Lời trần thuật nửa trực tiếp hòa quyện giữa lời kể khách quan và dòng suy tưởng sâu kín của nhân vật Luận; chi tiết mang tính dự cảm và chiều sâu triết lý nhân văn.</p>
+          </div>
+
+          <div style="background:#f1f5f9; padding:12px 16px; border-radius:10px; border-left:4px solid #475569;">
+            <h4 style="color:#334155; font-weight:800; margin-bottom:4px;">IV. TỔNG KẾT SO SÁNH</h4>
+            <p>Hai tác phẩm minh chứng cho sự phong phú của tiểu thuyết hiện đại: Một bên <strong>hướng ngoại</strong> trào phúng sắc bén bóc trần sự giả dối xã hội (Vũ Trọng Phụng); một bên <strong>hướng nội</strong> tâm lý đằm thắm đi sâu bảo tồn vỉa quặng nghĩa tình gia đình truyền thống (Ma Văn Kháng).</p>
+          </div>
+
+        </div>
+      `
+    },
+    kienthuc_bai2: {
+      title: "📖 TÓM TẮT NỘI DUNG CHÍNH: BÀI 2 - NHỮNG THẾ GIỚI THƠ",
+      content: `
+        <div style="font-size:0.9rem; line-height:1.75; color:#1e293b; max-height:500px; overflow-y:auto; padding-right:8px;">
+          
+          <div style="background:#fdf2f8; padding:12px 16px; border-radius:10px; margin-bottom:14px; border-left:4px solid #831843;">
+            <h4 style="color:#831843; font-weight:800; margin-bottom:4px;">I. TRI THỨC NGỮ VĂN CỐT LÕI: NHỮNG THẾ GIỚI THƠ</h4>
+            <p><strong>• Phong cách Cổ điển (Classical style):</strong> Đề tài cao nhã (chí làm trai, vận mệnh quốc gia); cảm hứng hướng về cái vĩnh hằng; hình tượng tráng lệ, ước lệ vũ trụ, điển tích điển cố; tính quy phạm niêm luật chặt chẽ.</p>
+            <p><strong>• Phong cách Lãng mạn (Romanticism):</strong> Khẳng định cái cao cả phi thường, thoát ly thực tại tù túng; bộc lộ cái tôi cá nhân mãnh liệt, tự do; thủ pháp tương phản đối lập gắt gao (mĩ lệ và dữ dội, mộng ước và hiện thực).</p>
+            <p><strong>• Biểu tượng & Yếu tố Tượng trưng, Siêu thực:</strong></p>
+            <ul style="margin-left:20px;">
+              <li><em>Biểu tượng (Symbol):</em> Hình ảnh đa tầng nghĩa, gợi suy tư phổ quát, triết học về đời sống.</li>
+              <li><em>Yếu tố Tượng trưng:</em> Gợi tả hơn miêu tả trực diện, sử dụng tương giao cảm giác (âm thanh gợi màu sắc, xúc cảm) để bộc lộ trạng thái tinh thần mơ hồ, sâu kín.</li>
+              <li><em>Yếu tố Siêu thực:</em> Giải phóng vô thức và tiềm thức, phá vỡ logic cơ học để liên kết hình ảnh bất ngờ, mộng mị.</li>
+            </ul>
+            <p><strong>• Thực hành TV:</strong> Nhận diện và sửa <em>Lỗi logic câu, câu mơ hồ</em>; Biện pháp tu từ <em>Ẩn dụ chuyển đổi cảm giác</em>.</p>
+          </div>
+
+          <div style="background:#f8fafc; padding:12px 16px; border-radius:10px; margin-bottom:14px; border:1px solid #e2e8f0;">
+            <h4 style="color:#831843; font-weight:800; margin-bottom:6px;">II. HỆ THỐNG VĂN BẢN ĐỌC HIỂU</h4>
+            
+            <p style="color:#831843;"><strong>1. "Cảm hoài" (Đặng Dung) – Phong cách Cổ điển trung đại:</strong></p>
+            <ul style="margin-left:20px; margin-bottom:10px;">
+              <li><em>Đề tài & Chí hướng:</em> Nỗi lòng bi tráng của người tráng sĩ ôm hoài bão cứu nước lúc thời thế ngặt nghèo, vận nước gian nan, tóc bạc sớm khi thù nước chưa trả xong.</li>
+              <li><em>Hình tượng kỳ vĩ:</em> Tầm vóc vũ trụ (<em>"dốc lòng nâng trục đất", "tẩy binh khôn lối kéo Ngân Hà"</em>); tư thế kiêu dũng lẫm liệt qua chi tiết <em>"mài gươm dưới trăng"</em> (Kỉ độ Long Tuyền đới nguyệt ma).</li>
+              <li><em>Bút pháp:</em> Thất ngôn bát cú Đường luật chữ Hán, niêm luật đối xứng hoàn mỹ, giọng điệu hào hùng bi tráng.</li>
+            </ul>
+
+            <p style="color:#0f766e;"><strong>2. "Tây Tiến" (Quang Dũng) – Phong cách Lãng mạn & Bi tráng:</strong></p>
+            <ul style="margin-left:20px; margin-bottom:10px;">
+              <li><em>Cảm hứng:</em> Nỗi nhớ "chơi vơi" về vùng đất Tây Bắc hùng vĩ và đoàn binh Tây Tiến hào hoa trong thời kỳ đầu kháng chiến chống Pháp.</li>
+              <li><em>Tương phản gắt gao:</em> Thiên nhiên hiểm trở, dữ dội (<em>"dốc khúc khuỷu", "heo hút cồn mây", "thác gầm thét"</em>) đối lập với vẻ mĩ lệ, mơ màng (<em>"Mường Lát hoa về trong đêm hơi", "nhà ai Pha Luông mưa xa khơi", "hội đuốc hoa"</em>).</li>
+              <li><em>Người lính Tây Tiến:</em> Vượt lên hiện thực khắc nghiệt (<em>"không mọc tóc", "quân xanh màu lá", "biên cương mồ viễn xứ"</em>) bằng tâm hồn lãng mạn, hào hoa (<em>"mộng qua biên giới", "đêm mơ Hà Nội dáng kiều thơm"</em>), sẵn sàng hiến dâng tuổi thanh xuân.</li>
+              <li><em>Sáng tạo ngôn từ:</em> Phối thanh trắc - bằng tài hoa; lối diễn đạt phá cách nghệ thuật (<em>"súng ngửi trời"</em>).</li>
+            </ul>
+
+            <p style="color:#7c2d12;"><strong>3. "Đàn ghi ta của Lor-ca" (Thanh Thảo) – Tượng trưng & Siêu thực:</strong></p>
+            <ul style="margin-left:20px; margin-bottom:10px;">
+              <li><em>Cảm hứng:</em> Tôn vinh khát vọng tự do và cách tân nghệ thuật của thiên tài Lor-ca trước nền chính trị độc tài phát xít Tây Ban Nha.</li>
+              <li><em>Cấu trúc nhạc tính:</em> Mô phỏng ca khúc với chuỗi hòa âm mở đầu & kết thúc <em>"li-la li-la li-la..."</em> gợi dư âm ngân vang bất tận.</li>
+              <li><em>Hệ thống biểu tượng đa nghĩa:</em> <em>"Tiếng đàn bọt nước"</em> (cái đẹp mong manh, sinh sôi); <em>"Áo choàng bê bết đỏ"</em> (cái chết thảm khốc, oan khuất); <em>"Giọt nước mắt vầng trăng đáy giếng"</em> (nỗi xót thương và niềm tin vào sự bất tử của nghệ thuật).</li>
+              <li><em>Ẩn dụ chuyển đổi cảm giác:</em> <em>"tiếng ghi ta nâu", "tiếng ghi ta lá xanh", "tiếng ghi ta tròn bọt nước vỡ tan", "tiếng ghi ta ròng ròng máu chảy"</em>.</li>
+            </ul>
+
+            <p style="color:#334155;"><strong>4. "Bài thơ số 28" (R. Tagore) – Chiều sâu triết lý tình yêu:</strong></p>
+            <ul style="margin-left:20px;">
+              <li><em>Cấu tứ triết lý:</em> Truy tìm bản thể tình yêu đôi lứa – tình yêu vô biên không thể chiếm hữu cơ học.</li>
+              <li><em>Biểu tượng nghịch lý:</em> Đối lập cái hữu hạn dễ nắm bắt (<em>"viên ngọc", "đoá hoa"</em>) với <em>"trái tim"</em> vô tận như biển cả mênh mông.</li>
+              <li><em>Thông điệp:</em> Tình yêu chân chính là sự hiến dâng tự nguyện và trân trọng cội nguồn bí ẩn thiêng liêng của nhau.</li>
+            </ul>
+
+          </div>
+
+          <div style="background:#f1f5f9; padding:12px 16px; border-radius:10px; border-left:4px solid #475569;">
+            <h4 style="color:#334155; font-weight:800; margin-bottom:4px;">III. HÀNH TRÌNH VẬN ĐỘNG CỦA CÁC THẾ GIỚI THƠ</h4>
+            <p>Từ phong cách <strong>Cổ điển</strong> trang nghiêm trung đại (Đặng Dung) ➔ sang <strong>Lãng mạn</strong> hào hùng, bi tráng (Quang Dũng) ➔ mở ra thế giới <strong>Tượng trưng - Siêu thực</strong> đa tầng (Thanh Thảo) ➔ lắng đọng nơi chiều sâu <strong>Triết lý nhân loại</strong> (Tagore).</p>
+          </div>
+
+        </div>
+      `
+    },
+    kienthuc_bai3: {
+      title: "📖 TÓM TẮT NỘI DUNG CHÍNH: BÀI 3 - LẬP LUẬN TRONG VĂN BẢN NGHỊ LUẬN",
+      content: `
+        <div style="font-size:0.9rem; line-height:1.75; color:#1e293b; max-height:500px; overflow-y:auto; padding-right:8px;">
+          
+          <div style="background:#fdf2f8; padding:12px 16px; border-radius:10px; margin-bottom:14px; border-left:4px solid #831843;">
+            <h4 style="color:#831843; font-weight:800; margin-bottom:4px;">I. TRI THỨC VĂN BẢN NGHỊ LUẬN</h4>
+            <p><strong>• Luận đề:</strong> Vấn đề tư tưởng, hiện tượng đời sống hoặc tác phẩm văn học trung tâm mà bài viết hướng tới giải quyết.</p>
+            <p><strong>• Luận điểm:</strong> Các ý kiến, quan điểm mang tính bộ phận nhằm triển khai, làm sáng tỏ cho luận đề chính.</p>
+            <p><strong>• Lí lẽ & Dẫn chứng:</strong> Lí lẽ phải logic, chặt chẽ, có sức thuyết phục; dẫn chứng phải tiêu biểu, xác thực, chính xác và có tính thời sự/văn học cao.</p>
+            <p><strong>• Thao tác lập luận:</strong> Phối hợp linh hoạt các thao tác: Giải thích, Phân tích, Chứng minh, So sánh, Bác bỏ, Bình luận.</p>
+          </div>
+
+          <div style="background:#f8fafc; padding:12px 16px; border-radius:10px; margin-bottom:14px; border:1px solid #e2e8f0;">
+            <h4 style="color:#831843; font-weight:800; margin-bottom:6px;">II. VĂN BẢN ĐỌC HIỂU TIÊU BIỂU</h4>
+            <p><strong>1. "Nhìn về vốn văn hóa dân tộc" (Trần Đình Hượu):</strong></p>
+            <ul style="margin-left:20px; margin-bottom:8px;">
+              <li>Chỉ rõ đặc trưng bản sắc văn hóa Việt Nam: Chuộng sự thiết thực, hài hòa, chuộng cái đẹp xinh xắn, tinh tế, hòa hợp với thiên nhiên.</li>
+              <li>Khả năng tiếp biến văn hóa ngoại sinh: Tiếp thu chọn lọc các yếu tố tích cực từ Nho giáo, Phật giáo, Đạo giáo để làm phong phú tâm hồn dân tộc.</li>
+            </ul>
+            <p><strong>2. "Bản hòa âm ngôn từ trong Tiếng thu" (Chu Văn Sơn):</strong></p>
+            <ul style="margin-left:20px;">
+              <li>Mẫu mực về bài nghị luận văn học: Đi sâu giải mã vẻ đẹp ngôn từ, nhịp điệu và thi pháp của bài thơ <em>Tiếng thu</em> (Lưu Trọng Lư).</li>
+              <li>Lối viết tinh tế, thấu cảm, kết hợp cảm thụ sâu sắc với tư duy phê bình học thuật sắc bén.</li>
+            </ul>
+          </div>
+
+        </div>
+      `
+    },
+    trithuc_tho: {
+      title: "📖 ĐẶC TRƯNG THỂ LOẠI: THƠ & THƠ TRỮ TÌNH HIỆN ĐẠI",
+      content: `
+  <!-- NAV TABS -->
+  <div class="genre-nav-tabs" style="display: flex; background: #fdf2f8; border-bottom: 2px solid #fbcfe8; padding: 6px 12px; gap: 6px; overflow-x: auto; margin: -16px -16px 20px -16px; border-radius: 12px 12px 0 0;">
+    <button class="genre-tab-btn active" onclick="switchGenreTab('g-tab-tho-1')" style="padding: 10px 16px; border: none; background: white; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: #831843; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); white-space: nowrap;">
+      <span>🧩</span> 1. Bản đồ Thể loại (Lí luận Thơ cốt lõi)
+    </button>
+    <button class="genre-tab-btn" onclick="switchGenreTab('g-tab-tho-2')" style="padding: 10px 16px; border: none; background: transparent; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: #64748b; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+      <span>📚</span> 2. Giải mã Tác phẩm (Case Studies)
+    </button>
+    <button class="genre-tab-btn" onclick="switchGenreTab('g-tab-tho-3')" style="padding: 10px 16px; border: none; background: transparent; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: #64748b; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+      <span>⚖️</span> 3. Bàn cân Đối sánh Thi pháp
+    </button>
+    <button class="genre-tab-btn" onclick="switchGenreTab('g-tab-tho-4')" style="padding: 10px 16px; border: none; background: transparent; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: #64748b; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+      <span>🎯</span> 4. Cẩm nang Phòng thi THPT
+    </button>
+  </div>
+
+  <div class="genre-modal-body" style="max-height: 65vh; overflow-y: auto; line-height: 1.75; color: #1e293b; padding-right: 4px;">
+
+    <!-- ==================== TAB 1: BẢN ĐỒ THỂ LOẠI THƠ ==================== -->
+    <div id="g-tab-tho-1" class="genre-tab-content" style="display: block;">
+      
+      <div style="background: #fdf4f8; border-left: 5px solid #831843; padding: 16px 20px; border-radius: 8px; margin-bottom: 20px;">
+        <h3 style="color: #831843; font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">📌 I. KHÁI NIỆM & BẢN CHẤT CỦA THỂ LOẠI THƠ</h3>
+        <p style="margin: 0; font-size: 0.95rem; color: #334155;">
+          <strong>Thơ</strong> là phương thức biểu hiện trữ tình, là tiếng nói trực tiếp của tình cảm mãnh liệt, rung động tâm hồn và những trăn trở, suy tư nhân sinh của nhà thơ trước cuộc đời. Ngôn ngữ thơ hàm súc, cô đọng, giàu hình ảnh gợi cảm, nhạc điệu phong phú và đa tầng ý nghĩa biểu tượng.
+        </p>
+      </div>
+
+      <h3 style="color: #0f172a; font-size: 1.1rem; font-weight: 800; margin: 20px 0 12px; display: flex; align-items: center; gap: 8px;">
+        <span>🏛️</span> II. 6 YẾU TỐ THI PHÁP ĐẶC TRƯNG CỦA TÁC PHẨM THƠ
+      </h3>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px;">
+        
+        <!-- 1. Chủ thể trữ tình -->
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px; border-top: 4px solid #0284c7;">
+          <h4 style="color: #0369a1; font-weight: 800; font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+            <span>👤</span> 1. Chủ thể trữ tình (Cái tôi trữ tình)
+          </h4>
+          <p style="font-size: 0.9rem; margin-bottom: 10px;">
+            <strong>Bản chất:</strong> Trung tâm phát ngôn, nơi bộc lộ cảm xúc, suy tư, thái độ thẩm mỹ trước cuộc sống.
+          </p>
+          <div style="background: #fff; padding: 10px; border-radius: 8px; font-size: 0.85rem; border: 1px dashed #cbd5e1;">
+            <ul style="padding-left: 18px; margin: 0;">
+              <li style="margin-bottom: 4px;"><strong>Hiện diện trực tiếp:</strong> Xưng <em>"tôi", "ta", "anh", "thiếp"</em> bộc bạch trực tiếp nỗi lòng.</li>
+              <li><strong>Ẩn mình (gián tiếp):</strong> Hóa thân vào bức tranh cảnh vật, khách thể thẩm mỹ, tiếng đàn, dòng sông.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Cấu tứ & Mạch cảm xúc -->
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px; border-top: 4px solid #831843;">
+          <h4 style="color: #831843; font-weight: 800; font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+            <span>🧵</span> 2. Cấu tứ & Mạch cảm xúc
+          </h4>
+          <p style="font-size: 0.9rem; margin-bottom: 10px;">
+            <strong>Khái niệm:</strong> Cách thức tổ chức, liên kết hệ thống hình ảnh, ý tưởng thành một chỉnh thể nghệ thuật toàn vẹn.
+          </p>
+          <div style="background: #fff; padding: 10px; border-radius: 8px; font-size: 0.85rem; border: 1px dashed #cbd5e1;">
+            <ul style="padding-left: 18px; margin: 0;">
+              <li style="margin-bottom: 4px;"><strong>Mạch vận động:</strong> Đi từ cảnh ➔ tình, từ cụ thể ➔ khái quát, từ hiện thực ➔ mộng ảo.</li>
+              <li><strong>Ý tứ cốt lõi:</strong> Hạt nhân tư tưởng chi phối toàn bộ cấu trúc thi phẩm.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. Hình ảnh & Biểu tượng -->
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px; border-top: 4px solid #0d9488;">
+          <h4 style="color: #0f766e; font-weight: 800; font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+            <span>🌸</span> 3. Hình ảnh & Biểu tượng thơ
+          </h4>
+          <p style="font-size: 0.9rem; margin-bottom: 10px;">
+            <strong>Chuyển hóa thẩm mỹ:</strong> Hình ảnh thơ khơi gợi cảm giác cụ thể; biểu tượng thơ tích tụ chiều sâu triết lý đa tầng.
+          </p>
+          <div style="background: #fff; padding: 10px; border-radius: 8px; font-size: 0.85rem; border: 1px dashed #cbd5e1;">
+            <ul style="padding-left: 18px; margin: 0;">
+              <li style="margin-bottom: 4px;"><strong>Hình ảnh thị giác/thính giác:</strong> Dốc khúc khuỷu, mưa xa khơi, tiếng thác gầm.</li>
+              <li><strong>Biểu tượng văn hóa:</strong> <em>Tiếng đàn bọt nước, mài gươm dưới trăng, sông Mã gầm lên</em>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Nhạc điệu & Thanh âm -->
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px; border-top: 4px solid #b45309;">
+          <h4 style="color: #b45309; font-weight: 800; font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+            <span>🎶</span> 4. Nhạc điệu, Vần & Nhịp
+          </h4>
+          <p style="font-size: 0.9rem; margin-bottom: 10px;">
+            <strong>Nhạc cảm nội tại:</strong> Nhạc điệu sinh ra từ sự phối hợp vần, nhịp, âm điệu và sự đối xứng Bằng - Trắc.
+          </p>
+          <div style="background: #fff; padding: 10px; border-radius: 8px; font-size: 0.85rem; border: 1px dashed #cbd5e1;">
+            <ul style="padding-left: 18px; margin: 0;">
+              <li style="margin-bottom: 4px;"><strong>Ngắt nhịp:</strong> Nhịp 4/3 cổ điển, 2/2/3 trữ tình, nhịp tự do đứt gãy hiện đại.</li>
+              <li><strong>Phối thanh:</strong> Đối ứng Bằng - Trắc tạo độ gân guốc, trắc trở hoặc êm dịu, phiêu lãng.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 3 KHU GIAO THOA PHONG CÁCH NGHỆ THUẬT -->
+      <div style="background: #fffdf5; border: 2px solid #fef08a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+        <h3 style="color: #854d0e; font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>🏛️</span> 3 PHONG CÁCH THI PHÁP LỚN CỦA VĂN HỌC
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
+          
+          <div style="background: white; padding: 14px; border-radius: 8px; border: 1px solid #fde047;">
+            <strong style="color: #a16207; display: block; margin-bottom: 6px;">1. Thơ Cổ điển Trung đại:</strong>
+            <p style="font-size: 0.86rem; margin: 0; color: #475569;">
+              • <strong>Thi pháp quy phạm:</strong> Niêm luật nghiêm ngặt, đối ngẫu cung đình, thi liệu ước lệ tượng trưng.<br>
+              • <strong>Cảm quan thẩm mỹ:</strong> Hướng tới đạo lý, chí tráng sĩ và tầm vóc vũ trụ bao la (<em>Cảm hoài, Thu hứng</em>).
+            </p>
+          </div>
+
+          <div style="background: white; padding: 14px; border-radius: 8px; border: 1px solid #fde047;">
+            <strong style="color: #a16207; display: block; margin-bottom: 6px;">2. Thơ Lãng mạn & Bi tráng:</strong>
+            <p style="font-size: 0.86rem; margin: 0; color: #475569;">
+              • <strong>Giải phóng cảm xúc:</strong> Đề cao cái tôi cá nhân tự do, khoáng đạt, trí tưởng tượng phong phú.<br>
+              • <strong>Thủ pháp nghệ thuật:</strong> Tương phản dữ dội >< thơ mộng, bi tráng sử thi hóa sự hi sinh (<em>Tây Tiến</em>).
+            </p>
+          </div>
+
+          <div style="background: white; padding: 14px; border-radius: 8px; border: 1px solid #fde047;">
+            <strong style="color: #a16207; display: block; margin-bottom: 6px;">3. Thơ Tượng trưng & Siêu thực:</strong>
+            <p style="font-size: 0.86rem; margin: 0; color: #475569;">
+              • <strong>Tương giao cảm giác:</strong> Âm thanh hóa màu sắc, hình khối (nghe tiếng đàn thấy màu nâu, lá xanh).<br>
+              • <strong>Cấu trúc phi tuyến tính:</strong> Giải phóng tiềm thức, mở rộng liên tưởng mộng ảo (<em>Đàn ghi ta của Lor-ca</em>).
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ==================== TAB 2: GIẢI MÃ TÁC PHẨM ==================== -->
+    <div id="g-tab-tho-2" class="genre-tab-content" style="display: none;">
+      
+      <!-- TÁC PHẨM 1: CẢM HOÀI -->
+      <div style="background: #fff; border: 2px solid #fda4af; border-radius: 12px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <h3 style="color: #9f1239; font-size: 1.2rem; font-weight: 800; margin: 0;">
+            ⚔️ 1. "Cảm hoài" (Đặng Dung)
+          </h3>
+          <span class="tag" style="background: #ffe4e6; color: #9f1239; font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 6px;">Thơ Cổ điển Trung đại • Thất ngôn bát cú</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 14px;">
+          <div style="background: #fff1f2; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #be123c; display: block; margin-bottom: 4px;">🌌 Nỗi u hoài thời thế & Bi kịch anh hùng:</strong>
+            • <em>"Thế sự du du nại lão hà"</em>: Việc đời dằng dặc, tuổi già ập đến khi chí lớn chưa thành.<br>
+            • Phép đối <em>"thời lai"</em> (gặp thời) >< <em>"vận khứ"</em> (hết vận): Đúc kết quy luật hưng phế khốc liệt của lịch sử.
+          </div>
+
+          <div style="background: #fff1f2; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #be123c; display: block; margin-bottom: 4px;">🌙 Tư thế mài gươm dưới bóng trăng tà:</strong>
+            • <em>"Kỉ độ thôn hàm phung vũ hận / Đao đầu không bạt vạn tinh đê"</em> (Mấy độ mài gươm bóng nguyệt tà).<br>
+            • Tư thế tráng sĩ tầm vóc vũ trụ, ý chí kiên định và tấm lòng trung liệt sáng mãi với non sông.
+          </div>
+        </div>
+      </div>
+
+      <!-- TÁC PHẨM 2: TÂY TIẾN -->
+      <div style="background: #fff; border: 2px solid #fed7aa; border-radius: 12px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <h3 style="color: #9a3412; font-size: 1.2rem; font-weight: 800; margin: 0;">
+            🌲 2. "Tây Tiến" (Quang Dũng)
+          </h3>
+          <span class="tag" style="background: #ffedd5; color: #9a3412; font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 6px;">Thơ Kháng chiến • Bút pháp Lãng mạn & Bi tráng</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 14px;">
+          <div style="background: #fff7ed; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #c2410c; display: block; margin-bottom: 4px;">🌄 Thiên nhiên miền Tây hùng vĩ & Thơ mộng:</strong>
+            • <strong>Dữ dội, hiểm trở:</strong> <em>"Dốc lên khúc khuỷu dốc thăm thẳm / Heo hút cồn mây súng ngửi trời"</em>.<br>
+            • <strong>Thơ mộng, trữ tình:</strong> <em>"Nhà ai Pha Luông mưa xa khơi"</em> (toàn thanh bằng êm dịu), đêm hội đuốc hoa ấm áp.
+          </div>
+
+          <div style="background: #fff7ed; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #c2410c; display: block; margin-bottom: 4px;">🎖️ Tượng đài người lính Hào hoa & Bi tráng:</strong>
+            • <strong>Hào hoa, lãng mạn:</strong> <em>"Mắt trừng gửi mộng qua biên giới / Đêm mơ Hà Nội dáng kiều thơm"</em>.<br>
+            • <strong>Bi tráng, bất tử:</strong> <em>"Chiến trường đi chẳng tiếc đời xanh / Áo bào thay chiếu anh về đất / Sông Mã gầm lên khúc độc hành"</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- TÁC PHẨM 3: ĐÀN GHI TA CỦA LOR-CA -->
+      <div style="background: #fff; border: 2px solid #bbf7d0; border-radius: 12px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <h3 style="color: #166534; font-size: 1.2rem; font-weight: 800; margin: 0;">
+            🎸 3. "Đàn ghi ta của Lor-ca" (Thanh Thảo)
+          </h3>
+          <span class="tag" style="background: #dcfce7; color: #166534; font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 6px;">Thơ Tượng trưng & Siêu thực • Hiện đại sau 1975</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+          <div style="background: #f0fdf4; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #15803d; display: block; margin-bottom: 4px;">🎨 Tương giao cảm giác & Biến thể tiếng đàn:</strong>
+            • <em>"tiếng ghi ta nâu"</em> (đất mẹ, màu vỏ đàn), <em>"tiếng ghi ta lá xanh"</em> (khát vọng tuổi trẻ).<br>
+            • <em>"tiếng ghi ta tròn bọt nước vỡ tan"</em> (mong manh, dang dở), <em>"tiếng ghi ta ròng ròng máu chảy"</em> (nỗi đau bi tráng).
+          </div>
+
+          <div style="background: #f0fdf4; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #15803d; display: block; margin-bottom: 4px;">🌿 Sự bất tử của Nghệ thuật và Tự do:</strong>
+            • <em>"không ai chôn cất tiếng đàn / tiếng đàn như cỏ mọc hoang"</em>: Cái đẹp có sức sống tự nhiên mãnh liệt không thể bị hủy diệt.<br>
+            • Chuỗi âm thanh <em>"li-la li-la li-la"</em> ngân vang khúc tưởng niệm bất tử.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ==================== TAB 3: BÀN CÂN ĐỐI SÁNH ==================== -->
+    <div id="g-tab-tho-3" class="genre-tab-content" style="display: none;">
+      
+      <!-- BẢNG ĐỐI SÁNH 1 -->
+      <div style="margin-bottom: 30px;">
+        <h3 style="color: #831843; font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>📊</span> BẢNG 1: ĐỐI SÁNH "CẢM HOÀI" (ĐẶNG DUNG) & "TÂY TIẾN" (QUANG DŨNG)
+        </h3>
+        <div style="overflow-x: auto;">
+          <table class="rubric-table" style="width: 100%; font-size: 0.88rem;">
+            <thead>
+              <tr>
+                <th style="width: 22%; background: #fdf2f8; color: #831843;">Phương diện đối sánh</th>
+                <th style="width: 39%; background: #fff1f2; color: #9f1239;">"Cảm hoài" (Đặng Dung)</th>
+                <th style="width: 39%; background: #fff7ed; color: #c2410c;">"Tây Tiến" (Quang Dũng)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 700; color: #831843;">Phong cách & Thời đại</td>
+                <td><strong>Cổ điển Trung đại:</strong> Cảm hứng chí nam nhi, lòng trung quân ái quốc trong thời loạn.</td>
+                <td><strong>Lãng mạn Kháng chiến:</strong> Cảm hứng yêu nước thời đại Hồ Chí Minh, lý tưởng vệ quốc giải phóng dân tộc.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #831843;">Hình tượng trung tâm</td>
+                <td><strong>Người tráng sĩ trung đại:</strong> Tư thế vũ trụ mài gươm dưới bóng trăng tà; nỗi ngậm ngùi vì vận nước lỡ dở.</td>
+                <td><strong>Người lính vệ quốc:</strong> Vẻ đẹp hào hoa thanh lịch của tuổi trẻ Hà thành kết hợp khí phách kiên cường <em>"quyết tử cho Tổ quốc quyết sinh"</em>.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #831843;">Sắc thái Bi tráng</td>
+                <td>Cái bi sinh ra từ nghịch cảnh thời thế <em>"vận khứ anh hùng ẩm hận đa"</em>, nhưng cái tráng vút lên từ khí phách không bao giờ khuất phục.</td>
+                <td>Cái bi sinh ra từ gian khổ, hi sinh khốc liệt (<em>"mồ viễn xứ", "áo bào thay chiếu"</em>); cái tráng vút lên từ sự dâng hiến thanh thản <em>"chẳng tiếc đời xanh"</em>.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #831843;">Ngôn ngữ & Thể thơ</td>
+                <td>Thất ngôn bát cú Đường luật niêm luật nghiêm ngặt; từ ngữ chữ Hán trang trọng, hàm súc.</td>
+                <td>Thơ 7 chữ tự do, khoáng đạt; phối hợp từ ngữ Hán Việt cổ kính với khẩu ngữ đời thường và phép phối thanh điêu luyện.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BẢNG ĐỐI SÁNH 2 -->
+      <div style="margin-bottom: 24px;">
+        <h3 style="color: #9f1239; font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>📊</span> BẢNG 2: ĐỐI SÁNH "TÂY TIẾN" (QUANG DŨNG) & "ĐÀN GHI TA CỦA LOR-CA" (THANH THẢO)
+        </h3>
+        <div style="overflow-x: auto;">
+          <table class="rubric-table" style="width: 100%; font-size: 0.88rem;">
+            <thead>
+              <tr>
+                <th style="width: 22%; background: #ffe4e6; color: #9f1239;">Tiêu chí đối sánh</th>
+                <th style="width: 39%; background: #fff7ed; color: #c2410c;">"Tây Tiến" (Quang Dũng)</th>
+                <th style="width: 39%; background: #f0fdf4; color: #166534;">"Đàn ghi ta của Lor-ca" (Thanh Thảo)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 700; color: #9f1239;">Khuynh hướng thi pháp</td>
+                <td><strong>Khuynh hướng Lãng mạn:</strong> Đề cao cảm xúc trữ tình trực tiếp, tương phản gay gắt giữa hiểm trở và mĩ lệ.</td>
+                <td><strong>Khuynh hướng Tượng trưng - Siêu thực:</strong> Giải phóng tiềm thức, cấu trúc dòng ý thức và thế giới hình ảnh đa nghĩa.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #9f1239;">Hình ảnh & Cảm giác</td>
+                <td>Hình ảnh giàu tính tạo hình thị giác và thính giác (núi cao, cồn mây, đuốc hoa, dòng nước lũ).</td>
+                <td>Hình ảnh tương giao cảm giác: hữu hình hóa âm thanh (tiếng đàn nâu, lá xanh, tròn bọt nước, ròng ròng máu chảy).</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #9f1239;">Cấu trúc & Dòng chảy</td>
+                <td>Mạch cảm xúc hoài niệm chảy theo không gian và thời gian hành quân của đoàn quân Tây Tiến.</td>
+                <td>Cấu trúc không dấu chấm câu, đứt gãy, mô phỏng tiết tấu phức điệu của bản giao hưởng ghi-ta và số phận bi tráng.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #9f1239;">Thông điệp nghệ thuật</td>
+                <td>Khắc ghi tượng đài bất tử của người lính kháng chiến chống Pháp vào lịch sử non sông.</td>
+                <td>Tôn vinh sự bất diệt của cái đẹp, khát vọng tự do và tinh thần cách tân nghệ thuật chân chính.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ==================== TAB 4: CẨM NANG PHÒNG THI ==================== -->
+    <div id="g-tab-tho-4" class="genre-tab-content" style="display: none;">
+      
+      <!-- TỪ KHÓA ĂN ĐIỂM -->
+      <div style="background: #fffdf5; border: 2px solid #fde047; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+        <h3 style="color: #854d0e; font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>🔑</span> BỘ 6 TỪ KHÓA "VÀNG" ĂN ĐIỂM LÍ LUẬN VĂN HỌC THƠ (KỲ THI TỐT NGHIỆP THPT)
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Chủ thể trữ tình:</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Trung tâm bộc lộ cảm xúc, tư tưởng và lý tưởng thẩm mỹ của nhà thơ trong bài thơ.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Cấu tứ bài thơ:</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Cách thức tổ chức mạch vận động cảm xúc và kết nối các hình ảnh thành chỉnh thể nghệ thuật.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Tương giao cảm giác:</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Sự chuyển dịch qua lại giữa các giác quan (nghe âm thanh thấy màu sắc, hình khối) trong thơ tượng trưng.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Biểu tượng nghệ thuật:</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Hình ảnh kết tinh chiều sâu tư tưởng triết lý, mở ra các tầng liên tưởng nhân sinh phổ quát.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Cảm hứng bi tráng:</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Sự kết hợp giữa nỗi đau thương mất mát với khí phách hào hùng, kiên cường vượt lên trên cái chết.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Nhạc cảm nội tại:</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Sức âm vang sinh ra từ sự phối thanh Bằng - Trắc, ngắt nhịp và điệp từ, điệp âm độc đáo.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CÔNG THỨC 3 BƯỚC -->
+      <div style="background: #f0fdfa; border: 2px solid #99f6e4; border-radius: 12px; padding: 20px;">
+        <h3 style="color: #0f766e; font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>📝</span> CÔNG THỨC 3 BƯỚC GIẢI MÃ CÂU HỎI ĐỌC HIỂU & NGHỊ LUẬN THƠ
+        </h3>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="background: white; padding: 14px; border-radius: 8px; border-left: 4px solid #0d9488;">
+            <strong style="color: #0f766e;">Bước 1: Nhận diện Hình thức nghệ thuật & Thi pháp thể loại</strong>
+            <p style="font-size: 0.88rem; margin: 4px 0 0 0; color: #475569;">Xác định: <em>Thể thơ, mạch cấu tứ, cách gieo vần, phối thanh Bằng - Trắc, ngắt nhịp và các biện pháp tu từ (tương phản, ẩn dụ, tương giao cảm giác).</em></p>
+          </div>
+          <div style="background: white; padding: 14px; border-radius: 8px; border-left: 4px solid #0d9488;">
+            <strong style="color: #0f766e;">Bước 2: Phân tích Thế giới hình tượng & Chiều sâu cảm xúc</strong>
+            <p style="font-size: 0.88rem; margin: 4px 0 0 0; color: #475569;">Lý giải: <em>Hình ảnh thơ gợi lên bức tranh thiên nhiên, con người nào? Tiếng nói nội tâm của chủ thể trữ tình đang giãi bày nỗi niềm, khát vọng gì?</em></p>
+          </div>
+          <div style="background: white; padding: 14px; border-radius: 8px; border-left: 4px solid #0d9488;">
+            <strong style="color: #0f766e;">Bước 3: Đánh giá Giá trị tư tưởng & Phong cách nghệ thuật</strong>
+            <p style="font-size: 0.88rem; margin: 4px 0 0 0; color: #475569;">Khái quát: <em>Thông điệp nhân văn, quan niệm thẩm mỹ và đóng góp cách tân độc đáo của tác giả vào nền thơ ca dân tộc.</em></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+`
+    },
+    trithuc_truyen: {
+      title: "📖 ĐẶC TRƯNG THỂ LOẠI: CHUYÊN ĐỀ TRUYỆN & TIỂU THUYẾT HIỆN ĐẠI",
+      content: `
+  <!-- NAV TABS -->
+  <div class="genre-nav-tabs" style="display: flex; background: #fdf2f8; border-bottom: 2px solid #fbcfe8; padding: 6px 12px; gap: 6px; overflow-x: auto; margin: -16px -16px 20px -16px; border-radius: 12px 12px 0 0;">
+    <button class="genre-tab-btn active" onclick="switchGenreTab('g-tab-1')" style="padding: 10px 16px; border: none; background: white; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: #831843; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); white-space: nowrap;">
+      <span>🧩</span> 1. Bản đồ Thể loại (Lí luận cốt lõi)
+    </button>
+    <button class="genre-tab-btn" onclick="switchGenreTab('g-tab-2')" style="padding: 10px 16px; border: none; background: transparent; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: #64748b; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+      <span>📚</span> 2. Giải mã Tác phẩm (Case Studies)
+    </button>
+    <button class="genre-tab-btn" onclick="switchGenreTab('g-tab-3')" style="padding: 10px 16px; border: none; background: transparent; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: #64748b; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+      <span>⚖️</span> 3. Bàn cân Đối sánh Thi pháp
+    </button>
+    <button class="genre-tab-btn" onclick="switchGenreTab('g-tab-4')" style="padding: 10px 16px; border: none; background: transparent; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: #64748b; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+      <span>🎯</span> 4. Cẩm nang Phòng thi THPT
+    </button>
+  </div>
+
+  <div class="genre-modal-body" style="max-height: 65vh; overflow-y: auto; line-height: 1.75; color: #1e293b; padding-right: 4px;">
+
+    <!-- ==================== TAB 1: BẢN ĐỒ THỂ LOẠI ==================== -->
+    <div id="g-tab-1" class="genre-tab-content" style="display: block;">
+      
+      <div style="background: #fdf4f8; border-left: 5px solid #831843; padding: 16px 20px; border-radius: 8px; margin-bottom: 20px;">
+        <h3 style="color: #831843; font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">📌 I. KHÁI NIỆM CHUNG VỀ THỂ LOẠI TRUYỆN</h3>
+        <p style="margin: 0; font-size: 0.95rem; color: #334155;">
+          <strong>Truyện</strong> là loại hình tác phẩm tự sự, phương thức phản ánh đời sống chủ yếu thông qua việc xây dựng <em>thế giới hư cấu</em> với hệ thống sự kiện, cốt truyện, nhân vật và người kể chuyện nhằm tái hiện bức tranh đời sống xã hội cũng như chiều sâu tâm lí con người. Từ một vài sự việc, nhân vật cụ thể, tác phẩm giúp người đọc hình dung được bức tranh rộng lớn về đời sống và làm chuyển biến nhận thức của độc giả.
+        </p>
+      </div>
+
+      <h3 style="color: #0f172a; font-size: 1.1rem; font-weight: 800; margin: 20px 0 12px; display: flex; align-items: center; gap: 8px;">
+        <span>🏛️</span> II. CÁC YẾU TỐ ĐẶC TRƯNG CẤU THÀNH TÁC PHẨM TRUYỆN
+      </h3>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px;">
+        
+        <!-- Cốt truyện -->
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px; border-top: 4px solid #0284c7;">
+          <h4 style="color: #0369a1; font-weight: 800; font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+            <span>🧵</span> 1. Cốt truyện & Sự kiện
+          </h4>
+          <p style="font-size: 0.9rem; margin-bottom: 10px;">
+            <strong>Khái niệm:</strong> Hệ thống chuỗi sự kiện, biến cố xảy ra trong đời sống nhân vật được liên kết theo mạch kể nhất định.
+          </p>
+          <div style="background: #fff; padding: 10px; border-radius: 8px; font-size: 0.85rem; border: 1px dashed #cbd5e1;">
+            <p style="margin-bottom: 6px;"><strong>Mô hình tổ chức:</strong></p>
+            <ul style="padding-left: 18px; margin: 0;">
+              <li style="margin-bottom: 4px;"><strong>Cốt truyện tuyến tính (cổ điển):</strong> Trình tự thời gian trước - sau theo quan hệ nhân quả (<em>Trình bày ➔ Thắt nút ➔ Phát triển ➔ Cao trào ➔ Mở nút</em>).</li>
+              <li><strong>Cốt truyện phi tuyến tính (hiện đại):</strong> Phá vỡ trật tự thời gian máy móc, vận động theo dòng tâm lí, liên tưởng, hồi ức.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Nhân vật -->
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px; border-top: 4px solid #831843;">
+          <h4 style="color: #831843; font-weight: 800; font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+            <span>👤</span> 2. Nhân vật trong truyện
+          </h4>
+          <p style="font-size: 0.9rem; margin-bottom: 10px;">
+            <strong>Bản chất nghệ thuật:</strong> Nhân vật là <em>ước lệ nghệ thuật</em>, không phải bản sao nguyên xi ngoài đời thực. Nhân vật chính diện là phương tiện đối thoại, chia sẻ góc nhìn đa chiều về con người.
+          </p>
+          <div style="background: #fff; padding: 10px; border-radius: 8px; font-size: 0.85rem; border: 1px dashed #cbd5e1;">
+            <ul style="padding-left: 18px; margin: 0;">
+              <li style="margin-bottom: 4px;"><strong>Nhân vật trung tâm/chính:</strong> Giữ vai trò chủ đạo vận động cốt truyện và thể hiện tư tưởng cốt lõi.</li>
+              <li><strong>Nhân vật phụ:</strong> Làm phông nền, bối cảnh, chất xúc tác thúc đẩy sự phát triển của cốt truyện.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Ngôi kể & Điểm nhìn -->
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px; border-top: 4px solid #0d9488;">
+          <h4 style="color: #0f766e; font-weight: 800; font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+            <span>👁️</span> 3. Người kể chuyện & Điểm nhìn
+          </h4>
+          <p style="font-size: 0.9rem; margin-bottom: 10px;">
+            <strong>Ngôi kể:</strong> Hình thức hiện diện của người kể chuyện.
+          </p>
+          <div style="background: #fff; padding: 10px; border-radius: 8px; font-size: 0.85rem; border: 1px dashed #cbd5e1;">
+            <ul style="padding-left: 18px; margin: 0;">
+              <li style="margin-bottom: 4px;"><strong>Ngôi thứ nhất (xưng "tôi"):</strong> Trải nghiệm trực tiếp, mang tính chủ quan, điểm nhìn <em>hạn tri</em>.</li>
+              <li style="margin-bottom: 4px;"><strong>Ngôi thứ ba:</strong> Giấu mình, tạo cảm giác khách quan; có thể là <em>toàn tri</em> (biết hết) hoặc <em>hạn tri</em> (nương theo tâm trí nhân vật).</li>
+              <li><strong>Luân chuyển điểm nhìn:</strong> Đan xen ngôi kể và dịch chuyển góc nhìn giúp tạo cái nhìn đa chiều, phức hợp.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Không - Thời gian & Chi tiết -->
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px; border-top: 4px solid #b45309;">
+          <h4 style="color: #b45309; font-weight: 800; font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+            <span>⏳</span> 4. Không gian, Thời gian & Chi tiết
+          </h4>
+          <p style="font-size: 0.9rem; margin-bottom: 10px;">
+            <strong>Không - Thời gian:</strong> Môi trường địa lí, bối cảnh tâm tưởng, thời gian thực tại va đập thời gian tâm lí.
+          </p>
+          <div style="background: #fff; padding: 10px; border-radius: 8px; font-size: 0.85rem; border: 1px dashed #cbd5e1;">
+            <ul style="padding-left: 18px; margin: 0;">
+              <li style="margin-bottom: 4px;"><strong>Chi tiết nghệ thuật:</strong> Yếu tố nhỏ nhất tạo "xương thịt" và linh hồn sống động cho hình tượng.</li>
+              <li style="margin-bottom: 4px;"><strong>Chi tiết tiêu biểu:</strong> Điểm kết tinh tư tưởng thẩm mĩ và cá tính nhân vật.</li>
+              <li><strong>Chi tiết lặp lại (Mô-típ):</strong> Khắc sâu chủ đề và tạo ám ảnh nghệ thuật.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 4 THỦ PHÁP KHẮC HỌA TÂM LÍ -->
+      <div style="background: #fffdf5; border: 2px solid #fef08a; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+        <h3 style="color: #854d0e; font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>🧠</span> 4 THỦ PHÁP KHẮC HỌA TÂM LÍ NHÂN VẬT CHUYÊN SÂU
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+          
+          <div style="background: white; padding: 14px; border-radius: 8px; border: 1px solid #fde047;">
+            <strong style="color: #a16207; display: block; margin-bottom: 6px;">1. Miêu tả trực tiếp:</strong>
+            <p style="font-size: 0.86rem; margin: 0; color: #475569;">
+              • <strong>Độc thoại nội tâm:</strong> Tái hiện suy nghĩ thầm kín không phát thành lời.<br>
+              • <strong>Lời nửa trực tiếp:</strong> Xóa nhòa ranh giới giữa người kể chuyện và ngôn ngữ nhân vật.<br>
+              • <strong>Điểm nhìn bên trong:</strong> Soi tỏ tỉ mỉ từng ngóc ngách tâm trạng.
+            </p>
+          </div>
+
+          <div style="background: white; padding: 14px; border-radius: 8px; border: 1px solid #fde047;">
+            <strong style="color: #a16207; display: block; margin-bottom: 6px;">2. Khắc họa gián tiếp:</strong>
+            <p style="font-size: 0.86rem; margin: 0; color: #475569;">
+              • <strong>Hành động, cử chỉ, phản ứng cơ thể:</strong> Nét mặt co rúm, tiếng thở dài, bước chân vội vã.<br>
+              • <strong>Tình huống thử thách:</strong> Biến cố gay gắt buộc nhân vật bộc lộ thực chất nhân cách.
+            </p>
+          </div>
+
+          <div style="background: white; padding: 14px; border-radius: 8px; border: 1px solid #fde047;">
+            <strong style="color: #a16207; display: block; margin-bottom: 6px;">3. Tả cảnh ngụ tình:</strong>
+            <p style="font-size: 0.86rem; margin: 0; color: #475569;">
+              • Mượn bức tranh thiên nhiên, không gian và bước chuyển của thời gian để phản chiếu tâm trạng con người (như cảnh phố huyện chiều tàn trong <em>"Hai đứa trẻ"</em>).
+            </p>
+          </div>
+
+          <div style="background: white; padding: 14px; border-radius: 8px; border: 1px solid #fde047;">
+            <strong style="color: #a16207; display: block; margin-bottom: 6px;">4. Dòng ý thức & Đồng hiện:</strong>
+            <p style="font-size: 0.86rem; margin: 0; color: #475569;">
+              • <strong>Thủ pháp đồng hiện:</strong> Nhiều sự kiện/không gian xuất hiện cùng lúc trên nền hồi ức.<br>
+              • <strong>Kĩ thuật dòng ý thức:</strong> Mô phỏng trạng thái biến hóa phức tạp của ý thức và tiềm thức.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 4 LOẠI TÌNH HUỐNG TRUYỆN -->
+      <div style="background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+        <h3 style="color: #166534; font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>⚡</span> 4 LOẠI TÌNH HUỐNG TRUYỆN TIÊU BIỂU (HẠT NHÂN CỐT TRUYỆN)
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;">
+          <div style="background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #16a34a;">
+            <strong style="color: #15803d; font-size: 0.9rem;">1. Tình huống hành động:</strong>
+            <p style="font-size: 0.85rem; margin: 4px 0 0 0; color: #475569;">Xoay quanh biến cố ngoại cảnh gay gắt, buộc nhân vật phải hành động dứt khoát để giải quyết tình thế.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #16a34a;">
+            <strong style="color: #15803d; font-size: 0.9rem;">2. Tình huống tâm trạng:</strong>
+            <p style="font-size: 0.85rem; margin: 4px 0 0 0; color: #475569;">Biến cố làm nảy sinh những biến chuyển, giằng xé nội tâm sâu sắc, khám phá thế giới cảm xúc tinh tế.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #16a34a;">
+            <strong style="color: #15803d; font-size: 0.9rem;">3. Tình huống nhận thức:</strong>
+            <p style="font-size: 0.85rem; margin: 4px 0 0 0; color: #475569;">Khoảnh khắc "ngộ ra", giúp nhân vật vỡ lẽ bản chất con người và chân lí đời sống (như ông Diểu trong <em>"Muối của rừng"</em>).</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border-left: 4px solid #16a34a;">
+            <strong style="color: #15803d; font-size: 0.9rem;">4. Tình huống trào phúng:</strong>
+            <p style="font-size: 0.85rem; margin: 4px 0 0 0; color: #475569;">Khai thác sự trớ trêu, phi lí để tạo tiếng cười châm biếm, lột trần thói hư tật xấu (như <em>"Xuân Tóc Đỏ cứu quốc"</em>).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CÁC TIỂU LOẠI TRUYỆN -->
+      <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 18px;">
+        <h4 style="color: #334155; font-weight: 800; font-size: 0.95rem; margin-bottom: 10px;">📚 HỆ THỐNG CÁC TIỂU LOẠI TRUYỆN TIÊU BIỂU:</h4>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <span class="tag" style="background:#e0f2fe; color:#0369a1; padding:6px 10px; border-radius:6px; font-weight:600; font-size:0.85rem;">🏛️ Truyện dân gian (Thần thoại, Cổ tích, Truyện cười)</span>
+          <span class="tag" style="background:#fce7f3; color:#9d174d; padding:6px 10px; border-radius:6px; font-weight:600; font-size:0.85rem;">📜 Truyện truyền kì (Trung đại)</span>
+          <span class="tag" style="background:#fef3c7; color:#b45309; padding:6px 10px; border-radius:6px; font-weight:600; font-size:0.85rem;">🎶 Truyện thơ (Dân gian & Truyện thơ Nôm)</span>
+          <span class="tag" style="background:#dcfce7; color:#15803d; padding:6px 10px; border-radius:6px; font-weight:600; font-size:0.85rem;">📖 Truyện ngắn hiện đại (Cô đọng, lát cắt đời sống)</span>
+          <span class="tag" style="background:#ede9fe; color:#6d28d9; padding:6px 10px; border-radius:6px; font-weight:600; font-size:0.85rem;">📚 Tiểu thuyết hiện đại (Quy mô lớn, đa tuyến, đa thanh)</span>
+          <span class="tag" style="background:#f1f5f9; color:#475569; padding:6px 10px; border-radius:6px; font-weight:600; font-size:0.85rem;">🔍 Truyện trinh thám, Đồng thoại, Truyện kí</span>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ==================== TAB 2: GIẢI MÃ TÁC PHẨM ==================== -->
+    <div id="g-tab-2" class="genre-tab-content" style="display: none;">
+      
+      <!-- TÁC PHẨM 1: XUÂN TÓC ĐỎ CỨU QUỐC -->
+      <div style="background: #fff; border: 2px solid #fda4af; border-radius: 12px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <h3 style="color: #9f1239; font-size: 1.2rem; font-weight: 800; margin: 0;">
+            🎭 1. "Xuân Tóc Đỏ cứu quốc" (Trích <em>Số đỏ</em> - Vũ Trọng Phụng)
+          </h3>
+          <span class="tag" style="background: #ffe4e6; color: #9f1239; font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 6px;">Tiểu thuyết trào phúng • Hoạt kê</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 14px;">
+          <div style="background: #fff1f2; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #be123c; display: block; margin-bottom: 4px;">🎯 Nghệ thuật đặt tên biếm họa:</strong>
+            • <strong>Xuân Tóc Đỏ:</strong> Kẻ hạ lưu, vô học vỉa hè leo lên danh vọng nhờ vận may "số đỏ".<br>
+            • <strong>Văn Minh:</strong> Danh xưng đối lập hoàn toàn bản chất giả dối, cơ hội, sính ngoại.<br>
+            • <strong>TYPN:</strong> Viết tắt khẩu hiệu "Tôi yêu phụ nữ", biểu tượng bịp bợm phong trào Âu hóa.
+          </div>
+
+          <div style="background: #fff1f2; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #be123c; display: block; margin-bottom: 4px;">⚖️ Vênh lệch bản chất vs Danh xưng:</strong>
+            • Bản chất lưu manh, đánh thua đối thủ ➔ Đội lốt "bậc vĩ nhân", "người hùng cứu quốc".<br>
+            • Đám đông khán giả trong trạng thái "thôi miên, lên đồng", cuồng nhiệt tung hô <em>"Sự đại bại vạn tuế!"</em>.
+          </div>
+        </div>
+
+        <div style="background: #fff; padding: 14px; border-radius: 8px; border: 1.5px dashed #f43f5e; font-size: 0.88rem;">
+          <strong style="color: #be123c; display: block; margin-bottom: 4px;">🎬 Kĩ thuật trần thuật & Sân khấu hóa:</strong>
+          • Điểm nhìn trần thuật ngôi thứ ba dịch chuyển linh hoạt như ống kính điện ảnh (từ toàn cảnh khán đài ➔ rỉ tai bí mật ➔ đặc tả cận cảnh cử chỉ Xuân).<br>
+          • Sử dụng dày đặc nghịch ngữ (<em>"bậc vĩ nhân nhũn nhặn giơ quả đấm chào loài người"</em>, <em>"chết một cách rất thể thao"</em>, <em>"sự đại bại vạn tuế"</em>).<br>
+          • Các chỉ dẫn hành động trong ngoặc đơn <em>(nó vỗ vào ngực, nó đấm tay xuống không khí...)</em> mang dáng dấp kịch bản sân khấu, biến xã hội thành sàn diễn hài kịch khổng lồ.
+        </div>
+      </div>
+
+      <!-- TÁC PHẨM 2: MÙA LÁ RỤNG TRONG VƯỜN -->
+      <div style="background: #fff; border: 2px solid #fed7aa; border-radius: 12px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <h3 style="color: #9a3412; font-size: 1.2rem; font-weight: 800; margin: 0;">
+            🍂 2. "Mùa lá rụng trong vườn" (Ma Văn Kháng)
+          </h3>
+          <span class="tag" style="background: #ffedd5; color: #9a3412; font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 6px;">Tiểu thuyết tâm lí • Thế sự đời tư</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 14px;">
+          <div style="background: #fff7ed; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #c2410c; display: block; margin-bottom: 4px;">🕯️ Chiều 30 Tết & Bàn thờ gia tiên:</strong>
+            • Không gian thiêng liêng đóng vai trò là "chiếc neo tinh thần", thước đo soi chiếu nhân cách và đạo lí gia phong truyền thống.<br>
+            • <strong>Ông Bằng:</strong> Trí thức già nề nếp, nỗi đau buồn nhân tính cao đẹp khi gìn giữ nếp nhà trước rạn nứt thời cuộc.
+          </div>
+
+          <div style="background: #fff7ed; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #c2410c; display: block; margin-bottom: 4px;">🌸 Hình tượng Chị Hoài:</strong>
+            • Vẻ ngoài lam lũ (áo bông chần hạt lựu, đôi gót chân nứt nẻ) nhưng tâm hồn đôn hậu, thuỷ chung son sắt.<br>
+            • Trở về bằng mệnh lệnh của đạo nghĩa, là chất keo kết dính sưởi ấm nếp nhà và thức tỉnh lương tri các em.
+          </div>
+        </div>
+
+        <div style="background: #fff; padding: 14px; border-radius: 8px; border: 1.5px dashed #ea580c; font-size: 0.88rem;">
+          <strong style="color: #c2410c; display: block; margin-bottom: 4px;">🧠 Bút pháp tâm lí & Lời nửa trực tiếp:</strong>
+          • Khai thác dòng "tâm ức" và "tiềm thức", thời gian tâm lí đan cài thời gian thực tại của buổi cúng tất niên.<br>
+          • Lời trần thuật nửa trực tiếp mô phỏng trọn vẹn nỗi ngổn ngang, bối rối, dằn vặt của nhân vật trước ngưỡng cửa kinh tế thị trường.<br>
+          • Nghệ thuật cài cắm chi tiết dự cảm (nét mặt lo âu, lời nói mỉa, sự vắng mặt của Cừ) báo trước những biến cố gia đình ở các chương sau.
+        </div>
+      </div>
+
+      <!-- TÁC PHẨM 3: MUỐI CỦA RỪNG -->
+      <div style="background: #fff; border: 2px solid #bbf7d0; border-radius: 12px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <h3 style="color: #166534; font-size: 1.2rem; font-weight: 800; margin: 0;">
+            🌲 3. "Muối của rừng" (Nguyễn Huy Thiệp)
+          </h3>
+          <span class="tag" style="background: #dcfce7; color: #166534; font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 6px;">Truyện ngắn hiện đại • Đề tài sinh thái</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+          <div style="background: #f0fdf4; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #15803d; display: block; margin-bottom: 4px;">🔄 Hành trình biến đổi nhận thức của ông Diểu:</strong>
+            • <strong>Đầu truyện:</strong> Trang bị đầy đủ vũ khí, kiêu ngạo mang tâm thế kẻ hủy diệt tự nhiên.<br>
+            • <strong>Cuối truyện:</strong> Buông bỏ súng, nhường quần áo băng bó vết thương cho con mồi, trở về trần trụi, thanh tẩy tâm hồn để hòa hợp với đất trời.
+          </div>
+
+          <div style="background: #f0fdf4; padding: 14px; border-radius: 8px; font-size: 0.88rem;">
+            <strong style="color: #15803d; display: block; margin-bottom: 4px;">🌸 Biểu tượng Hoa tử huyền:</strong>
+            • Chi tiết kì ảo xuất hiện ở kết truyện (30 năm mới nở một lần, màu trắng, vị mặn).<br>
+            • Ẩn dụ nghệ thuật: Điềm báo thanh bình, ấm no và phần thưởng thiên nhiên dành cho người biết sám hối, hướng thiện.
+          </div>
+        </div>
+      </div>
+
+      <!-- TÁC PHẨM 4: LÃO HẠC & HAI ĐỨA TRẺ -->
+      <div style="background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 22px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <h3 style="color: #334155; font-size: 1.2rem; font-weight: 800; margin-bottom: 12px;">
+          🕯️ 4. "Lão Hạc" (Nam Cao) & "Hai đứa trẻ" (Thạch Lam)
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+          <div style="background: #f8fafc; padding: 14px; border-radius: 8px; font-size: 0.88rem; border-left: 4px solid #64748b;">
+            <strong style="color: #1e293b; display: block; margin-bottom: 4px;">🐕 "Lão Hạc" (Nam Cao):</strong>
+            • <strong>Cốt truyện kịch tính:</strong> Chuỗi sự kiện nhân quả (bán chó ➔ gửi vườn ➔ chết bằng bả chó).<br>
+            • <strong>Tình huống nhận thức & đạo đức:</strong> Lão Hạc chết đau đớn dữ dội để bảo toàn mảnh vườn cho con và giữ trọn nhân phẩm thanh sạch.<br>
+            • <strong>Điểm nhìn ông giáo:</strong> Tinh thần <em>"cố tìm mà hiểu"</em> - nhìn con người bằng lòng trắc ẩn để phát hiện hạt ngọc lương thiện ẩn sâu sau sự bần cùng.
+          </div>
+
+          <div style="background: #f8fafc; padding: 14px; border-radius: 8px; font-size: 0.88rem; border-left: 4px solid #0284c7;">
+            <strong style="color: #0369a1; display: block; margin-bottom: 4px;">🚂 "Hai đứa trẻ" (Thạch Lam):</strong>
+            • <strong>"Truyện không có cốt truyện":</strong> Cốt truyện đơn giản, dường như <em>"không có cốt truyện"</em>, là một lát cắt đời sống thường nhật êm ả nơi phố huyện từ lúc chiều tàn đến đêm khuya.<br>
+            • <strong>Tương phản ánh sáng vs bóng tối:</strong> Bóng tối mênh mông của phố huyện nghèo đối lập với ánh sáng rực rỡ, huyên náo của chuyến tàu đêm.<br>
+            • <strong>Chất thơ trong văn xuôi:</strong> Nhịp điệu chậm rãi, đánh thức tình trắc ẩn và khát vọng vươn tới cuộc sống tươi sáng của những tâm hồn bé nhỏ.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ==================== TAB 3: BÀN CÂN ĐỐI SÁNH ==================== -->
+    <div id="g-tab-3" class="genre-tab-content" style="display: none;">
+      
+      <!-- BẢNG ĐỐI SÁNH 1 -->
+      <div style="margin-bottom: 30px;">
+        <h3 style="color: #831843; font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>📊</span> BẢNG 1: ĐỐI SÁNH "LÃO HẠC" (NAM CAO) & "HAI ĐỨA TRẺ" (THẠCH LAM)
+        </h3>
+        <div style="overflow-x: auto;">
+          <table class="rubric-table" style="width: 100%; font-size: 0.88rem;">
+            <thead>
+              <tr>
+                <th style="width: 22%; background: #fdf2f8; color: #831843;">Phương diện đối sánh</th>
+                <th style="width: 39%; background: #f8fafc; color: #1e293b;">"Lão Hạc" (Nam Cao)</th>
+                <th style="width: 39%; background: #f0fdfa; color: #0f766e;">"Hai đứa trẻ" (Thạch Lam)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 700; color: #831843;">Phong cách sáng tác</td>
+                <td><strong>Hiện thực phê phán:</strong> Miêu tả trần trụi, sắc bén, đi sâu vào bi kịch và xung đột xã hội gay gắt.</td>
+                <td><strong>Hiện thực pha lãng mạn:</strong> Giàu chất thơ, tinh tế, nhẹ nhàng, đượm buồn man mác.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #831843;">Cốt truyện & Tình huống</td>
+                <td>Cốt truyện kịch tính, sự kiện nhân quả dồn dập (bán chó ➔ gửi vườn ➔ tự tử); tình huống đạo đức và nhận thức bi kịch.</td>
+                <td>Cốt truyện phi sự kiện ("truyện không có cốt truyện"), là lát cắt sinh hoạt thường nhật êm đềm (chiều tà ➔ đợi tàu).</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #831843;">Nghệ thuật nhân vật</td>
+                <td>Khắc họa hành động dằn vặt, nét mặt co rúm, độc thoại nội tâm và cái chết dữ dội để bật phẩm giá người nông dân.</td>
+                <td>Khắc họa thế giới cảm xúc mong manh, những rung động mơ hồ của hai đứa trẻ và ước mơ hướng về ánh sáng.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #831843;">Ngôi kể & Điểm nhìn</td>
+                <td>Ngôi thứ nhất (ông giáo). Điểm nhìn gắn với sự tự vấn, đồng cảm của trí thức ("cố tìm mà hiểu").</td>
+                <td>Ngôi thứ ba với điểm nhìn hạn tri đặt vào cảm nhận của nhân vật Liên; làm mờ ranh giới người kể và nhân vật.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #831843;">Không gian & Thời gian</td>
+                <td>Làng quê nghèo ngột ngạt; thời gian gắn liền với chuỗi biến cố bi thảm dồn dập cuối đời.</td>
+                <td>Phố huyện nghèo. Bóng tối đối lập khe sáng leo lét; thời gian tự nhiên trôi chậm rãi (chiều ➔ đêm ➔ khuya).</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #831843;">Giọng điệu & Ngôn ngữ</td>
+                <td>Triết lí, sâu cay, xót xa, đậm màu sắc tự vấn và đúc kết quy luật nhân sinh.</td>
+                <td>Êm dịu, chậm rãi, trữ tình, giàu nhạc điệu và sức gợi cảm xúc.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BẢNG ĐỐI SÁNH 2 -->
+      <div style="margin-bottom: 24px;">
+        <h3 style="color: #9f1239; font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>📊</span> BẢNG 2: ĐỐI SÁNH "XUÂN TÓC ĐỎ CỨU QUỐC" & "MÙA LÁ RỤNG TRONG VƯỜN"
+        </h3>
+        <div style="overflow-x: auto;">
+          <table class="rubric-table" style="width: 100%; font-size: 0.88rem;">
+            <thead>
+              <tr>
+                <th style="width: 22%; background: #ffe4e6; color: #9f1239;">Tiêu chí đối sánh</th>
+                <th style="width: 39%; background: #fff1f2; color: #be123c;">"Xuân Tóc Đỏ cứu quốc" (Vũ Trọng Phụng)</th>
+                <th style="width: 39%; background: #fff7ed; color: #c2410c;">"Mùa lá rụng trong vườn" (Ma Văn Kháng)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 700; color: #9f1239;">Tiểu loại & Cảm quan</td>
+                <td><strong>Tiểu thuyết trào phúng hoạt kê:</strong> Nhìn đời sống như "tấn trò não nuột, xen lẫn bi và hài"; phê phán xã hội đảo điên.</td>
+                <td><strong>Tiểu thuyết tâm lí thế sự:</strong> Nhìn đời sống từ góc độ đời tư gia đình; cảm quan nhân ái, tin yêu và hướng thiện.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #9f1239;">Quy mô & Bối cảnh</td>
+                <td>Không gian công cộng, sự kiện xã hội quy mô lớn: sân quần vợt Rollandes Varreau náo nhiệt hơn 3000 người.</td>
+                <td>Không gian sinh hoạt gia đình đời thường: ngôi nhà ông Bằng ở Hà Nội vào buổi cúng tất niên chiều 30 Tết.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #9f1239;">Tình huống cốt lõi</td>
+                <td>Tình huống phi lí, kịch tính: trận đấu thể thao biến thành nguy cơ chiến tranh, buộc Xuân "đổi thắng thành thua" để cứu quốc.</td>
+                <td>Tình huống tâm trạng, đạo đức: sự xuất hiện bất ngờ của chị Hoài làm bừng thức kí ức và thử thách nếp ứng xử gia phong.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #9f1239;">Nghệ thuật nhân vật</td>
+                <td>Con người dị dạng, biếm họa: hoạt động như con rối; bản chất lưu manh đối lập danh xưng "anh hùng", "vĩ nhân".</td>
+                <td>Con người nếm trải, đa chiều: đối sánh giữa nếp sống trọng nghĩa (ông Bằng, chị Hoài) và thực dụng (Lý, Cừ).</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #9f1239;">Thủ pháp nội tâm</td>
+                <td>Soi chiếu từ bên ngoài qua hành động phóng đại, cử chỉ kịch hóa (vỗ ngực, đấm tay vào không khí).</td>
+                <td>Khai thác sâu cõi lòng bên trong qua dòng "tâm ức", "tiềm thức" và lời trần thuật nửa trực tiếp.</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700; color: #9f1239;">Ngôn ngữ & Giọng điệu</td>
+                <td>Giọng điệu mỉa mai, khinh miệt; ngôn từ vỉa hè suồng sã; dày đặc nghịch ngữ, nói mỉa.</td>
+                <td>Giọng điệu ấm áp, suy tư, trĩu nặng âu lo; lời văn tinh tế, giàu chất trữ tình và phong vị văn hóa.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- QUAN HỆ NỘI DUNG VÀ HÌNH THỨC -->
+      <div style="background: #fdf2f8; border-left: 4px solid #831843; padding: 16px; border-radius: 8px;">
+        <h4 style="color: #831843; font-weight: 800; font-size: 0.95rem; margin-bottom: 6px;">🔄 MỐI QUAN HỆ BIỆN CHỨNG GIỮA NỘI DUNG VÀ HÌNH THỨC:</h4>
+        <p style="font-size: 0.88rem; margin: 0; color: #334155;">
+          • Muốn bóc trần một xã hội bát nháo, giả dối ➔ Vũ Trọng Phụng buộc phải dùng <em>tiếng cười trào phúng, tình huống kịch hóa và nghịch ngữ gay gắt</em>.<br>
+          • Muốn soi tỏ những rạn nứt âm thầm và gìn giữ đạo lí gia đình ➔ Ma Văn Kháng phải tìm đến <em>bút pháp tâm lí, giọng văn đời tư, lời nửa trực tiếp và chi tiết dự cảm</em>.
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- ==================== TAB 4: CẨM NANG PHÒNG THI ==================== -->
+    <div id="g-tab-4" class="genre-tab-content" style="display: none;">
+      
+      <!-- TỪ KHÓA ĂN ĐIỂM -->
+      <div style="background: #fffdf5; border: 2px solid #fde047; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+        <h3 style="color: #854d0e; font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>🔑</span> BỘ TỪ KHÓA "VÀNG" ĂN ĐIỂM LÍ LUẬN VĂN HỌC (ĐỀ THI TỐT NGHIỆP THPT)
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Điểm nhìn hạn tri:</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Góc nhìn trần thuật bị giới hạn theo tầm hiểu biết và cảm xúc của một nhân vật, tạo tính chân thực và sự đồng cảm sâu sắc.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Người kể toàn tri:</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Người kể chuyện giấu mình ở ngôi thứ ba, thấu suốt mọi hành động bên ngoài lẫn cõi lòng sâu kín của tất cả nhân vật.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Lời nửa trực tiếp:</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Lời trần thuật của người kể chuyện hòa lẫn với độc thoại nội tâm của nhân vật, xóa nhòa khoảng cách trần thuật.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Thời gian tâm lí:</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Thời gian bị co giãn, đảo lộn theo cảm thụ chủ quan, dòng hồi ức và trạng thái tâm trạng của nhân vật.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Nghịch ngữ (Oxymoron):</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Kết hợp các từ ngữ tương phản đối chọi gay gắt trong cùng một ngữ cảnh nhằm tạo hiệu quả châm biếm, mỉa mai sâu sắc.</p>
+          </div>
+          <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #fef08a;">
+            <code style="color: #92400e; font-weight: 800; font-size: 0.9rem;">Chi tiết tiêu biểu:</code>
+            <p style="font-size: 0.83rem; margin: 4px 0 0 0; color: #64748b;">Điểm sáng thẩm mĩ cô đọng, nơi kết tinh tư tưởng, quan niệm nhân sinh và tạo "thần thái" bất hủ cho nhân vật.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CÔNG THỨC 3 BƯỚC -->
+      <div style="background: #f0fdfa; border: 2px solid #99f6e4; border-radius: 12px; padding: 20px;">
+        <h3 style="color: #0f766e; font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <span>📝</span> CÔNG THỨC 3 BƯỚC GIẢI MÃ CÂU HỎI ĐỌC HIỂU TRUYỆN TRONG ĐỀ THI
+        </h3>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="background: white; padding: 14px; border-radius: 8px; border-left: 4px solid #0d9488;">
+            <strong style="color: #0f766e;">Bước 1: Nhận diện Hình thức thể loại</strong>
+            <p style="font-size: 0.88rem; margin: 4px 0 0 0; color: #475569;">Xác định chính xác: <em>Ngôi kể (ngôi 1 hay ngôi 3)? Điểm nhìn (toàn tri, hạn tri, bên trong hay bên ngoài)? Ngôn ngữ trần thuật (lời kể, lời nhân vật hay lời nửa trực tiếp)?</em></p>
+          </div>
+          <div style="background: white; padding: 14px; border-radius: 8px; border-left: 4px solid #0d9488;">
+            <strong style="color: #0f766e;">Bước 2: Phân tích Tác dụng thẩm mĩ & Chiều sâu tâm lí</strong>
+            <p style="font-size: 0.88rem; margin: 4px 0 0 0; color: #475569;">Lý giải: <em>Thủ pháp nghệ thuật này giúp soi tỏ trạng thái tâm lí, xung đột nội tâm nào của nhân vật? Làm nổi bật tính cách hay sự biến chuyển nhận thức gì?</em></p>
+          </div>
+          <div style="background: white; padding: 14px; border-radius: 8px; border-left: 4px solid #0d9488;">
+            <strong style="color: #0f766e;">Bước 3: Đánh giá Thông điệp tư tưởng & Quan niệm nhân sinh</strong>
+            <p style="font-size: 0.88rem; margin: 4px 0 0 0; color: #475569;">Khái quát: <em>Tác giả gửi gắm triết lí sống, bài học đạo đức hay thái độ phê phán, trân trọng gì đối với con người và xã hội?</em></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+`
+    },
+    trithuc_nghiluan: {
+      title: "🏛️ TÓM TẮT NỘI DUNG CHÍNH: CHUYÊN ĐỀ VĂN BẢN NGHỊ LUẬN",
+      content: `
+        <div style="font-size:0.9rem; line-height:1.75; color:#1e293b; max-height:500px; overflow-y:auto; padding-right:8px;">
+          <p><strong>1. Luận đề:</strong> Vấn đề tư tưởng, đạo lý hoặc hiện tượng đời sống / tác phẩm văn học cần bàn luận.</p>
+          <p><strong>2. Luận điểm:</strong> Ý kiến thể hiện tư tưởng, quan điểm của người viết về từng khía cạnh của luận đề.</p>
+          <p><strong>3. Lí lẽ & Dẫn chứng:</strong> Lí lẽ phải chặt chẽ, giàu tính logic; dẫn chứng phải tiêu biểu, xác thực và giàu sức thuyết phục.</p>
+          <p><strong>4. Thao tác lập luận:</strong> Giải thích, phân tích, chứng minh, so sánh, bác bỏ, bình luận.</p>
+        </div>
+      `
+    },
+    viet_doan_tips: {
+      title: "💡 KĨ NĂNG VIẾT ĐOẠN VĂN NGHỊ LUẬN (KHOẢNG 200 CHỮ - CHUẨN 2.0 ĐIỂM)",
+      content: `
+        <div style="font-size:0.9rem; line-height:1.75;">
+          <p><strong>Cấu trúc chuẩn Tổng - Phân - Hợp:</strong></p>
+          <ul style="margin-left:20px; margin-bottom:12px;">
+            <li><strong>Mở đoạn (1-2 câu):</strong> Nêu trực tiếp vấn đề nghị luận từ đề bài.</li>
+            <li><strong>Giải thích (1 câu):</strong> Định nghĩa từ khóa cốt lõi của vấn đề.</li>
+            <li><strong>Bàn luận & Dẫn chứng (4-6 câu):</strong> Vì sao vấn đề quan trọng? Đưa 01 dẫn chứng thực tế xác thực và phân tích ngắn gọn.</li>
+            <li><strong>Mở rộng / Phản biện (1-2 câu):</strong> Nhìn nhận vấn đề đa chiều, phê phán biểu hiện tiêu cực trái ngược.</li>
+            <li><strong>Bài học hành động (1-2 câu):</strong> Nhận thức và hành động thiết thực của bản thân.</li>
+          </ul>
+          <div style="text-align:center; margin-top:16px; padding-top:12px; border-top:1px dashed #cbd5e1;">
+            <a href="P3_REN_KY_NANG_VIET.html?tab=nlvh" class="btn btn-primary" style="display:inline-flex; width:auto; padding:10px 20px;">✍️ Mở Chuyên Đề Rèn Kỹ Năng Viết Độc Lập ➔</a>
+          </div>
+        </div>
+      `
+    },
+    viet_doan_thuchanh: {
+      title: "✍️ HỆ THỐNG ĐỀ THỰC HÀNH VIẾT ĐOẠN THEO THỂ LOẠI",
+      content: `
+        <div style="font-size:0.92rem; line-height:1.6;">
+          <p style="background:#fdf2f8; padding:12px; border-radius:8px; margin-bottom:12px;">
+            <strong>Đề 1 (Thơ):</strong> Viết đoạn văn 200 chữ cảm nhận vẻ đẹp bi tráng của hình tượng người lính Tây Tiến qua 4 câu thơ: <em>"Rải rác biên cương mồ viễn xứ / Chiến trường đi chẳng tiếc đời xanh / Áo bào thay chiếu anh về đất / Sông Mã gầm lên khúc độc hành."</em>
+          </p>
+          <p style="background:#f0fdfa; padding:12px; border-radius:8px; margin-bottom:14px;">
+            <strong>Đề 2 (Truyện):</strong> Viết đoạn văn 200 chữ làm rõ ý nghĩa của chi tiết "hoa tử huyền nở sau ba mươi năm" trong truyện ngắn <em>Muối của rừng</em> (Nguyễn Huy Thiệp).
+          </p>
+          <div style="text-align:center;">
+            <a href="P3_REN_KY_NANG_VIET.html?tab=nlvh" class="btn btn-primary" style="display:inline-flex; width:auto; padding:10px 20px;">🚀 Vào Xưởng Viết Có Bộ Đếm Từ & Chấm Điểm ➔</a>
+          </div>
+        </div>
+      `
+    },
+    viet_bai_tips: {
+      title: "💡 KĨ NĂNG VIẾT BÀI VĂN NGHỊ LUẬN (KHOẢNG 600 CHỮ - CHUẨN 4.0 ĐIỂM)",
+      content: `
+        <div style="font-size:0.9rem; line-height:1.75;">
+          <p><strong>1. Mở bài (1 đoạn):</strong> Giới thiệu tác giả, tác phẩm / vấn đề nghị luận và nêu rõ luận đề trọng tâm.</p>
+          <p><strong>2. Thân bài (3-4 đoạn luận điểm):</strong></p>
+          <ul style="margin-left:20px; margin-bottom:12px;">
+            <li><em>Luận điểm 1:</em> Khái quát bối cảnh, vị trí đoạn trích hoặc giải thích vấn đề nghị luận.</li>
+            <li><em>Luận điểm 2 & 3:</em> Phân tích sâu nội dung, hình tượng và đặc sắc nghệ thuật thể loại.</li>
+            <li><em>Luận điểm 4:</em> Đánh giá, nâng tầm ý nghĩa tư tưởng, bài học nhân sinh và phong cách nghệ thuật.</li>
+          </ul>
+          <p><strong>3. Kết bài (1 đoạn):</strong> Khẳng định lại giá trị của tác phẩm / vấn đề và liên hệ trách nhiệm bản thân.</p>
+          <div style="text-align:center; margin-top:16px; padding-top:12px; border-top:1px dashed #cbd5e1;">
+            <a href="P3_REN_KY_NANG_VIET.html?tab=nlvh" class="btn btn-primary" style="display:inline-flex; width:auto; padding:10px 20px;">✍️ Mở Chuyên Đề Rèn Kỹ Năng Viết Độc Lập ➔</a>
+          </div>
+        </div>
+      `
+    },
+    viet_bai_thuchanh: {
+      title: "✍️ HỆ THỐNG ĐỀ THỰC HÀNH VIẾT BÀI NGHỊ LUẬN HOÀN CHỈNH",
+      content: `
+        <div style="font-size:0.92rem; line-height:1.6;">
+          <p style="background:#f0fdfa; padding:12px; border-radius:8px; margin-bottom:14px;">
+            <strong>Đề bài:</strong> Phân tích sự đổi mới thi pháp thơ tượng trưng qua nhạc điệu và hệ thống hình ảnh biểu tượng trong bài thơ <em>"Đàn ghi ta của Lor-ca"</em> (Thanh Thảo). Từ đó, nhận xét về khát vọng cách tân nghệ thuật của các nhà thơ Việt Nam sau năm 1975.
+          </p>
+          <div style="text-align:center;">
+            <a href="P3_REN_KY_NANG_VIET.html?tab=nlvh" class="btn btn-primary" style="display:inline-flex; width:auto; padding:10px 20px;">🚀 Vào Xưởng Viết Có Bộ Đếm Từ & Chấm Điểm ➔</a>
+          </div>
+        </div>
+      `
+    }
+  };
+
+  function openPromptModal(key) {
+    const data = modalData[key];
+    if (!data) return;
+    const modalContent = document.querySelector('#generalModal .modal-content');
+    if (modalContent) {
+      if (key === 'trithuc_truyen' || key === 'trithuc_tho') {
+        modalContent.classList.add('wide-modal');
+      } else {
+        modalContent.classList.remove('wide-modal');
+      }
+    }
+    document.getElementById('modalBody').innerHTML = `
+      <h3 style="font-size:1.25rem; font-weight:800; color:#831843; margin-bottom:16px;">${data.title}</h3>
+      ${data.content}
+    `;
+    document.getElementById('generalModal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('generalModal').style.display = 'none';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target.id === 'generalModal') closeModal();
+  }
+
+  const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbxmf7eFagsotgPVz0TVAD4qu_OZAOinePGkTpi7vPLbYv7LRfE_IfLTF9sfYPz14Ss/exec";
+
+  
+  const TOPIC_CARDS = {
+    // PHẦN 1: 9 BÀI SGK
+    "P1_BAI_1": { cardId: "card-bai1", tagId: "tag-bai1", actionsId: "actions-bai1", link: "P1_BAI_1_TIEU_THUYET.html", modalKey: "kienthuc_bai1", title: "Bài 1: Khả năng lớn lao của tiểu thuyết" },
+    "TRUYEN_12": { cardId: "card-bai1", tagId: "tag-bai1", actionsId: "actions-bai1", link: "P1_BAI_1_TIEU_THUYET.html", modalKey: "kienthuc_bai1", title: "Bài 1: Khả năng lớn lao của tiểu thuyết" },
+    
+    "P1_BAI_2": { cardId: "card-bai2", tagId: "tag-bai2", actionsId: "actions-bai2", link: "P1_BAI_2_THE_GIOI_THO.html", modalKey: "kienthuc_bai2", title: "Bài 2: Những thế giới thơ" },
+    "TAY_TIEN": { cardId: "card-bai2", tagId: "tag-bai2", actionsId: "actions-bai2", link: "P1_BAI_2_THE_GIOI_THO.html", modalKey: "kienthuc_bai2", title: "Bài 2: Những thế giới thơ" },
+    "THO_12": { cardId: "card-bai2", tagId: "tag-bai2", actionsId: "actions-bai2", link: "P1_BAI_2_THE_GIOI_THO.html", modalKey: "kienthuc_bai2", title: "Bài 2: Những thế giới thơ" },
+
+    "P1_BAI_3": { cardId: "card-bai3", tagId: "tag-bai3", actionsId: "actions-bai3", link: "#", modalKey: "kienthuc_bai3", title: "Bài 3: Lập luận trong VB Nghị luận" },
+    "BAI_3": { cardId: "card-bai3", tagId: "tag-bai3", actionsId: "actions-bai3", link: "#", modalKey: "kienthuc_bai3", title: "Bài 3: Lập luận trong VB Nghị luận" },
+
+    "P1_BAI_4": { cardId: "card-bai4", tagId: "tag-bai4", actionsId: "actions-bai4", link: "#", modalKey: "kienthuc_bai4", title: "Bài 4: Yếu tố kì ảo trong Truyện kể" },
+    "BAI_4": { cardId: "card-bai4", tagId: "tag-bai4", actionsId: "actions-bai4", link: "#", modalKey: "kienthuc_bai4", title: "Bài 4: Yếu tố kì ảo trong Truyện kể" },
+
+    "P1_BAI_5": { cardId: "card-bai5", tagId: "tag-bai5", actionsId: "actions-bai5", link: "#", modalKey: "kienthuc_bai5", title: "Bài 5: Tiếng cười của hài kịch" },
+    "BAI_5": { cardId: "card-bai5", tagId: "tag-bai5", actionsId: "actions-bai5", link: "#", modalKey: "kienthuc_bai5", title: "Bài 5: Tiếng cười của hài kịch" },
+
+    "P1_BAI_6": { cardId: "card-bai6", tagId: "tag-bai6", actionsId: "actions-bai6", link: "#", modalKey: "kienthuc_bai6", title: "Bài 6: Gìn giữ tiếng Việt / Tác giả HCM" },
+    "BAI_6": { cardId: "card-bai6", tagId: "tag-bai6", actionsId: "actions-bai6", link: "#", modalKey: "kienthuc_bai6", title: "Bài 6: Gìn giữ tiếng Việt / Tác giả HCM" },
+
+    "P1_BAI_7": { cardId: "card-bai7", tagId: "tag-bai7", actionsId: "actions-bai7", link: "#", modalKey: "kienthuc_bai7", title: "Bài 7: Sự thật trong tác phẩm kí" },
+    "BAI_7": { cardId: "card-bai7", tagId: "tag-bai7", actionsId: "actions-bai7", link: "#", modalKey: "kienthuc_bai7", title: "Bài 7: Sự thật trong tác phẩm kí" },
+
+    "P1_BAI_8": { cardId: "card-bai8", tagId: "tag-bai8", actionsId: "actions-bai8", link: "#", modalKey: "kienthuc_bai8", title: "Bài 8: Dữ liệu trong VB Thông tin" },
+    "BAI_8": { cardId: "card-bai8", tagId: "tag-bai8", actionsId: "actions-bai8", link: "#", modalKey: "kienthuc_bai8", title: "Bài 8: Dữ liệu trong VB Thông tin" },
+
+    "P1_BAI_9": { cardId: "card-bai9", tagId: "tag-bai9", actionsId: "actions-bai9", link: "#", modalKey: "kienthuc_bai9", title: "Bài 9: Văn học và Cuộc đời" },
+    "BAI_9": { cardId: "card-bai9", tagId: "tag-bai9", actionsId: "actions-bai9", link: "#", modalKey: "kienthuc_bai9", title: "Bài 9: Văn học và Cuộc đời" },
+
+    // PHẦN 2: CHUYÊN ĐỀ THỂ LOẠI & KĨ NĂNG
+    "P2_THO": { cardId: "card-p2-tho", tagId: "tag-p2-tho", actionsId: "actions-p2-tho", link: "P2_THE_LOAI_THO.html", modalKey: "trithuc_tho", title: "Chuyên đề Thể loại Thơ" },
+    "P2_TRUYEN": { cardId: "card-p2-truyen", tagId: "tag-p2-truyen", actionsId: "actions-p2-truyen", link: "P2_THE_LOAI_TRUYEN.html", modalKey: "trithuc_truyen", title: "Chuyên đề Truyện & Tiểu thuyết" },
+    "P2_NGHI_LUAN": { cardId: "card-p2-nghiluan", tagId: "tag-p2-nghiluan", actionsId: "actions-p2-nghiluan", link: "#", modalKey: "trithuc_nghiluan", title: "Chuyên đề Văn bản Nghị luận" },
+    "P2_THONG_TIN": { cardId: "card-p2-thongtin", tagId: "tag-p2-thongtin", actionsId: "actions-p2-thongtin", link: "#", modalKey: "trithuc_thongtin", title: "Chuyên đề Văn bản Thông tin" },
+    "P2_KI": { cardId: "card-p2-ki", tagId: "tag-p2-ki", actionsId: "actions-p2-ki", link: "#", modalKey: "trithuc_ki", title: "Chuyên đề Tác phẩm Kí" },
+    "P2_KICH": { cardId: "card-p2-kich", tagId: "tag-p2-kich", actionsId: "actions-p2-kich", link: "#", modalKey: "trithuc_kich", title: "Chuyên đề Hài kịch & Bi kịch" },
+    "P2_VIET_DOAN": { cardId: "card-p2-vietdoan", tagId: "tag-p2-vietdoan", actionsId: "actions-p2-vietdoan", link: "#", modalKey: "viet_doan_tips", title: "Rèn Viết Đoạn văn 200 chữ" },
+    "P2_VIET_BAI": { cardId: "card-p2-vietbai", tagId: "tag-p2-vietbai", actionsId: "actions-p2-vietbai", link: "#", modalKey: "viet_bai_tips", title: "Rèn Viết Bài văn 600 chữ" },
+
+    // PHẦN 3: PHÒNG THI THỬ
+    "P3_DE_01": { cardId: "card-p3-de01", tagId: "tag-p3-de01", actionsId: "actions-p3-de01", link: "#", modalKey: "", title: "Đề Khảo sát Số 01: Thơ hiện đại" },
+    "DE_THI_THU_01": { cardId: "card-p3-de01", tagId: "tag-p3-de01", actionsId: "actions-p3-de01", link: "#", modalKey: "", title: "Đề Khảo sát Số 01: Thơ hiện đại" },
+    "P3_DE_02": { cardId: "card-p3-de02", tagId: "tag-p3-de02", actionsId: "actions-p3-de02", link: "#", modalKey: "", title: "Đề Khảo sát Số 02: Truyện ngắn" },
+    "P3_DE_03": { cardId: "card-p3-de03", tagId: "tag-p3-de03", actionsId: "actions-p3-de03", link: "#", modalKey: "", title: "Đề Khảo sát Số 03: VB Thông tin & NL" }
+  };
+
+  function updateCardStatus(topicId, status) {
+    const info = TOPIC_CARDS[topicId];
+    if (!info) return;
+
+    const card = document.getElementById(info.cardId);
+    const tag = document.getElementById(info.tagId);
+    const actions = document.getElementById(info.actionsId);
+
+    if (!card || !tag || !actions) return;
+
+        if (status === 'OPEN') {
+      card.classList.add('featured');
+      tag.className = 'tag tag-ready';
+      tag.textContent = 'Đã mở đề';
+      actions.innerHTML = `
+        <a href="${info.link}" class="btn btn-primary">📝 Tự Đánh Giá</a>
+        <button onclick="openPromptModal('${info.modalKey}')" class="btn btn-secondary">${info.modalKey.startsWith('trithuc') ? '💡 Đặc trưng thể loại' : '💡 Tóm tắt nội dung chính'}</button>
+      `;
+    } else if (status === 'TEST') {
+      card.classList.add('featured');
+      tag.className = 'tag tag-ready';
+      tag.style.background = '#e0f2fe';
+      tag.style.color = '#0284c7';
+      tag.textContent = '🧪 Đang kiểm thử';
+      actions.innerHTML = `
+        <a href="${info.link}" class="btn btn-primary" style="background:#0284c7; border-color:#0284c7;">🧪 Vào Kiểm Thử</a>
+        <button onclick="openPromptModal('${info.modalKey}')" class="btn btn-secondary">${info.modalKey.startsWith('trithuc') ? '💡 Đặc trưng thể loại' : '💡 Tóm tắt nội dung chính'}</button>
+      `;
+    } else {
+      // If already open by another alias, keep open
+      if (tag.textContent !== 'Đã mở đề') {
+        card.classList.remove('featured');
+        tag.className = 'tag tag-soon';
+        tag.textContent = 'Sắp mở';
+        actions.innerHTML = `
+          <button class="btn btn-disabled" disabled>⏳ Theo tiến trình</button>
+          <button onclick="openPromptModal('${info.modalKey}')" class="btn btn-secondary">${info.modalKey.startsWith('trithuc') ? '📖 Đặc trưng thể loại' : '📖 Tóm tắt nội dung chính'}</button>
+        `;
+      }
+    }
+  }
+
+  function checkAllRemoteStatus(showToastNotice) {
+    const pill = document.getElementById('live-status-pill');
+    const refreshBtn = document.getElementById('btn-refresh-status');
+    if (refreshBtn) refreshBtn.innerHTML = '⏳ Đang kiểm tra...';
+
+    const queries = [
+      'P1_BAI_1', 'TRUYEN_12', 'P1_BAI_2', 'TAY_TIEN', 'THO_12',
+      'P1_BAI_3', 'P1_BAI_4', 'P1_BAI_5', 'P1_BAI_6', 'P1_BAI_7', 'P1_BAI_8', 'P1_BAI_9',
+      'P2_THO', 'P2_TRUYEN', 'P2_NGHI_LUAN', 'P2_THONG_TIN', 'P2_KI', 'P2_KICH',
+      'P2_VIET_DOAN', 'P2_VIET_BAI',
+      'P3_DE_01', 'DE_THI_THU_01', 'P3_DE_02', 'P3_DE_03'
+    ];
+    let completed = 0;
+
+    queries.forEach(function(tid) {
+      const script = document.createElement('script');
+      const callbackName = '__onStatusLoaded_' + tid.replace(/[^a-zA-Z0-9]/g, '_');
+      
+      window[callbackName] = function(data) {
+        completed++;
+        if (data && data.status === 'success') {
+          updateCardStatus(tid, data.examStatus || 'CLOSED');
+        }
+        if (completed === queries.length) {
+          finishCheck();
+        }
+      };
+
+      script.src = GOOGLE_SHEETS_URL + '?action=check&topicId=' + encodeURIComponent(tid) + '&callback=' + callbackName + '&_t=' + Date.now();
+      script.onerror = function() {
+        completed++;
+        if (completed === queries.length) finishCheck();
+      };
+      document.body.appendChild(script);
+    });
+
+    function finishCheck() {
+      const now = new Date();
+      const pad = function(n) { return (n < 10 ? '0' : '') + n; };
+      const timeStr = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+
+      if (pill) {
+        pill.innerHTML = '🟢 <strong>Trực tuyến:</strong> Cập nhật lúc ' + timeStr;
+        pill.style.background = '#f0fdf4';
+        pill.style.color = '#166534';
+      }
+      if (refreshBtn) {
+        refreshBtn.innerHTML = '🔄 Kiểm tra tình trạng';
+      }
+      if (showToastNotice) {
+        showIndexToast('🟢 Đã cập nhật trạng thái đề thi mới nhất từ Google Sheets!');
+      }
+    }
+
+    setTimeout(finishCheck, 4000);
+  }
+
+  function showIndexToast(msg) {
+    const t = document.getElementById('toast-index');
+    if (!t) return;
+    t.textContent = msg;
+    t.style.display = 'block';
+    t.style.position = 'fixed';
+    t.style.bottom = '24px';
+    t.style.right = '24px';
+    t.style.background = '#0f172a';
+    t.style.color = '#fff';
+    t.style.padding = '12px 20px';
+    t.style.borderRadius = '10px';
+    t.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+    t.style.zIndex = '9999';
+    t.style.fontWeight = '600';
+    setTimeout(function() { t.style.display = 'none'; }, 3500);
+  }
+
+  // FEEDBACK MODAL FUNCTIONS
+  function openFeedbackModal(defaultLesson, defaultPosition) {
+    if (defaultLesson) {
+      const sel = document.getElementById('fb-lesson');
+      if (sel) sel.value = defaultLesson;
+    }
+    if (defaultPosition) {
+      const pos = document.getElementById('fb-position');
+      if (pos) pos.value = defaultPosition;
+    }
+    document.getElementById('feedbackModal').style.display = 'flex';
+  }
+
+  function closeFeedbackModal() {
+    document.getElementById('feedbackModal').style.display = 'none';
+  }
+
+  function closeFeedbackModalOutside(e) {
+    if (e.target.id === 'feedbackModal') closeFeedbackModal();
+  }
+
+  function submitFeedback(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btn-submit-fb');
+    btn.disabled = true;
+    btn.textContent = '⏳ Đang gửi...';
+
+    const lesson = document.getElementById('fb-lesson').value;
+    const position = document.getElementById('fb-position').value;
+    const type = document.getElementById('fb-type').value;
+    const contentText = document.getElementById('fb-content').value;
+    const sender = document.getElementById('fb-sender').value || 'Ẩn danh';
+    const className = document.getElementById('fb-class').value || '--';
+
+    const payload = {
+      action: 'feedback',
+      timestamp: new Date().toLocaleString('vi-VN'),
+      lesson: lesson,
+      position: position,
+      type: type,
+      content: contentText,
+      sender: sender,
+      className: className
+    };
+
+    // Send via Image Ping / GET
+    const query = 'action=feedback' +
+      '&lesson=' + encodeURIComponent(lesson) +
+      '&position=' + encodeURIComponent(position) +
+      '&type=' + encodeURIComponent(type) +
+      '&content=' + encodeURIComponent(contentText) +
+      '&sender=' + encodeURIComponent(sender) +
+      '&className=' + encodeURIComponent(className);
+
+    try {
+      const img = new Image();
+      img.src = GOOGLE_SHEETS_URL + '?' + query + '&_t=' + Date.now();
+    } catch(err) {}
+
+    setTimeout(function() {
+      btn.disabled = false;
+      btn.textContent = '📤 Gửi góp ý';
+      closeFeedbackModal();
+      document.getElementById('feedbackForm').reset();
+      showIndexToast('✅ Cảm ơn phản hồi quý báu của Thầy/Cô và các em học sinh!');
+    }, 1000);
+  }
+
+  const TEACHER_EMAIL = "duyban86@gmail.com";
+
+  async function promptTeacherLogin() {
+    if (!window.SSOBridge) return;
+    const session = await SSOBridge.verifySessionWithServer(true);
+    if (session && session.valid && session.isTeacher) {
+      initAuthBridge();
+      showIndexToast('👑 Đã xác thực Giáo viên hợp lệ qua Google!');
+      return;
+    }
+    alert('🔒 Bảo mật hệ thống (Phiên bản 2.0):\n\nChế độ Giáo viên chỉ mở khi bạn đăng nhập trực tiếp bằng tài khoản Google Giáo viên chính thức (đã loại bỏ nhập email/PIN thủ công).\n\nVui lòng bấm nút "Đăng nhập bằng Google" ngay trên thanh định danh!');
+  }
+
+  function logoutTeacher() {
+    if (!confirm('Bạn có muốn đăng xuất khỏi tài khoản Google hiện tại?')) return;
+    if (window.SSOBridge) SSOBridge.clearSession();
+    initAuthBridge();
+    showIndexToast('👋 Đã đăng xuất an toàn khỏi hệ thống.');
+  }
+
+  async function initAuthBridge() {
+    const infoEl = document.getElementById('auth-bridge-info');
+    const actionEl = document.getElementById('auth-bridge-actions');
+    if (!infoEl || !actionEl || !window.SSOBridge) return;
+
+    const esc = SSOBridge.escapeHtml;
+    const soDiemUrl = SSOBridge.config.soDiemAppUrl;
+    const sheetsUrl = SSOBridge.config.soDiemSheetUrl;
+
+    infoEl.innerHTML = '<div style="font-size:0.82rem; color:#cbd5e1;">⏳ Đang xác thực phiên Google với máy chủ Sổ điểm...</div>';
+    actionEl.innerHTML = '';
+
+    const session = await SSOBridge.verifySessionWithServer();
+
+    // 1. GIÁO VIÊN ĐÃ XÁC THỰC CHỮ KÝ HMAC-SHA256 TỪ MÁY CHỦ
+    if (session && session.valid && session.isTeacher) {
+      const u = session.user || {};
+      const email = u.email || TEACHER_EMAIL;
+      const avatar = u.picture || 'https://ui-avatars.com/api/?name=Teacher&background=f59e0b&color=fff&bold=true';
+      infoEl.innerHTML = `
+        <img src="${esc(avatar)}" alt="Avatar" style="width: 38px; height: 38px; border-radius: 50%; border: 2px solid #f59e0b; flex-shrink: 0;" />
+        <div>
+          <div style="font-weight: 800; color: #fde047; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span>👑 ${esc(u.name || email)}</span>
+            <span style="font-size: 0.72rem; background: #854d0e; color: #fef08a; padding: 2px 8px; border-radius: 9999px; border: 1px solid #eab308; font-weight: 800;">GIÁO VIÊN QUẢN TRỊ</span>
+            <span style="font-size: 0.72rem; background: #064e3b; color: #6ee7b7; padding: 2px 8px; border-radius: 9999px; border: 1px solid #059669; font-weight: 700;">🛡️ Xác thực máy chủ</span>
+          </div>
+          <div style="font-size: 0.78rem; color: #94a3b8; font-family: monospace;">${esc(email)}</div>
+        </div>
+      `;
+      actionEl.innerHTML = `
+        <a href="${esc(sheetsUrl)}" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; background: #059669; color: #fff; border-radius: 10px; font-size: 0.8rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #10b981;">
+          <span>📊</span> Sổ Điểm Sheets
+        </a>
+        <a href="${esc(soDiemUrl)}" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; background: #4338ca; color: #fff; border-radius: 10px; font-size: 0.8rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #6366f1;">
+          <span>📋</span> Web Sổ Điểm
+        </a>
+        <button onclick="logoutTeacher()" style="padding: 8px 12px; background: transparent; color: #fca5a5; border-radius: 10px; font-size: 0.8rem; font-weight: 700; border: 1px solid #ef4444; cursor: pointer;">
+          Đăng xuất
+        </button>
+      `;
+      return;
+    }
+
+    // 2. HỌC SINH ĐÃ XÁC THỰC & LIÊN KẾT DANH TÍNH
+    if (session && session.valid && session.bound && session.student) {
+      const st = session.student;
+      const u = session.user || {};
+      const avatar = u.picture || `https://ui-avatars.com/api/?name=${encodeURIComponent(st.name)}&background=6366f1&color=fff&bold=true`;
+      infoEl.innerHTML = `
+        <img src="${esc(avatar)}" alt="Avatar" style="width: 36px; height: 36px; border-radius: 50%; border: 2px solid #818cf8; flex-shrink: 0;" />
+        <div>
+          <div style="font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span>${esc(st.name)}</span>
+            <span style="font-size: 0.75rem; background: #312e81; color: #c7d2fe; padding: 2px 8px; border-radius: 9999px; border: 1px solid #4f46e5; font-weight: 800;">Lớp ${esc(st.lop)} (STT: #${esc(st.stt)})</span>
+            <span style="font-size: 0.75rem; background: #064e3b; color: #6ee7b7; padding: 2px 8px; border-radius: 9999px; border: 1px solid #059669; font-weight: 700;">✓ Đã xác thực Google</span>
+          </div>
+          <div style="font-size: 0.78rem; color: #94a3b8; font-family: monospace;">${esc(st.email || u.email || '')}</div>
+        </div>
+      `;
+      actionEl.innerHTML = `
+        <a href="${esc(soDiemUrl)}" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; background: #4338ca; color: #fff; border-radius: 10px; font-size: 0.8rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #6366f1;">
+          <span>📊</span> Sổ Điểm Cá Nhân
+        </a>
+        <button onclick="logoutTeacher()" style="padding: 8px 12px; background: transparent; color: #cbd5e1; border-radius: 10px; font-size: 0.78rem; font-weight: 600; border: 1px solid #475569; cursor: pointer;">
+          Đăng xuất
+        </button>
+      `;
+      return;
+    }
+
+    // 3. ĐÃ ĐĂNG NHẬP GOOGLE NHƯNG CHƯA LIÊN KẾT TÊN LỚP LẦN ĐẦU
+    if (session && session.valid && !session.isTeacher && !session.bound) {
+      const email = (session.user && session.user.email) || '';
+      infoEl.innerHTML = `
+        <div style="width: 34px; height: 34px; border-radius: 10px; background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.4); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">⚠️</div>
+        <div>
+          <div style="font-weight: 700; color: #fde68a;">Đã đăng nhập (${esc(email)}) — Cần liên kết danh tính lần đầu</div>
+          <div style="font-size: 0.78rem; color: #cbd5e1;">Bấm nút bên cạnh để chọn Lớp &amp; Họ tên của bạn trên Sổ điểm (chỉ cần làm 1 lần duy nhất).</div>
+        </div>
+      `;
+      actionEl.innerHTML = `
+        <a href="${esc(soDiemUrl)}" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; background: #d97706; color: #fff; border-radius: 10px; font-size: 0.8rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #f59e0b;">
+          <span>🔗</span> Liên kết danh tính ngay
+        </a>
+        <button onclick="logoutTeacher()" style="padding: 8px 12px; background: transparent; color: #cbd5e1; border-radius: 10px; font-size: 0.78rem; font-weight: 600; border: 1px solid #475569; cursor: pointer;">
+          Đăng xuất
+        </button>
+      `;
+      return;
+    }
+
+    // 4. CHƯA ĐĂNG NHẬP -> HIỂN THỊ NÚT ĐĂNG NHẬP GOOGLE TRỰC TIẾP (SSO 2 CHIỀU)
+    infoEl.innerHTML = `
+      <div style="width: 34px; height: 34px; border-radius: 10px; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.4); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">🔐</div>
+      <div>
+        <div style="font-weight: 700; color: #e2e8f0;">Đăng nhập Google 1 lần — Dùng chung Ôn tập &amp; Sổ điểm</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1;">Học sinh và Giáo viên bấm nút Đăng nhập Google bên cạnh để tự động đồng bộ danh tính.</div>
+      </div>
+    `;
+    actionEl.innerHTML = `
+      <div id="nguvan-google-signin-btn" style="display:inline-flex; align-items:center;"></div>
+      <a href="${esc(soDiemUrl)}" target="_blank" rel="noopener noreferrer" style="padding: 7px 12px; background: #334155; color: #e2e8f0; border-radius: 10px; font-size: 0.78rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #475569;">
+        <span>📋</span> Mở Sổ Điểm
+      </a>
+    `;
+    const btnHost = document.getElementById('nguvan-google-signin-btn');
+    SSOBridge.renderGoogleSignInButton(
+      btnHost,
+      function () {
+        initAuthBridge();
+        showIndexToast('✅ Đăng nhập Google thành công! Đã đồng bộ SSO với Sổ Điểm.');
+      },
+      function (err) {
+        alert('❌ ' + (err && err.message ? err.message : 'Đăng nhập Google thất bại!'));
+      }
+    );
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    initAuthBridge();
+    checkAllRemoteStatus(false);
+  });
+  
+
+function switchGenreTab(tabId) {
+  const tabContents = document.querySelectorAll('.genre-tab-content');
+  tabContents.forEach(tc => tc.style.display = 'none');
+
+  const activeContent = document.getElementById(tabId);
+  if (activeContent) activeContent.style.display = 'block';
+
+  const tabBtns = document.querySelectorAll('.genre-tab-btn');
+  tabBtns.forEach(btn => {
+    btn.classList.remove('active');
+    btn.style.background = 'transparent';
+    btn.style.color = '#64748b';
+    btn.style.boxShadow = 'none';
+  });
+
+  const currentBtn = event ? event.currentTarget : null;
+  if (currentBtn) {
+    currentBtn.classList.add('active');
+    currentBtn.style.background = '#ffffff';
+    currentBtn.style.color = '#831843';
+    currentBtn.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+  }
+}
+
+</script>
+
+
+  <!-- GENERAL TOPIC MODAL (TÓM TẮT NỘI DUNG CHÍNH & ĐẶC TRƯNG THỂ LOẠI) -->
+  <div id="generalModal" class="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK / BUG REPORT MODAL -->
+  <div id="feedbackModal" class="modal-overlay" onclick="closeFeedbackModalOutside(event)">
+    <div class="modal-content" style="max-width:550px;">
+      <button class="modal-close" onclick="closeFeedbackModal()">✕</button>
+      <h3 style="font-size:1.25rem; font-weight:800; color:#831843; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
+        <span>💬</span> BÁO CÁO SAI SÓT HOẶC GÓP Ý
+      </h3>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">
+        Đóng góp của Thầy/Cô và các em học sinh giúp hệ thống đề thi ngày càng hoàn thiện và chính xác hơn.
+      </p>
+
+      <form id="feedbackForm" onsubmit="submitFeedback(event)">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label style="font-size:0.8rem; font-weight:700; color:#475569; display:block; margin-bottom:4px;">BÀI HỌC / CHUYÊN ĐỀ (*)</label>
+            <select id="fb-lesson" class="input-control" style="width:100%; padding:10px; border-radius:8px; border:1.5px solid #cbd5e1;" required>
+              <option value="Bài 1: Khả năng lớn lao của tiểu thuyết">Bài 1: Khả năng lớn lao của tiểu thuyết</option>
+              <option value="Bài 2: Những thế giới thơ (Tây Tiến)">Bài 2: Những thế giới thơ (Tây Tiến)</option>
+              <option value="Chuyên đề: Thể loại Truyện">Chuyên đề: Thể loại Truyện</option>
+              <option value="Chuyên đề: Thể loại Thơ">Chuyên đề: Thể loại Thơ</option>
+              <option value="Chuyên đề: Văn bản Nghị luận">Chuyên đề: Văn bản Nghị luận</option>
+              <option value="Giao diện / Tính năng chung">Giao diện / Tính năng chung của hệ thống</option>
+            </select>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div>
+              <label style="font-size:0.8rem; font-weight:700; color:#475569; display:block; margin-bottom:4px;">VỊ TRÍ / CÂU SỐ (NẾU CÓ)</label>
+              <input type="text" id="fb-position" class="input-control" placeholder="Ví dụ: Câu 12, Đề thi..." style="width:100%; padding:10px; border-radius:8px; border:1.5px solid #cbd5e1;">
+            </div>
+            <div>
+              <label style="font-size:0.8rem; font-weight:700; color:#475569; display:block; margin-bottom:4px;">LOẠI PHẢN ÁNH (*)</label>
+              <select id="fb-type" class="input-control" style="width:100%; padding:10px; border-radius:8px; border:1.5px solid #cbd5e1;" required>
+                <option value="Báo lỗi đáp án / giải thích">Báo lỗi đáp án / giải thích</option>
+                <option value="Báo lỗi chính tả / trích dẫn">Báo lỗi chính tả / trích dẫn</option>
+                <option value="Góp ý cải tiến giao diện">Góp ý cải tiến giao diện</option>
+                <option value="Đề xuất bổ sung nội dung">Đề xuất bổ sung nội dung</option>
+                <option value="Ý kiến khác">Ý kiến khác</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:0.8rem; font-weight:700; color:#475569; display:block; margin-bottom:4px;">NỘI DUNG CHI TIẾT (*)</label>
+            <textarea id="fb-content" class="input-control" rows="4" placeholder="Mô tả cụ thể sai sót hoặc ý kiến đóng góp của bạn..." style="width:100%; padding:10px; border-radius:8px; border:1.5px solid #cbd5e1; font-family:inherit;" required></textarea>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div>
+              <label style="font-size:0.8rem; font-weight:700; color:#475569; display:block; margin-bottom:4px;">HỌ TÊN NGƯỜI GỬI (Tùy chọn)</label>
+              <input type="text" id="fb-sender" class="input-control" placeholder="Tên Giáo viên / Học sinh" style="width:100%; padding:10px; border-radius:8px; border:1.5px solid #cbd5e1;">
+            </div>
+            <div>
+              <label style="font-size:0.8rem; font-weight:700; color:#475569; display:block; margin-bottom:4px;">LỚP HỌC (Tùy chọn)</label>
+              <input type="text" id="fb-class" class="input-control" placeholder="12A08, 12A13..." style="width:100%; padding:10px; border-radius:8px; border:1.5px solid #cbd5e1;">
+            </div>
+          </div>
+
+          <div style="margin-top:8px; display:flex; gap:10px; justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeFeedbackModal()">Đóng</button>
+            <button type="submit" class="btn btn-primary" id="btn-submit-fb">📤 Gửi góp ý</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-index" class="toast"></div>
+</body>
+</html>

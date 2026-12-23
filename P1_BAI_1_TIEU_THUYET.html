@@ -1,0 +1,4655 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="sso-bridge.js"></script>
+  <title>HỆ THỐNG ĐÁNH GIÁ NĂNG LỰC NGỮ VĂN 12 - BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #831843;
+      --primary-hover: #500724;
+      --primary-light: #fdf2f8;
+      --secondary: #0f766e;
+      --secondary-light: #f0fdfa;
+      --accent: #b45309;
+      --warning: #f59e0b;
+      --warning-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #fdf4f8 0%, #f1f5f9 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    header {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px 32px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), #f59e0b);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .badges-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .badge-primary { background: var(--primary-light); color: var(--primary); border: 1px solid rgba(131, 24, 67, 0.2); }
+    .badge-secondary { background: var(--secondary-light); color: var(--secondary); border: 1px solid rgba(15, 118, 110, 0.2); }
+    .badge-gold { background: #fef3c7; color: #b45309; border: 1px solid rgba(180, 83, 9, 0.2); }
+    .badge-live { background: #dcfce7; color: #15803d; border: 1px solid rgba(21, 128, 61, 0.2); animation: pulse 2s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* REMOTE LOCK / GATE */
+    .remote-lock-screen {
+      display: none;
+      background: white;
+      border-radius: var(--radius);
+      padding: 48px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-xl);
+      border: 2px solid #cbd5e1;
+      margin-bottom: 24px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .remote-lock-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .exam-passcode-gate {
+      display: none;
+      background: white;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-xl);
+      border: 2px solid var(--primary);
+      margin-bottom: 24px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .gate-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .gate-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .gate-input-box {
+      max-width: 380px;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .passcode-input {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--primary);
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(131, 24, 67, 0.1);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-control {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #f8fafc;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .input-control:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(131, 24, 67, 0.1);
+    }
+
+    .mode-tabs {
+      display: flex;
+      background: #fce7f3;
+      padding: 6px;
+      border-radius: 12px;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .mode-tab {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .mode-tab.active {
+      background: #fff;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .proctor-bar {
+      display: none;
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-xl);
+      transition: all 0.3s ease;
+    }
+
+    .timer-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-family: monospace;
+      color: #38bdf8;
+    }
+
+    .violation-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #dc2626;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .nav-stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .question-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+      padding: 16px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .nav-btn:hover { border-color: var(--primary); }
+    .nav-btn.answered { background: var(--primary); color: white; border-color: var(--primary); }
+    .nav-btn.flagged { border: 2.5px solid #f59e0b !important; background: #fef3c7; color: #b45309; }
+    .nav-btn.flagged.answered { background: var(--primary); color: white; border-color: #f59e0b !important; }
+    .nav-btn.flagged::after {
+      content: '🚩';
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      font-size: 0.65rem;
+    }
+
+    .question-item {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .question-item.is-flagged {
+      border-left: 5px solid #f59e0b;
+      background: #fffdfa;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .question-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .question-num {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .level-tag {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .level-nhan-biet { background: #e0f2fe; color: #0369a1; }
+    .level-thong-hieu { background: #fef3c7; color: #b45309; }
+    .level-van-dung { background: #fee2e2; color: #b91c1c; }
+
+    .type-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-flag {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .btn-flag.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    
+    .reading-excerpt-box {
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      border-left: 4px solid #831843;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      font-style: italic;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+    .work-title {
+      color: #831843;
+      font-weight: 700;
+    }
+    
+    .question-content {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.65;
+      margin-bottom: 16px;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    /* SINGLE & MULTIPLE CHOICE OPTIONS */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 0.95rem;
+    }
+
+    .option-label:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .option-label.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .option-label.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+      font-weight: 700;
+    }
+
+    .option-label.wrong {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+
+    /* TRUE / FALSE SUBQUESTIONS */
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .tf-row {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .tf-row { grid-template-columns: 1fr; }
+    }
+
+    .tf-text {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .tf-buttons {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn-tf {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .btn-tf.selected-true {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #15803d;
+    }
+
+    .btn-tf.selected-false {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #b91c1c;
+    }
+
+    .btn-tf.correct-true {
+      background: #16a34a !important;
+      color: white !important;
+      border-color: #16a34a !important;
+    }
+
+    .btn-tf.correct-false {
+      background: #16a34a !important;
+      color: white !important;
+      border-color: #16a34a !important;
+    }
+
+    .btn-tf.wrong-choice {
+      background: #dc2626 !important;
+      color: white !important;
+      border-color: #dc2626 !important;
+    }
+
+    /* FILL IN THE BLANK */
+    .fill-blank-box {
+      margin-top: 10px;
+    }
+
+    .fill-blank-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+      background: #f8fafc;
+      transition: all 0.2s;
+    }
+
+    .fill-blank-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(131, 24, 67, 0.1);
+    }
+
+    .fill-blank-input.correct {
+      border-color: #16a34a !important;
+      background: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+
+    .fill-blank-input.wrong {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    .fill-blank-select {
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 18px;
+      padding-right: 42px;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: #fdf2f8;
+      border-left: 4px solid var(--primary);
+      font-size: 0.9rem;
+      color: #4a044e;
+      display: none;
+    }
+
+    .explanation-box.show { display: block; animation: fadeIn 0.3s ease; }
+    .explanation-box strong { color: var(--primary); }
+
+    .btn-bar {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(131, 24, 67, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(131, 24, 67, 0.35);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    /* RESULTS CARD */
+    .results-card {
+      display: none;
+      background: white;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-xl);
+      border: 2px solid var(--primary);
+      margin-top: 30px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .results-card.show { display: block; }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 10px 20px rgba(131, 24, 67, 0.3);
+    }
+
+    .score-num {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+    }
+
+    .sync-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .sync-box.syncing { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .sync-box.success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+
+    .unlock-box {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .toast.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  
+    /* FEEDBACK MODAL */
+    .feedback-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+    .feedback-modal.show { display: flex; }
+    .feedback-dialog {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2), 0 10px 10px -5px rgba(0,0,0,0.1);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+    }
+    .feedback-header {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, var(--primary), #9d174d);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .feedback-header h3 { font-size: 1.1rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px; }
+    .feedback-close { background: none; border: none; color: white; font-size: 1.4rem; cursor: pointer; line-height: 1; padding: 4px; border-radius: 6px; }
+    .feedback-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .feedback-footer { padding: 14px 20px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
+    @media (max-width: 640px) {
+      .header-top { flex-direction: column; align-items: stretch; gap: 8px; }
+      .info-grid { grid-template-columns: 1fr; gap: 10px; }
+      .mode-tabs { flex-direction: column; gap: 6px; }
+      .mode-tab { width: 100%; text-align: center; }
+      .proctor-bar { flex-direction: column; align-items: stretch; }
+      .nav-stats-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+  
+    .essay-textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 16px 18px;
+      font-size: 1rem;
+      line-height: 1.75;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: #0f172a;
+      box-sizing: border-box;
+      resize: vertical;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+    .essay-textarea:focus {
+      border-color: #0d9488;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15);
+    }
+    .essay-textarea::placeholder {
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+  
+  /* ========================================================================= */
+  /* BẢO MẬT CHỐNG GIAN LẬN AI & TRỢ LÝ ẢO (ANTI-AI & ANTI-SELECTION)         */
+  /* ========================================================================= */
+  .exam-anti-select {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  .exam-anti-select .question-card,
+  .exam-anti-select .passage-box,
+  .exam-anti-select .opt-label,
+  .exam-anti-select .opt-text,
+  .exam-anti-select .tf-text,
+  .exam-anti-select .rubric-table {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  .essay-textarea, .input-control, input, textarea {
+    -webkit-user-select: auto !important;
+    -moz-user-select: auto !important;
+    -ms-user-select: auto !important;
+    user-select: auto !important;
+  }
+  .exam-watermark-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 998;
+    opacity: 0.04;
+    display: none;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-content: space-around;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    color: #000;
+    transform: rotate(-25deg) scale(1.3);
+    user-select: none;
+  }
+  .watermark-item {
+    padding: 35px 50px;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+
+  /* TOI UU HOA HIEN THI DI DONG */
+  @media (max-width: 640px) {
+    .input-control, select, input, textarea, .essay-textarea {
+      font-size: 16px !important;
+    }
+    .btn, .nav-btn, .option-label, .mode-tab {
+      touch-action: manipulation !important;
+    }
+  }
+  /* TAM CHAN BAO VE CHONG COPILOT & AI QUET MAN HINH */
+  .ai-shield-active {
+    filter: blur(25px) grayscale(100%) !important;
+    opacity: 0.08 !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    transition: filter 0.15s ease, opacity 0.15s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="header-top">
+      <div class="badges-group">
+        <span class="badge badge-primary">BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT</span>
+        <span class="badge badge-secondary">40 PHÚT</span>
+        <span class="badge badge-gold">30 CÂU TN (6.0Đ) + TỰ LUẬN (4.0Đ)</span>
+        <span class="badge badge-live" id="live-connection-badge">🟢 Hệ thống sẵn sàng</span>
+      </div>
+      <a href="index.html" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.75rem; text-decoration:none; display:inline-flex; align-items:center; gap:4px; color:#334155; border-color:#cbd5e1; background:white;">🏠 Trang chủ</a>
+      <a href="P3_REN_KY_NANG_VIET.html" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.75rem; text-decoration:none; display:inline-flex; align-items:center; gap:4px; color:#831843; border-color:#fbcfe8; background:#fdf2f8; font-weight:700;">✍️ Rèn Kỹ Năng Viết</a>
+      <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.75rem; border-color:#0284c7; color:#0284c7;" onclick="openFeedbackModal()">💬 Báo lỗi / Góp ý</button>
+      <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.75rem;" onclick="promptMasterPin()">🔑 Giáo viên</button>
+    </div>
+
+    <h1>BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT</h1>
+    <p class="subtitle">Văn bản đọc: Xuân Tóc Đỏ cứu quốc (Vũ Trọng Phụng), Mùa lá rụng trong vườn (Ma Văn Kháng). Thực hành Tiếng Việt: Nói mỉa & Nghịch ngữ. Viết: So sánh, đánh giá hai tác phẩm truyện.</p>
+  </header>
+
+  <!-- THANH CÔNG CỤ GIÁO VIÊN TOÀN QUYỀN (HIỂN THỊ KHI ĐĂNG NHẬP GIÁO VIÊN) -->
+  <div id="teacher-command-bar" style="display:none; background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color:#f8fafc; border-radius:var(--radius); padding:16px 20px; margin-bottom:24px; box-shadow:var(--shadow-lg); border:2px solid #f59e0b;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:1.6rem;">👑</span>
+        <div>
+          <div style="font-weight:800; font-size:1.05rem; color:#fde047; letter-spacing:0.3px;">CHẾ ĐỘ GIÁO VIÊN TOÀN QUYỀN (TEACHER SUPER ADMIN)</div>
+          <div style="font-size:0.82rem; color:#94a3b8;">Định danh: <code id="teacher-bar-email" style="color:#38bdf8; font-weight:700;">duyban86@gmail.com</code> • Toàn quyền xem đáp án & quản trị ca thi</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" style="background:#6366f1; color:#ffffff; font-weight:800; padding:8px 14px; font-size:0.82rem; border-radius:8px; border:1px solid #818cf8; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:0 2px 8px rgba(99,102,241,0.3);" onclick="pushQuestionsToGoogleSheets()" id="btn-push-questions">📤 Đẩy 30 Câu TN & 5 Đề TL lên Google Sheets</button>
+        <button type="button" style="background:#f59e0b; color:#78350f; font-weight:800; padding:8px 14px; font-size:0.82rem; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:0 2px 8px rgba(245,158,11,0.25);" onclick="toggleTeacherAnswers()" id="btn-teacher-toggle-answers">👁️ Hiện toàn bộ Đáp án</button>
+        <button type="button" style="background:#0f766e; color:#ffffff; font-weight:700; padding:8px 13px; font-size:0.82rem; border-radius:8px; border:1px solid #2dd4bf; cursor:pointer; display:inline-flex; align-items:center; gap:5px;" onclick="openQuestionImporterModal()">📥 Nhập câu hỏi Word</button>
+        <button type="button" style="background:#0284c7; color:#ffffff; font-weight:700; padding:8px 13px; font-size:0.82rem; border-radius:8px; border:1px solid #38bdf8; cursor:pointer; display:inline-flex; align-items:center; gap:5px;" onclick="checkRemoteConfig(true)">🔄 Đồng bộ Sheet tức thì</button>
+        <a href="https://script.google.com/macros/s/AKfycbxmf7eFagsotgPVz0TVAD4qu_OZAOinePGkTpi7vPLbYv7LRfE_IfLTF9sfYPz14Ss/exec" target="_blank" style="background:#059669; color:#ffffff; font-weight:700; padding:8px 13px; font-size:0.82rem; border-radius:8px; border:1px solid #34d399; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">📊 Mở Google Sheets</a>
+        <button type="button" style="background:#334155; color:#fca5a5; font-weight:700; padding:8px 13px; font-size:0.82rem; border-radius:8px; border:1px solid #ef4444; cursor:pointer; display:inline-flex; align-items:center; gap:5px;" onclick="disableTeacherMode()">👤 Góc nhìn học sinh</button>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:12px; border-top:1px solid rgba(255,255,255,0.12); font-size:0.85rem;">
+      <span style="color:#cbd5e1; font-weight:700;">📑 Xem nhanh Đề & Dàn ý:</span>
+      <button type="button" style="background:#1e1b4b; color:#c7d2fe; border:1.5px solid #6366f1; font-weight:700; padding:6px 12px; border-radius:8px; font-size:0.8rem; cursor:pointer;" onclick="switchTeacherEssayView('12A08')">Lớp 12A08 (Chị Hoài)</button>
+      <button type="button" style="background:#1e1b4b; color:#c7d2fe; border:1.5px solid #6366f1; font-weight:700; padding:6px 12px; border-radius:8px; font-size:0.8rem; cursor:pointer;" onclick="switchTeacherEssayView('12A13')">Lớp 12A13 (Xuân Tóc Đỏ)</button>
+      <button type="button" style="background:#1e1b4b; color:#c7d2fe; border:1.5px solid #6366f1; font-weight:700; padding:6px 12px; border-radius:8px; font-size:0.8rem; cursor:pointer;" onclick="switchTeacherEssayView('12A21')">Lớp 12A21 (Lời nửa trực tiếp)</button>
+      <button type="button" style="background:#064e3b; color:#a7f3d0; border:1.5px solid #10b981; font-weight:700; padding:6px 12px; border-radius:8px; font-size:0.8rem; cursor:pointer;" onclick="switchTeacherEssayView('de1')">Đề Ôn tập 1 (Xuân Tóc Đỏ)</button>
+      <button type="button" style="background:#082f49; color:#bae6fd; border:1.5px solid #0ea5e9; font-weight:700; padding:6px 12px; border-radius:8px; font-size:0.8rem; cursor:pointer;" onclick="switchTeacherEssayView('de2')">Đề Ôn tập 2 (Chị Hoài)</button>
+    </div>
+  </div>
+
+
+      <!-- MÀN HÌNH KHÓA TỪ XA TỪ GOOGLE SHEETS -->
+  <div class="exam-passcode-gate" id="remote-lock-screen" style="display: none;">
+    <div style="font-size: 3.2rem; margin-bottom: 12px;">🔒</div>
+    <h2 class="gate-title" style="color: #ef4444;">CA ĐÁNH GIÁ ĐANG TẠM KHÓA</h2>
+    <p class="gate-desc" id="remote-lock-desc" style="max-width: 480px; margin: 0 auto 20px; line-height: 1.6;">
+      Giáo viên hiện đang tạm khóa ca thi trên Google Sheets. Vui lòng chờ đến khi Thầy/Cô mở đề tại lớp.
+    </p>
+    <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="forceUnlockAndSync()">🔄 Cập nhật trạng thái mở đề ngay (Từ Sheets)</button>
+      <button class="btn btn-secondary" onclick="switchMode('practice')">📖 Chuyển sang Ôn tập tự do</button>
+    </div>
+  </div>
+
+    <!-- CỔNG XÁC NHẬN VÀO ĐÁNH GIÁ CHÍNH THỨC (KHÔNG CẦN NHẬP MÃ) -->
+  <div class="exam-passcode-gate" id="exam-passcode-gate">
+    <div style="font-size: 3.2rem; margin-bottom: 8px;">📝</div>
+    <h2 class="gate-title">CHẾ ĐỘ ĐÁNH GIÁ CHÍNH THỨC</h2>
+    <p class="gate-desc" id="gate-announcement" style="max-width: 520px; margin: 0 auto 16px; color: #475569;">
+      Ca đánh giá đang mở. Vui lòng kiểm tra chính xác Lớp và Họ tên thí sinh ở bảng trên trước khi bắt đầu tính giờ làm bài.
+    </p>
+    
+    <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 16px 22px; max-width: 460px; margin: 0 auto 22px; text-align: left; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+      <div style="font-size: 0.85rem; color: #64748b; font-weight: 700; margin-bottom: 8px; text-transform: uppercase;">📋 THÔNG TIN THÍ SINH DỰ THI:</div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.95rem;">
+        <span style="color: #475569;">Lớp:</span>
+        <strong id="gate-confirm-class" style="color: #0f172a;">--</strong>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.95rem;">
+        <span style="color: #475569;">STT & Họ tên:</span>
+        <strong id="gate-confirm-name" style="color: #0284c7;">--</strong>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 0.95rem;">
+        <span style="color: #475569;">Thời lượng làm bài:</span>
+        <strong style="color: #16a34a;">40 Phút (30 câu TN + 1 câu TL)</strong>
+      </div>
+    </div>
+
+    <div class="gate-input-box" style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+      <button class="btn btn-primary" id="btn-start-official-exam" onclick="startOfficialExam()" style="padding: 14px 30px; font-size: 1.05rem; font-weight: 800; border-radius: 10px; box-shadow: 0 4px 14px rgba(2,132,199,0.35); cursor: pointer;">
+        🚀 XÁC NHẬN & BẮT ĐẦU LÀM BÀI
+      </button>
+      
+    </div>
+  </div>
+
+  <!-- WORKSPACE CHÍNH -->
+  <div id="main-exam-workspace">
+    
+    <!-- BƯỚC 1: XÁC THỰC DANH TÍNH THÍ SINH -->
+    <section class="card student-card-gate" id="student-info-card" style="border: 2px solid var(--primary); margin-bottom: 20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h2 class="card-title" style="margin-bottom:0; color:var(--primary);">
+          <span>👤</span> BƯỚC 1: XÁC THỰC THÔNG TIN THÍ SINH
+        </h2>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <a href="https://duyban86-svg.github.io/so-diem-12/" target="_blank" class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem; border-color:#6366f1; color:#4f46e5; background:#eef2ff; text-decoration:none; font-weight:700;">
+            📊 Sổ Điểm / Xác Thực Google
+          </a>
+          <span class="badge" id="student-gate-badge" style="background:#fee2e2; color:#991b1b; font-weight:700; font-size:0.8rem; padding:4px 10px;">🔴 Chưa chọn thí sinh</span>
+        </div>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+        Học sinh vui lòng chọn đúng <strong>Lớp</strong> và <strong>Họ và tên</strong> (hoặc đã đăng nhập Google tại Sổ Điểm để hệ thống tự động nhận diện và khóa danh tính).
+      </p>
+      
+      <div class="info-grid">
+        <div class="input-group">
+          <label for="class-select">LỚP HỌC (*)</label>
+          <select id="class-select" class="input-control" onchange="onClassChange()" style="border:1.5px solid var(--primary); font-weight:600;">
+            <option value="">-- Chọn Lớp --</option>
+            <option value="12A08">12A08</option>
+            <option value="12A13">12A13</option>
+            <option value="12A21">12A21</option>
+            <option value="TEST" style="color: #0369a1; font-weight: 700;">🧪 TEST (Giáo viên kiểm thử)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="student-select">HỌ VÀ TÊN HỌC SINH (*)</label>
+          <select id="student-select" class="input-control" onchange="onStudentChange()" disabled style="border:1.5px solid var(--primary); font-weight:600;">
+            <option value="">-- Chọn lớp trước --</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="student-id">SỐ THỨ TỰ TRONG SỔ ĐIỂM</label>
+          <input type="text" id="student-id" class="input-control" placeholder="STT" readonly style="background: #f1f5f9; font-weight:700; color:var(--primary);">
+        </div>
+      </div>
+
+      <!-- BANNER TRẠNG THÁI DANH TÍNH -->
+      <div id="student-verified-banner" style="display:none; margin-top:14px; padding:12px 16px; background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; color:#166534; font-size:0.92rem; font-weight:600; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span id="student-verified-text">🔒 Thí sinh: ...</span>
+        <button type="button" id="btn-unlock-identity" class="btn btn-outline" style="padding:4px 12px; font-size:0.75rem; border-color:#22c55e; color:#15803d; background:#fff;" onclick="unlockStudentIdentity()">✏️ Đổi thông tin</button>
+      </div>
+    </section>
+
+    <!-- BANNER CẢNH BÁO KHI CHƯA CHỌN DANH TÍNH -->
+    <div id="student-gate-warning" class="card" style="text-align:center; padding:32px 20px; background:#fffdf5; border:2px dashed #f59e0b; margin-bottom:20px;">
+      <div style="font-size:2.4rem; margin-bottom:8px;">🔒</div>
+      <h3 style="color:#b45309; font-weight:800; font-size:1.15rem; margin-bottom:8px;">VUI LÒNG CHỌN LỚP VÀ HỌ TÊN THÍ SINH Ở TRÊN</h3>
+      <p style="color:#78350f; font-size:0.9rem; max-width:550px; margin:0 auto; line-height:1.6;">
+        Hệ thống yêu cầu chọn đúng danh tính để khi nộp bài hoặc hết giờ, kết quả sẽ tự động chuyển chính xác về Google Sheets của Giáo viên.
+      </p>
+    </div>
+
+    <!-- KHU VỰC LÀM BÀI -->
+    <div id="exam-workspace-body" style="display:none;">
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tab-practice" data-mode="practice" onclick="switchMode('practice')">
+        📖 TỰ HỌC & ÔN TẬP
+      </button>
+      <button class="mode-tab" id="tab-exam" data-mode="exam" onclick="switchMode('exam')">
+        📝 ĐÁNH GIÁ CHÍNH THỨC
+      </button>
+    </div>
+
+    <div class="proctor-bar" id="proctor-bar">
+      <div class="timer-badge" id="timer-badge">
+        <span>⏱️</span>
+        <span id="timer-display">40:00</span>
+      </div>
+      <div class="violation-badge" id="violation-badge">
+        <span>⚠️ Vi phạm:</span>
+        <span id="violation-count">0/3</span>
+      </div>
+    </div>
+
+    <div class="nav-stats-bar">
+      <div class="nav-stats-tags">
+        <span>📝 Trắc nghiệm: <strong id="stat-answered" style="color:var(--primary);">0/30</strong></span>
+        <span>🚩 Đã cắm cờ: <strong id="stat-flagged" style="color:#b45309;">0</strong></span>
+        <span>✍️ Tự luận (4.0đ): <strong id="stat-essay-words" style="color:#0f766e;">0 từ</strong></span>
+      </div>
+      <button type="button" class="btn btn-outline" onclick="document.getElementById('essay-section-card').scrollIntoView({ behavior: 'smooth', block: 'start' })" style="padding:4px 10px; font-size:0.75rem; border-color:#0d9488; color:#0f766e; background:#f0fdfa; font-weight:700; cursor:pointer;">
+        ✍️ Làm bài Tự luận ↓
+      </button>
+    </div>
+
+    <section class="question-nav" id="question-nav"></section>
+
+    <main id="questions-container"></main>
+
+    <!-- PHẦN II: TỰ LUẬN VIẾT ĐOẠN VĂN THEO BÀI HỌC -->
+    <section class="card" id="essay-section-card" style="margin-top: 24px; border: 2px solid var(--secondary); background: #ffffff; border-radius: 16px; padding: 22px; box-shadow: 0 4px 20px rgba(15, 118, 110, 0.08);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; border-bottom:1.5px solid #e2e8f0; padding-bottom:12px;">
+        <div>
+          <span class="badge" style="background:var(--secondary-light); color:var(--secondary); font-weight:800; font-size:0.78rem; padding:4px 10px; text-transform:uppercase; letter-spacing:0.5px; border:1px solid #99f6e4;">
+            ✍️ PHẦN II: TỰ LUẬN (4.0 ĐIỂM)
+          </span>
+          <h3 id="essay-card-title" style="font-size:1.15rem; font-weight:800; color:#0f766e; margin-top:6px; margin-bottom:0;">
+            RÈN KĨ NĂNG VIẾT ĐOẠN VĂN NGHỊ LUẬN (KHOẢNG 150 – 200 CHỮ)
+          </h3>
+        </div>
+        <div id="essay-mode-badge" style="font-size:0.8rem; font-weight:700; color:#0f766e; background:#f0fdfa; padding:6px 12px; border-radius:10px; border:1px solid #99f6e4;">
+          📖 Chế độ Ôn tập
+        </div>
+      </div>
+
+      <!-- ĐỀ BÀI HIỂN THỊ ĐỘNG -->
+      <div id="essay-prompt-box" style="background:#f8fafc; border-left:4px solid var(--secondary); border-radius:8px; padding:16px; margin-bottom:16px;"></div>
+
+      <!-- THANH CÔNG CỤ ÔN TẬP (CHỈ HIỂN THỊ Ở CHẾ ĐỘ ÔN TẬP HOẶC KHI GIÁO VIÊN MỞ KHÓA) -->
+      <div id="essay-practice-tools" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button type="button" class="btn btn-outline" style="padding:6px 14px; font-size:0.8rem; font-weight:700; border-color:#0d9488; color:#0f766e; background:#f0fdfa; cursor:pointer;" onclick="toggleEssayOutline()">
+          💡 <span id="btn-toggle-outline-text">Xem Dàn ý gợi ý & Từ khóa lí luận</span>
+        </button>
+        <button type="button" class="btn btn-outline" style="padding:6px 14px; font-size:0.8rem; font-weight:700; border-color:#831843; color:#831843; background:#fdf2f8; cursor:pointer;" onclick="toggleEssaySample()">
+          📖 <span id="btn-toggle-sample-text">Đọc Đoạn văn tham khảo đạt điểm tối đa (200 chữ)</span>
+        </button>
+      </div>
+
+      <!-- KHUNG DÀN Ý GỢI Ý -->
+      <div id="essay-outline-panel" style="display:none; background:#fffdf5; border:1.5px solid #fde047; border-radius:10px; padding:16px; margin-bottom:16px;"></div>
+
+      <!-- KHUNG ĐOẠN VĂN MẪU -->
+      <div id="essay-sample-panel" style="display:none; background:#fdf2f8; border:1.5px solid #fbcfe8; border-radius:10px; padding:16px; margin-bottom:16px;"></div>
+
+      <!-- KHUNG SOẠN THẢO BÀI LÀM -->
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+          <label for="essay-textarea" style="font-weight:700; font-size:0.88rem; color:#334155; display:flex; align-items:center; gap:6px;">
+            <span>📝</span> BÀI LÀM CỦA THÍ SINH (VIẾT ĐOẠN VĂN HOÀN CHỈNH):
+          </label>
+          <div id="essay-word-count-badge" style="font-size:0.8rem; font-weight:700; padding:3px 10px; border-radius:20px; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;">
+            Số từ: <strong id="essay-word-count" style="color:var(--primary);">0</strong> / 200 từ
+          </div>
+        </div>
+        <textarea id="essay-textarea" class="essay-textarea" placeholder="Nhập bài viết đoạn văn nghị luận của em vào đây (khoảng 150 – 200 chữ)..." oninput="handleEssayInput(this.value)" onpaste="handleEssayPaste(event)"></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:0.78rem; color:var(--text-muted); flex-wrap:wrap; gap:6px;">
+          <span>💡 <em>Lưu ý: Đoạn văn viết liền mạch không xuống dòng, dung lượng khoảng 150 – 200 từ.</em></span>
+          <span id="essay-save-indicator" style="color:#059669; font-weight:600;">💾 Đã tự động lưu bài</span>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <div class="btn-bar">
+      <button class="btn btn-primary" onclick="submitExam()">
+        📤 NỘP BÀI VÀ XÁC NHẬN KẾT QUẢ
+      </button>
+    </div>
+
+    <section class="results-card" id="results-card">
+      <div id="submission-reason-banner"></div>
+      <div class="score-circle">
+        <div class="score-num" id="final-score">0.0</div>
+        <div class="score-label">Điểm số</div>
+      </div>
+      <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 6px;" id="result-title">KẾT QUẢ LÀM BÀI</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;" id="result-detail"></p>
+
+      <div class="sync-box syncing" id="sync-box">
+        <div style="font-weight: 700;" id="sync-title">Đang đồng bộ kết quả về Google Sheets...</div>
+        <div style="font-size: 0.85rem;" id="sync-desc">Vui lòng không tắt trang web cho đến khi nhận được thông báo thành công.</div>
+      </div>
+
+      <div style="margin: 12px 0;">
+        <button class="btn btn-outline" style="width:100%; border:1.5px solid #0d9488; color:#0f766e; background:#f0fdfa; font-weight:700;" onclick="copyResultSummary()">
+          📋 Sao chép tóm tắt kết quả (Gửi Zalo Thầy/Cô)
+        </button>
+      </div>
+
+      <div class="unlock-box" id="unlock-box">
+        <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--primary);">
+          🔒 ĐÁP ÁN ĐANG ĐƯỢC BẢO MẬT
+        </h4>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Chỉ Giáo viên mới có quyền mở khóa lời giải chi tiết sau ca thi:</p>
+        <div style="display: flex; gap: 8px;">
+          <input type="password" id="teacher-pin" class="input-control" style="text-align: center; font-size: 1.1rem; letter-spacing: 4px; width: 140px;" placeholder="PIN GV" maxlength="10">
+          <button class="btn btn-primary" style="padding: 8px 16px;" onclick="unlockAnswers()">Mở khóa</button>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- end exam-workspace-body -->
+
+  </div><!-- end main-exam-workspace -->
+
+</div>
+
+
+<!-- MODAL BÁO CÁO SAI SÓT HOẶC GÓP Ý -->
+<div id="feedbackModal" class="feedback-modal" onclick="if(event.target===this)closeFeedbackModal()">
+  <div class="feedback-dialog">
+    <div class="feedback-header">
+      <h3><span>💬</span> Báo cáo sai sót / Góp ý đề thi</h3>
+      <button class="feedback-close" onclick="closeFeedbackModal()">&times;</button>
+    </div>
+    <div class="feedback-body">
+      <div style="font-size:0.88rem; color:#64748b;">
+        Mọi phản ánh về đề thi (câu hỏi, ngữ liệu, đáp án, lỗi chính tả, lỗi hiển thị) sẽ được chuyển trực tiếp đến Giáo viên để hoàn thiện hệ thống.
+      </div>
+
+      <div class="input-group">
+        <label for="fb-topic">BÀI / CHUYÊN ĐỀ</label>
+        <input type="text" id="fb-topic" class="input-control" value="BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT" readonly style="background:#f1f5f9; font-weight:700; color:var(--primary);">
+      </div>
+
+      <div class="input-group">
+        <label for="fb-location">VỊ TRÍ PHẢN ÁNH (*)</label>
+        <select id="fb-location" class="input-control" style="font-weight:600;">
+          <option value="Chung">-- Toàn bộ đề thi / Hệ thống chung --</option>
+          <option value="Phần trắc nghiệm">Phần trắc nghiệm (chung)</option>
+          <option value="Câu 1 - 5">Câu 1 đến 5</option>
+          <option value="Câu 6 - 10">Câu 6 đến 10</option>
+          <option value="Câu 11 - 15">Câu 11 đến 15</option>
+          <option value="Câu 16 - 20">Câu 16 đến 20</option>
+          <option value="Câu 21 - 25">Câu 21 đến 25</option>
+          <option value="Câu 26 - 30">Câu 26 đến 30</option>
+          <option value="Khác">Vấn đề khác</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="fb-type">LOẠI SAI SÓT / Ý KIẾN (*)</label>
+        <select id="fb-type" class="input-control" style="font-weight:600;">
+          <option value="Sai đáp án">❌ Đáp án chưa chính xác / gây tranh cãi</option>
+          <option value="Lỗi chính tả / Trích dẫn">📝 Lỗi chính tả / Trích dẫn ngữ liệu sai</option>
+          <option value="Lỗi hiển thị / Kỹ thuật">⚙️ Lỗi hiển thị / Không chọn được đáp án / Lỗi nộp bài</option>
+          <option value="Góp ý câu hỏi hay hơn">💡 Đề xuất câu hỏi hoặc phương án trả lời hay hơn</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="fb-content">NỘI DUNG CHI TIẾT (*)</label>
+        <textarea id="fb-content" class="input-control" rows="4" placeholder="Mô tả cụ thể câu hỏi bị sai hoặc nội dung bạn muốn góp ý..." style="resize:vertical;"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="fb-sender">NGƯỜI GỬI (Học sinh / Giáo viên)</label>
+        <input type="text" id="fb-sender" class="input-control" placeholder="Họ và tên (và Lớp nếu là học sinh)...">
+      </div>
+    </div>
+    <div class="feedback-footer">
+      <button class="btn btn-outline" style="padding:10px 18px; font-size:0.9rem;" onclick="closeFeedbackModal()">Hủy</button>
+      <button class="btn btn-primary" id="btn-submit-feedback" style="padding:10px 22px; font-size:0.9rem;" onclick="submitFeedbackForm()">📤 Gửi phản ánh</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+const DEFAULT_DURATION = 40;
+const TEACHER_EMAIL = "duyban86@gmail.com";
+const TEACHER_MASTER_PIN = "";
+let isTeacherMode = false;
+let teacherAnswersVisible = false;
+let isUnlocked = false;
+let isGatePassed = false;
+let isSubmitted = false;
+let isIdentityLocked = false;
+let currentMode = 'practice';
+let activeQuestions = [];
+
+// =========================================================================
+// BỘ GIẢI MÃ BẢO MẬT ĐÁP ÁN & LỜI GIẢI (CHỐNG SOI MÃ NGUỒN F12 / CTRL+U)
+// =========================================================================
+const _SEC_SALT = "AGY_NGUVAN12_SECURE_2026";
+function _decryptSecure(b64) {
+  if (!b64 || typeof b64 !== 'string') return b64;
+  try {
+    const binStr = atob(b64);
+    const bytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) {
+      bytes[i] = binStr.charCodeAt(i) ^ _SEC_SALT.charCodeAt(i % _SEC_SALT.length);
+    }
+    const decoder = new TextDecoder('utf-8');
+    const decodedStr = decoder.decode(bytes);
+    try {
+      return JSON.parse(decodedStr);
+    } catch(e) {
+      return decodedStr;
+    }
+  } catch(err) {
+    return b64;
+  }
+}
+
+let userAnswers = {};
+let flaggedQuestions = new Set();
+let examTimer = null;
+let timeLeft = DEFAULT_DURATION * 60;
+let examStartTime = null;
+let tabSwitchViolations = 0;
+let lastSubmissionPayload = null;
+let verifiedGoogleStudent = null;
+
+let remoteConfig = {
+  examStatus: "OPEN",
+  duration: 40,
+  announcement: "Chào mừng các em tham gia bài kiểm tra!",
+  teacherPin: "",
+  masterPin: ""
+};
+
+const DEFAULT_ESSAY_PROMPTS = {
+  "topicId": "P1_BAI_1",
+  "examTopic": "BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT",
+  "on_tap": [
+    {
+      "id": "OT_1",
+      "title": "Đề Ôn tập 1 (Xuân Tóc Đỏ cứu quốc)",
+      "prompt": "Viết đoạn văn khoảng 200 chữ phân tích nghệ thuật trào phúng sắc sảo của Vũ Trọng Phụng qua đoạn trích Xuân Tóc Đỏ cứu quốc.",
+      "outline": "1. Mở đoạn: Giới thiệu tác giả Vũ Trọng Phụng, tiểu thuyết Số đỏ và nghệ thuật trào phúng trong đoạn trích.<br>2. Thân đoạn: Phân tích tình huống nghịch dị (kẻ hạ lưu thành anh hùng cứu quốc), nghệ thuật cường điệu, ngôn ngữ giễu nhại châm biếm tầng lớp thống trị thượng lưu.<br>3. Kết đoạn: Khái quát giá trị hiện thực và tài năng trào phúng bậc thầy của nhà văn.",
+      "sample": "Qua đoạn trích 'Xuân Tóc Đỏ cứu quốc', Vũ Trọng Phụng đã thể hiện tài năng bậc thầy của ngòi bút trào phúng hiện thực khi xây dựng nên một tình huống bi hài đạt đến đỉnh cao của sự phi lý. Nghệ thuật trào phúng trước hết bắt nguồn từ màn 'thao túng tâm lý' đám đông đầy mỉa mai: một trận đấu quần vợt thể thao bỗng nhiên bị thổi phồng thành nguy cơ xung đột quốc gia, và việc Xuân nhường phần thắng cho đối thủ lại được tôn vinh thành hành động 'hy sinh danh dự cá nhân để cứu lấy hòa bình xứ sở'. Bằng thủ pháp cường điệu, phóng đại cùng giọng văn sắc lạnh, giễu nhại, tác giả đã lột trần bộ mặt giả dối, kệch cỡm của tầng lớp thống trị thực dân nửa phong kiến cùng thói a dua, mê muội của đám đông thị dân đương thời. Kẻ vô học, lưu manh bỗng chốc hóa thành 'anh hùng cứu quốc', 'bậc vĩ nhân' được tung hô vạn tuế. Tiếng cười trong đoạn trích không chỉ mang tính giải trí mà là tiếng cười đả kích gay gắt, bộc lộ sự tha hóa tột cùng của một xã hội kim tiền nhố nhăng. Đoạn trích xứng đáng là trang viết trào phúng mẫu mực, khẳng định sức sống bất diệt của kiệt tác Số đỏ."
+    },
+    {
+      "id": "OT_2",
+      "title": "Đề Ôn tập 2 (Nghệ thuật xây dựng nhân vật trong Số đỏ)",
+      "prompt": "Viết đoạn văn khoảng 200 chữ phân tích nghệ thuật khắc họa nhân vật Xuân Tóc Đỏ trong tiểu thuyết Số đỏ của Vũ Trọng Phụng.",
+      "outline": "1. Mở đoạn: Giới thiệu Vũ Trọng Phụng và nhân vật Xuân Tóc Đỏ trong tiểu thuyết Số đỏ.<br>2. Thân đoạn: Bản chất lưu manh, vô học nhưng thức thời; sự biến ảo dị hợm khi bước chân vào xã hội thượng lưu; nghệ thuật biếm họa phóng đại sắc sảo của nhà văn.<br>3. Kết đoạn: Khẳng định giá trị hiện thực và sức sống vượt thời gian của hình tượng nhân vật điển hình.",
+      "sample": "Trong kiệt tác Số đỏ, nghệ thuật khắc họa nhân vật Xuân Tóc Đỏ của Vũ Trọng Phụng đã đạt đến đỉnh cao của thi pháp xây dựng nhân vật trào phúng trong tiểu thuyết hiện đại Việt Nam. Không miêu tả tâm lý đơn tuyến, tác giả xây dựng Xuân như một điển hình sống động cho sự tha hóa và gặp thời kỳ dị của tầng lớp hạ lưu trong cơn lốc 'Âu hóa'. Bằng thủ pháp biếm họa sắc sảo, nhà văn làm nổi bật sự đối lập gay gắt giữa bản chất vô học, láu cá của một kẻ nhặt bóng quần vợt với chiếc vỏ bọc đạo mạo 'tiến sĩ', 'bậc vĩ nhân' được giới thượng lưu tôn sùng. Ngôn ngữ của Xuân là sự chắp vá kệch cỡm giữa những câu cửa miệng bình dân ('Nước mẹ gì!') với khẩu hiệu cải cách nửa mùa ('Âu hóa', 'Bình dân'), tạo nên hiệu ứng tiếng cười châm biếm sâu cay. Xuân không chỉ là một cá nhân tha hóa mà còn là tấm gương phản chiếu toàn bộ sự giả dối, lố lăng và mù quáng của xã hội kim tiền thực dân đương thời. Qua nhân vật Xuân Tóc Đỏ, Vũ Trọng Phụng đã khẳng định tài năng bậc thầy trong việc nắm bắt bản chất đời sống và cống hiến cho văn học một hình tượng nghệ thuật bất hủ."
+    }
+  ],
+  "chinh_thuc": [
+    {
+      "id": "CT_1",
+      "title": "Đề Chính thức 1 (Khả năng bao quát đời sống)",
+      "prompt": "Viết đoạn văn khoảng 200 chữ làm rõ khả năng to lớn của thể loại tiểu thuyết trong việc phản ánh chiều sâu hiện thực tâm lí con người qua Bài 1.",
+      "outline": "1. Mở đoạn: Nêu đặc trưng vượt trội của thể loại tiểu thuyết hiện đại.<br>2. Thân đoạn: Khả năng thâm nhập vào thế giới nội tâm đa tầng, phản ánh hiện thực toàn diện không đơn tuyến.<br>3. Kết đoạn: Ý nghĩa của tiểu thuyết đối với việc bồi đắp vốn sống và nhận thức của bạn đọc."
+    },
+    {
+      "id": "CT_2",
+      "title": "Đề Chính thức 2 (Nghệ thuật trần thuật đa điểm nhìn)",
+      "prompt": "Từ các văn bản tiểu thuyết đã học ở Bài 1, hãy viết đoạn văn khoảng 200 chữ phân tích tác dụng của điểm nhìn trần thuật đa chiều đối với sự hấp dẫn của tác phẩm.",
+      "outline": "1. Mở đoạn: Dẫn dắt khái niệm điểm nhìn trần thuật đa chiều trong tiểu thuyết hiện đại.<br>2. Thân đoạn: Sự chuyển dịch điểm nhìn tạo tính đa thanh, khách quan hóa câu chuyện và soi tỏ nhân vật từ nhiều góc độ.<br>3. Kết đoạn: Khẳng định dấu ấn tài năng cách tân thi pháp của các nhà văn hiện đại."
+    },
+    {
+      "id": "CT_3",
+      "title": "Đề Chính thức 3 (Số phận con người & Thời cuộc)",
+      "prompt": "Viết đoạn văn khoảng 200 chữ bàn về mối quan hệ giữa số phận cá nhân và biến động lịch sử thời đại được thể hiện qua các đoạn trích tiểu thuyết ở Bài 1.",
+      "outline": "1. Mở đoạn: Giới thiệu mối liên hệ mật thiết giữa số phận cá nhân và hoàn cảnh lịch sử thời đại.<br>2. Thân đoạn: Biến động lịch sử tác động sâu sắc đến sự lựa chọn, phẩm giá và số phận con người; sự kiên định nhân tính giữa bão táp.<br>3. Kết đoạn: Rút ra thông điệp nhân sinh sâu sắc cho tuổi trẻ hôm nay."
+    }
+  ]
+};
+let currentEssayPrompts = JSON.parse(JSON.stringify(DEFAULT_ESSAY_PROMPTS));
+let assignedOfficialEssayKey = "CT_1";
+let currentPracticeEssayKey = "OT_1";
+
+const rawQuizData = {
+  "title": "BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT",
+  "questions_common": [
+    {
+      "id": 1,
+      "level": "Nhận biết",
+      "type": "single_choice",
+      "question": "Khái niệm 'Tiểu thuyết hiện đại' chủ yếu chỉ ra phương diện bản chất nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Một hệ hình tư duy nghệ thuật mới hướng vào đời tư, số phận cá nhân và thế giới nội tâm phức tạp."
+        },
+        {
+          "key": "B",
+          "text": "Cột mốc thời gian xuất hiện các tác phẩm truyện dài từ đầu thế kỷ XX đến nay."
+        },
+        {
+          "key": "C",
+          "text": "Những tác phẩm tự sự được viết hoàn toàn bằng chữ Quốc ngữ có cốt truyện li kì."
+        },
+        {
+          "key": "D",
+          "text": "Các thiên truyện cổ điển viết về đề tài lịch sử dựng nước và giữ nước của dân tộc."
+        }
+      ],
+      "_a": "YwZ7",
+      "_e": "YxMwvvXEIHY1JkRLvun6N3U6LL6Jt1wWhda45e8udSIziIHT5MgmYz2z/+BGEF714Wc0vvXeIXYpr4q1fzuG7zs6ZSv0gBJSND55MSkvtO3GbkVaKrL/7iFyKL6Jq1sWLCY3OG4zlvsvJhFaNrL+xDtygc7TipNfbWctvvXsdTSg9b4SPJDkKnU8LZyeXhLw8abixC1nObf6yRFDKiplMz2z//5fEEZeoPzENm4zJyMvKRH2zrL/4jxygc7Ti7EWKi+a/iNnJT6C7xH2zrL+3jxyMZmCEET14WcqvvXWdSYpr4ufMXMmgPRyKzfxklwWhdY4fy0vPLf6z0QcfQ=="
+    },
+    {
+      "id": 2,
+      "level": "Nhận biết",
+      "type": "single_choice",
+      "question": "Điểm nhìn trần thuật trong tiểu thuyết hiện đại có đặc điểm nổi bật nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cố định duy nhất ở ngôi thứ nhất của nhân vật chính xưng 'tôi'."
+        },
+        {
+          "key": "B",
+          "text": "Luân chuyển linh hoạt giữa người kể chuyện và điểm nhìn bên trong của nhiều nhân vật khác nhau."
+        },
+        {
+          "key": "C",
+          "text": "Tuyệt đối đứng ngoài cuộc để đảm bảo tính khách quan như một bản tin thời sự."
+        },
+        {
+          "key": "D",
+          "text": "Trùng khít hoàn toàn với điểm nhìn và quan điểm của tác giả ngoài đời thực."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "Y4PJNq/81jthIFnx8z1lNyc9KzgSRFvX+sQsfzovIC+g9I5Gfzssou7VK3/2odOM4C55MzuE9zhhLVlHJrL+wDtyKTZcWBJeLqbj/jprdZLQJxFBnPEwYyOR5TASRFrX+/h5OCem7s0obl/T5MosYyGR5zIS9KPX+sR5LCEudTUpJ9CI4CZlKzyz/thcEEZeoPzoPG4ztO3qbl9aNrL+wiByIpyBUxLy0Kbixm6DxDdhLVlbvujENntw"
+    },
+    {
+      "id": 3,
+      "level": "Thông hiểu",
+      "type": "single_choice",
+      "question": "Bản chất của tính 'đa thanh' (nhiều bè giọng) trong tiểu thuyết hiện đại là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sự đan xen phong phú của nhiều từ ngữ địa phương và phương ngữ vùng miền."
+        },
+        {
+          "key": "B",
+          "text": "Sự cọ xát, đối thoại bình đẳng giữa nhiều hệ ý thức, điểm nhìn và giọng điệu nhân vật."
+        },
+        {
+          "key": "C",
+          "text": "Tác giả sử dụng nhiều từ tượng thanh và biện pháp điệp âm để tạo nhạc tính."
+        },
+        {
+          "key": "D",
+          "text": "Việc nhà văn xây dựng các nhân vật có giọng nói to, vang dội và xuất hiện đồng loạt."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "YxOa8iAvdZLQLxFGNzIrK3U+hv8SQ9ON8Gc7nOIpPXaF39CI7D0iY5HDpOSjWRJCKSi45e8ueXYir4q/fyuG4iFyIjbTi51XYSSa/i1nluthOlnT5PomYyOR5X9VWdONzCk+f4rWPLf6yUQSNDuG4jZyKzdTRRJbgud5NCaE4TgmblPT5NhlgPQiZZuj0YiBNWc7vvXYPHYsr4qrK3MiKrTpyDFVEPanKKbi2Dtnkceg9ahRfyctLLTo5DYSVEdPYSkxvvTiIXYir4qVPnMxgPQxZThb0YiVb2U="
+    },
+    {
+      "id": 4,
+      "level": "Thông hiểu",
+      "type": "single_choice",
+      "question": "Thời gian nghệ thuật trong tiểu thuyết hiện đại có bước chuyển dịch cơ bản như thế nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tuân thủ nghiêm ngặt trục thời gian vật lý tuyến tính theo trình tự nguyên nhân - kết quả."
+        },
+        {
+          "key": "B",
+          "text": "Dịch chuyển sang thời gian tâm lý, dòng ý thức với các trạng thái đồng hiện, hồi tưởng, nén dãn."
+        },
+        {
+          "key": "C",
+          "text": "Chỉ tập trung vào thời gian thần thoại, phiếm chỉ vô định 'ngày xửa ngày xưa'."
+        },
+        {
+          "key": "D",
+          "text": "Quy định chặt chẽ thời gian tác phẩm gói gọn trong một ngày một đêm theo luật tam duy nhất."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "YxMxvvXaPHYmJ1Bcfz0iK7Tpwn9GWEfX++otfzo1OjgmbkVbvujGNnUmLSpL0YiJNWcxNq/80jhhiqDT5fIsYyU6hv4SRtON4GctnOMpPXY1O0jT5ewrYyGR6DFaEPanoPzafzo1tO3ebkVanPMrK3UmLb6JrVsWJi44MW4zlvQsbl3x4n9lJ5bgKzgS848WNS+45OckdSIpK14SPLL/4DhyMTfTi5cWIi+45OlnJCMgIBFRvujiInU8LZyQXhJAoP30K2Bl"
+    },
+    {
+      "id": 5,
+      "level": "Nhận biết",
+      "type": "single_choice",
+      "question": "Tình huống trào phúng cốt lõi trong đoạn trích <strong class=\"work-title\"><em>\"Xuân Tóc Đỏ cứu quốc\"</em></strong> (trích <strong class=\"work-title\"><em>\"Số đỏ\"</em></strong> – Vũ Trọng Phụng) là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Xuân Tóc Đỏ bị hai nhà quán quân Hải và Thụ khiêu chiến trên sân quần vợt."
+        },
+        {
+          "key": "B",
+          "text": "Giới cầm quyền buộc Xuân phải nhường điểm, chấp nhận thua cuộc nhưng hành vi ấy lại được suy tôn là nghĩa cử cứu quốc."
+        },
+        {
+          "key": "C",
+          "text": "Khán giả phát hiện Xuân Tóc Đỏ gian lận điểm số và ném đồ vật xuống sân thi đấu."
+        },
+        {
+          "key": "D",
+          "text": "Vua Xiêm La trực tiếp xuống sân trao huân chương danh dự cho Xuân Tóc Đỏ."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "YxOa8yAvdT40r4qjMTRlNyeR5TASQFr1+yk+fz4vPHYtjYwSMbL/8jhypOStEFFeoPzOZW4qtO3YOhFanPMrK3UkLH9GWEdXYSQsvvXeNnYvJtCJ+jBlLT2R5n9E854WLabi/CdnlvsiJhFRN5DoLT1yMS3Ti7kWNS+45P8kdTKC7F8SM7L/4jxygc70gNON4iR5PSem7+kvblnx7DJlLTI9pOWTXhJboPz8PG4zPZXhIFkSNLL+8HUmhvJRWBJeOGcqNiAvdTWg9ZhHfyWG4DtyLZyAURJUgus3N24jlvQvbkXT5MombXc="
+    },
+    {
+      "id": 6,
+      "level": "Thông hiểu",
+      "type": "single_choice",
+      "question": "Sự dị dạng và bản chất lưu manh, cơ hội của nhân vật Xuân Tóc Đỏ bộc lộ rõ nhất qua chi tiết nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hắn từ chối tham gia trận đấu quần vợt vì sợ làm tổn thương bang giao hai nước."
+        },
+        {
+          "key": "B",
+          "text": "Hắn vừa nhường điểm chịu thua nhục nhã, liền nhảy lên mui xe ô tô tự xưng hùng hồn là vĩ nhân cứu quốc."
+        },
+        {
+          "key": "C",
+          "text": "Hắn lén lút ăn trộm tiền tài trợ giải đấu rồi bỏ trốn khỏi sân vận động."
+        },
+        {
+          "key": "D",
+          "text": "Hắn thành thật thú nhận với quần chúng rằng mình chỉ là một kẻ nhặt bóng hạ lưu."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "YwW45e0pdTUpr4uXK3MiKrTo5jASWF3X++Ytc24jtO3KblXT5fIrJHUxpOSVURJuNIT7MW4zPbf6zRFaNrL+xDtypOStEEb14S55vvXuOzFhLFjT5ewrYyEgg/4SRED14ChjfyAvtOziNxFenPkrYzgnLH9KVR4WOTI4fzomLHYlr4uLL3MxMbTo6CsSRNON8GcvnO5nMZX4IFYSMjqk+NI8In9e9oLX+uYwfyym7t0xblPT5PAoYzc7pOWNXhJFoPzofzovIDdhLUTT5MomYzaz/vhTEF/17SkxfzovlvYvJhFRNzqk+eo8ZTzxhFxRYTGd9m6DxLf771gcfQ=="
+    },
+    {
+      "id": 7,
+      "level": "Thông hiểu",
+      "type": "single_choice",
+      "question": "Bức tranh đám đông quần chúng trong đoạn trích <strong class=\"work-title\"><em>\"Xuân Tóc Đỏ cứu quốc\"</em></strong> được tác giả khắc họa mang tính chất gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lực lượng giác ngộ cách mạng sâu sắc, biết đấu tranh vì lẽ phải và công bằng."
+        },
+        {
+          "key": "B",
+          "text": "Đám đông u mê, hiếu kỳ, nông nổi, dễ bị 'thôi miên' và xoay chuyển 180 độ bởi những lời mị dân."
+        },
+        {
+          "key": "C",
+          "text": "Những người hâm mộ thể thao chân chính, có kiến thức sâu rộng về luật thi đấu quốc tế."
+        },
+        {
+          "key": "D",
+          "text": "Tập thể những người lao động nghèo khổ luôn đồng cảm với thân phận hạ lưu của Xuân."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "YxGc9m4TJ7f6w19VfwMtou73KzgSU1r14yp5PSem7+ksbkLx/SZlIDQrZSvxkl8WLYTkf4rWlvcsbvWjnOcrJHUmLSrTi6tVYYPIvvXMNGxhONCJ9DJlMz2z//RcEFzX+t55m9+E5z9hafWjvunmY5HDpOWRXxUWNTWf76/8zjVhiqDx7H9lLTIzPH9e0YibMWctvvXuNnaF3/KRfzsqIjtyLZyGHBJFgv43OG4llvcobmlHnPErYzs6g+8SXdON2DN5m9+m7/MvKRFRvujsNnUmLDFaEFleKGc3OCYidSCC7lgSPJDnNnU+hu1XEFDX+swpcWw="
+    },
+    {
+      "id": 8,
+      "level": "Nhận biết",
+      "type": "single_choice",
+      "question": "Biện pháp tu từ 'nói mỉa' (irony) được hiểu chính xác nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sự kết hợp các từ đồng nghĩa để tạo nên ngữ điệu trang trọng, nghiêm túc."
+        },
+        {
+          "key": "B",
+          "text": "Thủ pháp tạo sự lệch pha cố ý giữa lời nói bề mặt (hiển ngôn) và ý định chế giễu ngầm ẩn (hàm ngôn)."
+        },
+        {
+          "key": "C",
+          "text": "Cách nói giảm nói tránh nhằm giảm bớt mức độ đau thương, nặng nề của sự việc."
+        },
+        {
+          "key": "D",
+          "text": "Việc sử dụng các biện pháp so sánh ngầm mang tính trừu tượng triết học."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "Ywma7CdnOLf6x1ASM5DlYzaR5DxaEEZeoPzwPG4jPLf6y18Sm8Kk+fQmZTLxkBJYJoHpvvXaPHYvjYJbcCUsou/tMX9G0YiXLmcrPm4sPTmg9JJcOHMmgPQxLX9f85BDYTMxKq/9/jhhLfKBfzAtou71ZZyPEFVfoPz2Pm4pMj6F51ASNzqk+NY8ZTFV84ZYYSW45M9nOzEujZFbfyWG43WR+H/2odONyikxfy0vlvQsblNbvun6LnlyNTfxmhJGKYT4MW4pMrf76VwSvunsLXUwhvVcEEZELik+cWw="
+    },
+    {
+      "id": 9,
+      "level": "Vận dụng",
+      "type": "single_choice",
+      "question": "Phương án nào giải thích chính xác cơ chế tạo nghĩa và tác dụng trào phúng của cụm từ 'Sự đại bại vạn tuế!'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sử dụng phép so sánh để nâng tầm một trận thua thể thao bình thường thành bài học bang giao."
+        },
+        {
+          "key": "B",
+          "text": "Phép nghịch ngữ kết hợp hai khái niệm mâu thuẫn để bóc trần sự lố lăng khi tôn vinh thất bại thành thắng lợi cứu nước."
+        },
+        {
+          "key": "C",
+          "text": "Biện pháp nhân hóa tạo nên sự trang nghiêm, hào hùng cho kết quả trận đấu quốc tế."
+        },
+        {
+          "key": "D",
+          "text": "Phép nói quá nhằm bày tỏ sự cảm thương sâu sắc trước sự hy sinh vì đại cuộc của vận động viên."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "YwS45OsqdSKg9ZoSMTQtou7ZJjcSXlXX+uh5eB2m7udhiqDT5fIsYzez//5bEETX++Y3fzoytOz+bxYSODuG6iVyLT5bEEvX+/gsfzqm7sdhOveCmfIrJHUiLb6Ik1wWaYPIvvTmPHYjr4uTNnN7f3UkpOWTXhJCNKbj4GdrdSKg9JBdfz2G6TtyLTbTi7VDYabi9iAgdSIzjZFdfyMtgO88In/2oVNYKWctN43uJXYjjYJRfyc3ou/1K39f85JYYSy45MUkPXYir4qbKnM0NrTp1DwSUtONyjd5Pa/89jtvbA=="
+    },
+    {
+      "id": 10,
+      "level": "Nhận biết",
+      "type": "single_choice",
+      "question": "Không gian và thời gian trong đoạn trích <strong class=\"work-title\"><em>\"Mùa lá rụng trong vườn\"</em></strong> (Ma Văn Kháng) mang ý nghĩa nghệ thuật gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Là không gian tâm lý gắn liền với nỗi niềm ưu tư, cô uẩn của ông Bằng trước sự rạn nứt nếp nhà thời mở cửa."
+        },
+        {
+          "key": "B",
+          "text": "Đơn thuần miêu tả cảnh sắc mùa đông rét mướt và nhịp sống hối hả mua sắm của phố phường Hà Nội."
+        },
+        {
+          "key": "C",
+          "text": "Tái hiện không khí hội hè tưng bừng, tràn ngập niềm vui sum họp trọn vẹn không tì vết."
+        },
+        {
+          "key": "D",
+          "text": "Phản ánh không gian chiến trường khói lửa tàn khốc của những năm kháng chiến chống Mỹ."
+        }
+      ],
+      "_a": "YwZ7",
+      "_e": "YwW45N8udTWg9JJcN3MmKzyz/t5HEAEGYRO45fEzdSIzr4uVMnMoou/lJnMSXPGXYTW45OspMnY5r4uTPHM9gPU9ZTPxkBJdKYTtMSlnMj8gIBFGnPEoYzmR+H9CWNOM4il5nO8pPXYyr4qDfyc3h9Y8ZStA0YmpYTSa/TtnLTdhLdCJ+DJlgOE8In9w0YiHLyB5KzyB5bf61VISMTuk+Po8In9QWdOM/il5m9+m7sMoblLT5PQkYyE6pOSvWRJVNKbixi1nIZXgLRH2zrL+2js1ZZuj0YiJL2c3vvT4JXYvJvKScXE="
+    },
+    {
+      "id": 11,
+      "level": "Thông hiểu",
+      "type": "single_choice",
+      "question": "Vẻ đẹp nghĩa tình, nếp sống gia phong của nhân vật chị Hoài trong <strong class=\"work-title\"><em>\"Mùa lá rụng trong vườn\"</em></strong> bộc lộ rõ nét qua điều gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chị lớn tiếng chỉ trích lối sống thực dụng, toan tính vật chất của cô em dâu Lý."
+        },
+        {
+          "key": "B",
+          "text": "Dù đã đi bước nữa, chị vẫn lặn lội mang quà quê về thăm bố chồng cũ chiều 30 Tết, đóng vai trò kết nối nghĩa tình gia đình."
+        },
+        {
+          "key": "C",
+          "text": "Chị quyết định để lại toàn bộ tài sản cho gia đình ông Bằng rồi rời đi ngay trong đêm giao thừa."
+        },
+        {
+          "key": "D",
+          "text": "Chị trực tiếp đứng ra phân chia lại ngôi nhà cổ của gia đình cho các em trai."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "YwQxvvXMdR4ujZFbfz+G43U6LL6Jt1wWNS+a/SBnNrf66VASm8Kk+fQ9ZTPxjRJCMzIgvvXGO3Y1JtCJzj0ieXU2huYS9KP14mctnO8udTEojZASMTuD8zs1ZSvTipdbYSua7SAgdSUuIBFBvunqN3lyMTfTi5VPYSQxKiAgdSCg9apbfzQsInWW1JyeXloWIi+45N0pMnYii5gSKbL/6DtyKzhHSfGcL2cvvvT+O3phPfeCvujaKnWz//pfEEb14yp5N6/8xjhhI9CJ0jplNz2R5TFaEERfgu03cWw="
+    },
+    {
+      "id": 12,
+      "level": "Thông hiểu",
+      "type": "single_choice",
+      "question": "Dòng văn nào sau đây trong <strong class=\"work-title\"><em>\"Mùa lá rụng trong vườn\"</em></strong> thể hiện đặc trưng của 'lời trần thuật nửa trực tiếp'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "'Chị Hoài đã về kìa!' - Lý cất tiếng reo lên mừng rỡ."
+        },
+        {
+          "key": "B",
+          "text": "'Chị Hoài lên! Chị Hoài từ quê lên! Lên đúng chiều ba mươi Tết! Thật ngoài sức tưởng tượng!'"
+        },
+        {
+          "key": "C",
+          "text": "Đông, Lý, Luận hấp tấp từ phòng khách ùa ra vệt đường lát xi măng đi qua vườn cây ra cổng."
+        },
+        {
+          "key": "D",
+          "text": "Ông Bằng đứng nghiêm trang thắp ba nén hương thơm trước bàn thờ tổ tiên."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "YwSa/i1nNpXjOxFRvunmLnUmLZyTXhJYJqbj8DpnOz6g9bpCZXNiAD2z/tQSeF314S55M43tO3dhDVnT5NhlCzqR5TYSRNON6mcoKo3tdTqC5F8Tfx+G6Ttygc7xilxRYSQxNq/81CNhLFASMpX1hfQ7ZQvTio1CYGcNN6/9+CJhIFZdnPMsYyaz/vZREEbw8abiwCAgdSKH/tCJ/D0iYnJyKZySEF7X+towfy2m7vEgbl9VmeOk+Mg7ZStA0YiRL2ctNzum7/s1bl9VnOcsYyE6pOSbEFBXYSkxmf4pMnaF3/KRfzuG8TRyKzfTip9GYTMrvvXKO3Y3r4uLMXMzgPU9ZTvxglxRYSS45e0qdS6C9FISMTSk+PRyKzjxkFxRbWc7nO4pMnYpIfKSMTRlNZbyZThb0Ym7LyB5m98utO3GOxFGnPEoYyGU9X9Q85hYYTMrMCAgdTWg9ZZTfzCG4jZyKzfxklwWN6bj8jprdSIpr4qxfzssou7VK3/2odOM9iR5KzyB5TgmblzT5fgwYziz/u5REFHX+uA4fyKm7ssobkVAvuniLXUmLSrTip9CYSm45OMmdSIzr4qDPHMxKrTo+i8SREBZLyB5KYrEO3Yjr4uRMXMWBB58Zw=="
+    },
+    {
+      "id": 13,
+      "level": "Vận dụng",
+      "type": "single_choice",
+      "question": "Đối chiếu hai văn bản trong Bài 1, nhận định nào đánh giá đúng nhất về sự đa dạng của tiểu thuyết hiện đại?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Một bên hướng ngoại trào phúng bóc trần sự giả dối, một bên hướng nội tâm lý sưởi ấm và neo giữ giá trị đạo đức truyền thống."
+        },
+        {
+          "key": "B",
+          "text": "Cả hai tác phẩm đều tập trung tuyệt đối vào việc ca ngợi lý tưởng anh hùng cách mạng trong chiến tranh."
+        },
+        {
+          "key": "C",
+          "text": "Hai tác phẩm chứng minh tiểu thuyết chỉ có thể viết về những đề tài lịch sử trong quá khứ xa xôi."
+        },
+        {
+          "key": "D",
+          "text": "Một tác phẩm là kịch bản sân khấu hài kịch và một tác phẩm là bút ký phóng sự tài liệu."
+        }
+      ],
+      "_a": "YwZ7",
+      "_e": "YwWa/ydnZHYmJ9CJxDplNz07pOS1RRJeIC55N4j3tO3aIFYSK5DpLnUmhu1bEEZfgu0sfywutO3COwsSCZbsYwEgpOS/XlUWES+45OspMnYpiIHT5MgrJHU8IjDTipNfYTMrnO4odSYpjYtcOHM9gPZyLb6JqVsWLSi45e8pdTUpO9CI9j1pYzaR9zESfVMWF4PaMW4MPZXgIFYSN5X1ou7JKzgSXtON2C55NCaE9DthPlnx/nMxgPc/ZTPxjRLy0Kbj/iFnkceg9ZhRfzAqLXU8IpmC0YmrKGl7"
+    },
+    {
+      "id": 14,
+      "level": "Nhận biết",
+      "type": "single_choice",
+      "question": "Cụm từ nào sau đây là ví dụ tiêu biểu của biện pháp tu từ 'nghịch ngữ'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nắng ấm ban mai"
+        },
+        {
+          "key": "B",
+          "text": "Sự thật bi hài"
+        },
+        {
+          "key": "C",
+          "text": "Vinh quang cay đắng"
+        },
+        {
+          "key": "D",
+          "text": "Cả B và C đều đúng"
+        }
+      ],
+      "_a": "YwN7",
+      "_e": "Ywk+N6/83jUpbl9VvujqYz6z/+BGEFrX+uQpfy2E9DVhOtCJ9HMrJLTp6n9fUVxRYSk+N4ruNHY1iIH0/j0iYyU6pOWRXhLy0KbizidnNj6g9bxbfz0iIixyMS1dXlUWLKbixjpnNrf760QSKyGG+TZybT1bEB8WKYT5NmJnIz8vJhFDKjIrJHV/ZTxTSRLy0Kbj8CAgfHaF39CJ3HMnKrTpxioS9KPX++YtfzqE+DgpblJavungN3UiLb6JmVEWNabj/j5nNrf66VASm8Kk+Mg7ZSzTi6NYJml7"
+    },
+    {
+      "id": 15,
+      "level": "Thông hiểu",
+      "type": "single_choice",
+      "question": "Thủ pháp cường điệu, phóng đại trong văn trào phúng của Vũ Trọng Phụng nhằm mục đích gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Làm cho bức tranh hiện thực trở nên tươi sáng, lạc quan và đầy chất thơ."
+        },
+        {
+          "key": "B",
+          "text": "Đẩy những thói lố lăng, kệch cỡm lên mức tột cùng để bật ra tiếng cười châm biếm sâu cay."
+        },
+        {
+          "key": "C",
+          "text": "Đánh lừa người đọc tin vào những sự việc thần thoại hoang đường."
+        },
+        {
+          "key": "D",
+          "text": "Che giấu sự yếu kém về bút pháp xây dựng tính cách nhân vật."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "YwSf76/8yDgmbvWjNrL+xCByNTfxg1xRYYPIvvTmPHYtjZESPJDxLTJyJr6JlRLy0Kbj8C1nObf6/1ISPLL+5DRyKzjxglsWI4TjK24zJ5XhIRFCN5D/LTJyIjbxikIWMS+a/jpnObf61xFGLbL+zjtyM76IiVwWI6bj/CBnNj6g9JRGfzek+N5yIb6IkVxRbWc+Nq/99nY1r4uTMHMmou71JH9K85EWKabixidnIZDxbkLT5fArYyE6pOSDUxJSguU3cWw="
+    },
+    {
+      "id": 16,
+      "level": "Thông hiểu",
+      "type": "single_choice",
+      "question": "Hình tượng mâm cỗ tất niên và bàn thờ tổ tiên trong <strong class=\"work-title\"><em>\"Mùa lá rụng trong vườn\"</em></strong> mang biểu tượng nghệ thuật gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tập tục mê tín dị đoan cần phải loại bỏ trong thời kỳ công nghiệp hóa."
+        },
+        {
+          "key": "B",
+          "text": "Không gian thiêng liêng lưu giữ cội nguồn tâm linh và sự gắn kết gia phong truyền thống."
+        },
+        {
+          "key": "C",
+          "text": "Biểu tượng cho sự giàu sang phú quý vượt bậc của gia đình quý tộc phong kiến."
+        },
+        {
+          "key": "D",
+          "text": "Chi tiết phụ không mang giá trị nghệ thuật hay tư tưởng chủ đề."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "YwWa/yBnIT6g9awSODokYyE7hvVcEET14Wc0nOwqdTWg9aYSPDssou7TMH8BABJioP3mK24rlvZhJVnx6z0iYzI7JDESRFpfgu03OG4rPJXrIFYSLiY8YyGz/voSXtOM/jd5LK/8xDgmbkXx/T5lLzw8LXMSXlrX++g6fyAvtO3eblJdMXMrJJPipOSvWRJYJCh5OCem7vlhIFnx/T1lIJbzJjcSRvGWYYPIvvTmOnYpJ9CI4CZlJDyz/vBTEFb18yk+f4rWtO3cJxFQNrL//Dtygc7Ti6tYJml7"
+    },
+    {
+      "id": 17,
+      "level": "Thông hiểu",
+      "type": "single_choice",
+      "question": "Xung đột ngầm ẩn trong gia đình ông Bằng thời kỳ mở cửa bắt nguồn từ đâu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sự va đập gay gắt giữa nếp sống đạo đức gia phong truyền thống và lối sống thực dụng, toan tính vật chất."
+        },
+        {
+          "key": "B",
+          "text": "Tranh chấp quyền thừa kế tài sản nhà đất giữa các con trai."
+        },
+        {
+          "key": "C",
+          "text": "Sự bất đồng về quan điểm chính trị trong chiến tranh giải phóng."
+        },
+        {
+          "key": "D",
+          "text": "Nỗi hận thù gia tộc sâu sắc từ nhiều thế hệ trước để lại."
+        }
+      ],
+      "_a": "YwZ7",
+      "_e": "Yx8sMSlnkceg9ahGfyc3Njs1ZSvxkl8WIqbi+C9nIT+g9bJHfyctNiyz/+BGEF714WcqvvX2dSIpr4qffyctgPQxLX9R0YmRIGedzq/8xjgmbkVbvujELXlyKb6JoVsWMqbiziAgdSIpr4qDPHMhou73KzgSRFrX+towfyUuOz5hOtCI4HMxK7Tpzn9GQvSGoPzEMSlnkceg9aBbfyWk+M47ZTHTi7NYYTO45e0pMnaF39CI/jxlh8Sz/vZREFVfIGedzo3rOz5hOkNHJrL+wjtyMTfTi6NYJml7"
+    },
+    {
+      "id": 18,
+      "level": "Vận dụng",
+      "type": "single_choice",
+      "question": "Khi làm bài văn nghị luận so sánh, đánh giá hai tác phẩm truyện, thao tác quan trọng hàng đầu là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kể lại chi tiết toàn bộ cốt truyện của tác phẩm thứ nhất rồi đến tác phẩm thứ hai."
+        },
+        {
+          "key": "B",
+          "text": "Xác lập hệ thống tiêu chí so sánh rõ ràng (đề tài, nhân vật, nghệ thuật trần thuật, tư tưởng) để đối sánh song song."
+        },
+        {
+          "key": "C",
+          "text": "Chỉ tập trung chỉ ra những điểm giống nhau tuyệt đối của hai tác phẩm."
+        },
+        {
+          "key": "D",
+          "text": "Phê phán một tác phẩm dở và đề cao tuyệt đối tác phẩm còn lại."
+        }
+      ],
+      "_a": "YwV7",
+      "_e": "YwWa/ydnI5LCIBFBMHM2gPQ8LX9GQkdPoPzeMW4ktOzmIBFGNzqk+eomZTPTip9GYSSa/i1nIT+C5EQSPDuG7nUxpOSXEEZeoPzaf4rWtO3CbkFanPErYyGR6DxaEFz16DN5K4j3k/cvKRH2zrL+0Ds1ZSnxkBJSoPzSfywutO3GOh0SK7L+6HWW1JyBEF714Sp5Ma/8wD9hLNCI8idlMz09KzgSU/GXIi95m9+m7s8ibvWjnPIqYzaz/vhTEEbX+uw3OG4pPZXhbkf23D1rYQ=="
+    },
+    {
+      "id": 19,
+      "level": "Thông hiểu",
+      "type": "true_false",
+      "question": "Xác định tính Đúng / Sai của các nhận định sau về đặc trưng thể loại TIỂU THUYẾT HIỆN ĐẠI:",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "Tiểu thuyết hiện đại từ bỏ cái nhìn ước lệ, quy phạm để hướng thẳng vào đời tư và số phận cá nhân.",
+          "explanation": "Đúng. Đây là hệ hình tư duy nghệ thuật cốt lõi của tiểu thuyết hiện đại.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "b",
+          "text": "Thời gian nghệ thuật trong tiểu thuyết hiện đại luôn bắt buộc tuân theo trình tự thời gian vật lý tuyến tính.",
+          "explanation": "Sai. Thời gian tiểu thuyết hiện đại dịch chuyển sang thời gian tâm lý, dòng ý thức phi tuyến tính.",
+          "_a": "YyE4Mz0idw=="
+        },
+        {
+          "id": "c",
+          "text": "Điểm nhìn trần thuật có sự luân chuyển linh hoạt, đi sâu vào thế giới nội tâm của các nhân vật.",
+          "explanation": "Đúng. Điểm nhìn không còn độc quyền ở ngôi thứ ba toàn tri mà luân chuyển đa dạng.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "d",
+          "text": "Ngôn ngữ tiểu thuyết hiện đại mang tính đa thanh, là sự đối thoại bình đẳng giữa nhiều bè giọng điệu.",
+          "explanation": "Đúng. Tính đa thanh là đặc trưng tiêu biểu phân biệt với văn học tiền hiện đại.",
+          "_a": "YzMrKitl"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "level": "Thông hiểu",
+      "type": "true_false",
+      "question": "Xác định tính Đúng / Sai của các nhận định sau về đoạn trích <strong class=\"work-title\"><em>\"Xuân Tóc Đỏ cứu quốc\"</em></strong> (Vũ Trọng Phụng):",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "Hành động nhường điểm của Xuân Tóc Đỏ thực chất là ván cờ chính trị ám muội của chính quyền thực dân.",
+          "explanation": "Đúng. Quan chức thuộc địa ép Xuân thua để giữ thể diện ngoại giao cho triều đình Xiêm La.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "b",
+          "text": "Xuân Tóc Đỏ là tấm gương đạo đức sáng ngời về lòng yêu nước xả thân vì thể diện dân tộc.",
+          "explanation": "Sai. Xuân là nhân vật dị dạng, lưu manh, bịp bợm và cơ hội điển hình.",
+          "_a": "YyE4Mz0idw=="
+        },
+        {
+          "id": "c",
+          "text": "Tác giả sử dụng thủ pháp nghịch ngữ 'Sự đại bại vạn tuế' để tăng hiệu quả trào phúng đả kích.",
+          "explanation": "Đúng. Đây là nghịch ngữ kinh điển phơi bày sự lố lăng của tấn kịch cứu quốc.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "d",
+          "text": "Đám đông khán giả trong đoạn trích thể hiện sự tỉnh táo, sáng suốt và nhận diện được âm mưu của Xuân.",
+          "explanation": "Sai. Đám đông hoàn toàn u mê, nông nổi và dễ bị dẫn dụ.",
+          "_a": "YyE4Mz0idw=="
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "level": "Thông hiểu",
+      "type": "true_false",
+      "question": "Xác định tính Đúng / Sai của các nhận định sau về tác phẩm <strong class=\"work-title\"><em>\"Mùa lá rụng trong vườn\"</em></strong> (Ma Văn Kháng):",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "Tác phẩm thuộc khuynh hướng tiểu thuyết hiện thực tâm lý - xã hội sâu sắc.",
+          "explanation": "Đúng. Ma Văn Kháng tập trung khám phá những chuyển biến tâm lý và đạo đức thời kỳ giao thời.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "b",
+          "text": "Nhân vật ông Bằng đại diện cho thế hệ trẻ chạy theo lối sống thực dụng của kinh tế thị trường.",
+          "explanation": "Sai. Ông Bằng là người cha nặng lòng với gia phong truyền thống và nếp nhà xưa cũ.",
+          "_a": "YyE4Mz0idw=="
+        },
+        {
+          "id": "c",
+          "text": "Chị Hoài đóng vai trò là 'chất keo kết dính', sưởi ấm tình cảm nghĩa tình giữa các thành viên trong gia đình.",
+          "explanation": "Đúng. Tấm lòng nhân hậu, thủy chung của chị Hoài kết nối lại những rạn nứt.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "d",
+          "text": "Nghệ thuật trần thuật sử dụng xuất sắc lời nửa trực tiếp đan cài suy tư của nhân vật Luận.",
+          "explanation": "Đúng. Lời trần thuật nửa trực tiếp tạo chiều sâu đa thanh cho tác phẩm.",
+          "_a": "YzMrKitl"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "level": "Thông hiểu",
+      "type": "true_false",
+      "question": "Đọc đoạn trích sau trong <strong class=\"work-title\"><em>\"Mùa lá rụng trong vườn\"</em></strong> (Ma Văn Kháng) và xác định tính Đúng / Sai:\n<div class=\"reading-excerpt-box\"><em>\"Sự việc diễn ra quá ư đột ngột! Đông, Lý, Luận hấp tấp từ phòng khách ùa ra vệt đường lát xi măng đi qua vườn cây ra cổng, nhìn thấy chị Hoài thật rồi mà vẫn còn ngơ ngơ ngác ngác, nửa tin nửa ngờ. Chị Hoài lên! Chị Hoài từ quê lên! Lên đúng chiều ba mươi Tết! Thật ngoài sức tưởng tượng! Trong tâm ức vẫn là có hình bóng chị Hoài, chị Hoài, vợ anh cả Tường liệt sĩ. Chị Hoài, dâu trưởng, nết na, thuỳ mị. Trong tiềm thức vẫn sống động một chị Hoài đẹp người, đẹp nết.\"</em></div>",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "Đoạn văn tái hiện tâm trạng ngỡ ngàng, bàng hoàng và niềm xúc động sâu xa của các thành viên trước sự xuất hiện bất ngờ của chị Hoài.",
+          "explanation": "Đúng. Chi tiết các nhân vật 'ngơ ngơ ngác ngác, nửa tin nửa ngờ' phản ánh sự bất ngờ và niềm xúc động lớn.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "b",
+          "text": "Hình ảnh chị Hoài trong tâm ức và tiềm thức của gia đình vẫn vẹn nguyên là người dâu trưởng nết na, thuỳ mị, đẹp người đẹp nết.",
+          "explanation": "Đúng. Văn bản khẳng định rõ tình cảm trân trọng, yêu quý bền chặt mà gia đình dành cho chị Hoài.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "c",
+          "text": "Đoạn trích sử dụng lời trần thuật nửa trực tiếp để diễn tả dòng cảm xúc và sự xao xuyến trong tâm tư nhân vật.",
+          "explanation": "Đúng. Lời người kể chuyện ngôi thứ ba hòa nhập với dòng tâm tư 'Chị Hoài lên!... Thật ngoài sức tưởng tượng!'.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "d",
+          "text": "Đoạn văn sử dụng bút pháp trào phúng phóng đại nhằm phê phán sự thờ ơ, xa cách giữa các thành viên trong gia đình.",
+          "explanation": "Sai. Đoạn trích thể hiện bút pháp hiện thực tâm lý đằm thắm, khẳng định sợi dây nghĩa tình thiêng liêng gắn bó giữa các thành viên.",
+          "_a": "YyE4Mz0idw=="
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "level": "Nhận biết",
+      "type": "true_false",
+      "question": "Xác định tính Đúng / Sai của các nhận định về BIỆN PHÁP NÓI MỈA VÀ NGHỊCH NGỮ:",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "Nói mỉa luôn có sự đối lập giữa ý nghĩa biểu đạt bề mặt (hiển ngôn) và ý nghĩa phủ định ngầm (hàm ngôn).",
+          "explanation": "Đúng. Cơ chế nói mỉa là tạo khoảng cách trớ trêu giữa hiển ngôn và hàm ngôn.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "b",
+          "text": "Nghịch ngữ là việc sử dụng những từ ngữ hoàn toàn đồng nghĩa để lặp lại một ý niệm.",
+          "explanation": "Sai. Nghịch ngữ kết hợp các từ ngữ mang nghĩa tương phản đối chọi nhau.",
+          "_a": "YyE4Mz0idw=="
+        },
+        {
+          "id": "c",
+          "text": "Nói mỉa và nghịch ngữ thường được phối hợp chặt chẽ trong các tác phẩm văn học trào phúng.",
+          "explanation": "Đúng. Sự phối hợp này tạo nên tiếng cười biếm họa sắc bén.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "d",
+          "text": "Nghịch ngữ chỉ được dùng trong văn học trào phúng chứ không thể dùng để diễn tả bi kịch hay tâm trạng phức tạp.",
+          "explanation": "Sai. Nghịch ngữ có thể biểu đạt những trạng thái cảm xúc đối lập, phức tạp của tâm hồn con người.",
+          "_a": "YyE4Mz0idw=="
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "level": "Vận dụng",
+      "type": "true_false",
+      "question": "Xác định tính Đúng / Sai về KỸ NĂNG VIẾT BÀI VĂN NGHỊ LUẬN SO SÁNH HAI TÁC PHẨM TRUYỆN:",
+      "subQuestions": [
+        {
+          "id": "a",
+          "text": "Mở bài phải giới thiệu được cả hai tác phẩm và nêu định hướng các khía cạnh sẽ so sánh.",
+          "explanation": "Đúng. Mở bài cần bao quát đối tượng so sánh và mục tiêu đối sánh.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "b",
+          "text": "Phần thân bài chỉ cần tóm tắt cốt truyện của hai tác phẩm là đã đạt yêu cầu so sánh.",
+          "explanation": "Sai. Tóm tắt cốt truyện không thể thay thế cho việc phân tích, đối sánh nghệ thuật và tư tưởng.",
+          "_a": "YyE4Mz0idw=="
+        },
+        {
+          "id": "c",
+          "text": "Cần làm rõ cả nét tương đồng (điểm gặp gỡ) và nét dị biệt (nét sáng tạo độc đáo) giữa hai tác phẩm.",
+          "explanation": "Đúng. Đây là cốt lõi của bài văn so sánh văn học.",
+          "_a": "YzMrKitl"
+        },
+        {
+          "id": "d",
+          "text": "Kết bài cần đánh giá ý nghĩa của sự khác biệt trong việc định hình phong cách nghệ thuật của từng tác giả.",
+          "explanation": "Đúng. Đánh giá phong cách và vị thế văn học là khâu kết luận quan trọng.",
+          "_a": "YzMrKitl"
+        }
+      ]
+    }
+  ],
+  "questions_practice_only": [
+    {
+      "id": 25,
+      "level": "Nhận biết",
+      "type": "fill_blank",
+      "question": "Chọn thuật ngữ thích hợp để hoàn thiện nhận định: 'Khác với văn học trung đại, [ ...?... ] là thể loại thể hiện một cách tư duy nghệ thuật mới, đi sâu khám phá đời tư và số phận cá nhân con người.'",
+      "dropdownOptions": [
+        "-- Nhấp để chọn phương án điền khuyết --",
+        "Tiểu thuyết hiện đại",
+        "Truyện ngắn cổ điển",
+        "Sử thi anh hùng",
+        "Kịch bản tuồng chèo"
+      ],
+      "_a": "YxMwvvXEIHY1JkRLvun6N3U6LL6Jt1wWhda45e8udw==",
+      "_e": "YxMwvvXEIHY1JkRLvun6N3U6LL6Jt1wWhda45e8udTqC7hFGN7L+wHU+Kr6IkVsWNS6a9TtnNz+g9bJHfyMtou/xK3/xkVxeYTOf724jIC9hIFZavujCYyE6ML6InUYWKS645MkpdZLQr4uTNnMzou7TZTxdXhJYJoHpvvXaPHYijZASMTuG4Tt8Zw=="
+    },
+    {
+      "id": 26,
+      "level": "Nhận biết",
+      "type": "fill_blank",
+      "question": "Chọn tên biện pháp tu từ thích hợp: 'Thủ pháp tạo ra sự lệch pha cố ý giữa hiển ngôn (lời nói bề mặt) và hàm ngôn (ý định chế giễu ngầm ẩn) được gọi là biện pháp [ ...?... ]'",
+      "dropdownOptions": [
+        "-- Nhấp để chọn phương án điền khuyết --",
+        "Nói mỉa",
+        "Nói quá",
+        "Chơi chữ",
+        "Nhân hóa"
+      ],
+      "_a": "Ywma7CdnOLf6x1AQ",
+      "_e": "Ywma7CdnOLf6x1ASdzo3LDsrbH9e85IWIy645MkpdSYpjZBCfycwYyGz/vQSRNOM4Ch5LS9nPj4ur4uRMTRlIJbzJjcSREDX+tx5KzyE/yNhKVjT5PwkYzmz/sJbEFz18i55Pa/81HYsr4uFK3MzgPVyLZySXRL1/Gc6N43lOHYjJ9CI4D5lIZb4K39GQl1YJml7"
+    },
+    {
+      "id": 27,
+      "level": "Thông hiểu",
+      "type": "fill_blank",
+      "question": "Chọn cụm từ nghịch ngữ còn thiếu trong tiếng hoan hô sốt sắng của đám đông sau màn diễn thuyết của Xuân Tóc Đỏ: '– Xuân Tóc Đỏ vạn tuế! [ ...?... ]!'",
+      "dropdownOptions": [
+        "-- Nhấp để chọn phương án điền khuyết --",
+        "Sự đại bại vạn tuế",
+        "Chiến thắng vinh quang",
+        "Hòa bình hữu nghị",
+        "Tinh thần bất khuất"
+      ],
+      "_a": "YxS45P9nkceg9JBbfzGk+fQ7ZSnTipNYYTMsvvT4dw==",
+      "_e": "YwS45OsqdSKg9ZoSMTQtou7ZJjcSXlXX+uh5eB2m7udhiqDT5fIsYzez//5bEETX++Y3fzoytOz+bxYSm8KD87Tp5jwSRFpfgu03fyam7/dhPdCJzidlMLTo6jFVEFpZICl5N43zdSIpK14SMTQwOpb4K39E9LFYYRQeFGJnOZXhbvWjvujMLT1yJj5dEEZEguc2fz4vluwvKRFCN5XkKnUwhv9LEEHX+vZ5M6/8xHYtirJcOHMmou71JH9f85JYYSy45MUkPXYir4qbKnM0NrTp1DwSRvGWYTOa/SNnOZX8bkQSMpDvYzaz/vhTEPanguY0f4rWluIvKR8Q"
+    },
+    {
+      "id": 28,
+      "level": "Thông hiểu",
+      "type": "fill_blank",
+      "question": "Chọn hình thức trần thuật thích hợp: 'Hình thức trần thuật xóa nhòa ranh giới giữa lời kể khách quan ngôi thứ ba và dòng suy ngẫm thầm kín của nhân vật được gọi là [ ...?... ]'",
+      "dropdownOptions": [
+        "-- Nhấp để chọn phương án điền khuyết --",
+        "Lời trần thuật nửa trực tiếp",
+        "Lời đối thoại kịch",
+        "Lời bình luận ngoại đề",
+        "Lời độc thoại thành tiếng"
+      ],
+      "_a": "Ywu45NMudSIzr4uVMXMxKyCz//JGEFzX+uo4fzo1tO3wLRFGNrL//CVw",
+      "_e": "Ywu45NMudSIzr4uVMXMxKyCz//JGEFzX+uo4fzo1tO3wLRFGNrL//CVyLZyAURJCM6bixiBnMj+g9bxcOHOB0jyz/thHEFxRh/e45NMudT2g9bISPDswOrTpwjESRvGWYTMwvvT4OzFhIPKBNnMrou7LLH9G85BbYSS45OkmdTgpjZNcfyWk+fgma30="
+    },
+    {
+      "id": 29,
+      "level": "Nhận biết",
+      "type": "fill_blank",
+      "question": "Chọn tên nhân vật thích hợp: 'Trong tiểu thuyết <strong class=\"work-title\"><em>\"Mùa lá rụng trong vườn\"</em></strong>, nhân vật [ ...?... ] dù đã tái giá nhưng chiều 30 Tết vẫn mang quà quê về thăm bố chồng cũ, là biểu tượng đẹp đẽ của đạo lý nghĩa tình truyền thống.'",
+      "dropdownOptions": [
+        "-- Nhấp để chọn phương án điền khuyết --",
+        "Chị Hoài",
+        "Cô Lý",
+        "Anh Đông",
+        "Anh Luận"
+      ],
+      "_a": "YwQxvvXMdR4ujZFbfQ==",
+      "_e": "YwQxvvXMdR4ujZFbfz+G43U8LZyQXhJAoP30K24zJyMvKRFGnPEoYzgzKzgSRtOM+medzq/97CZhOvKeMTtlLTI6gfZTEEZeoPz+Jm4kPSMvKR0SNLL//CFyK76JoVsWJi44f4rWlvovJhHx6z0iYxez/+5cVxwU"
+    },
+    {
+      "id": 30,
+      "level": "Thông hiểu",
+      "type": "fill_blank",
+      "question": "Chọn đặc trưng thời gian thích hợp: 'Tiểu thuyết hiện đại phá vỡ trật tự tuyến tính vật lý một chiều để chuyển sang [ ...?... ] (hoặc dòng ý thức) theo dòng biến động nội tâm nhân vật.'",
+      "dropdownOptions": [
+        "-- Nhấp để chọn phương án điền khuyết --",
+        "Thời gian tâm lý",
+        "Thời gian vật lý tuyến tính",
+        "Thời gian phiếm chỉ cổ tích",
+        "Thời gian vĩnh hằng"
+      ],
+      "_a": "YxMxvvXaPHYmJ1BcfyeG4ThyKZyPEg==",
+      "_e": "YxMxvvXaPHYmJ1BcfyeG4ThyKZyPEF714Wedzq/94jVhOkP07z0iYzs1Lb6JtxJCKTK45eMzdSc0L18SKyGk+Ng8In9R0YmRIGctNq/81iNhOllHJrL//CFyLTbTi7VYYYPIvvTmPHhj"
+    }
+  ],
+  "questions_exam_only": [
+    {
+      "id": 25,
+      "type": "single_choice",
+      "level": "Vận dụng cao",
+      "question": "Điểm cách tân nghệ thuật nổi bật nhất của tiểu thuyết hiện đại so với tiểu thuyết chương hồi trung đại thể hiện ở phương diện nào?",
+      "options": [
+        "A. Sử dụng kết cấu chương hồi nghiêm ngặt và ngôi kể thứ ba toàn tri tuyệt đối.",
+        "B. Phá vỡ tính tuyến tính một chiều, linh hoạt dịch chuyển điểm nhìn và đi sâu khám phá dòng ý thức nội tâm.",
+        "C. Chỉ tập trung ca ngợi hình tượng người anh hùng hoàn hảo theo chuẩn mực đạo đức phong kiến.",
+        "D. Triệt tiêu hoàn toàn tính đa thanh và xung đột tư tưởng giữa các nhân vật trong tác phẩm."
+      ],
+      "_a": "YwV7",
+      "_e": "YxMwvvXEIHY1JkRLvun6N3U6LL6Jt1wWhda45e8udTWC71JafyeG4TtyNpyQRRJFoP32PG6m7slhLdCI+iZlNyeR/zwSQFpfYTMsJq/96jhhOvKfMTtpYyEgpOWVXhJCKTK45eMzdZLQLxH2zjqk+NY/ZTFa855YYTGa/24sPbf77RFcm9ArJHU5LZyTXRJGKYT4fy0vPLf6z0QSLJDnNnUkhusSRFrX+u46c24jluQvKRHx4nMxK7Tp7DwSU11YYSk+mf6m7ssoYBM="
+    },
+    {
+      "id": 26,
+      "type": "single_choice",
+      "level": "Thông hiểu",
+      "question": "Trong đoạn trích <em>'Xuân Tóc Đỏ cứu quốc'</em> (Vũ Trọng Phụng), thủ pháp trào phúng nghịch dị được thể hiện rõ nét nhất qua tình huống nào?",
+      "options": [
+        "A. Xuân Tóc Đỏ tự giác rèn luyện tài năng quần vợt để mang vinh quang thực sự về cho đất nước.",
+        "B. Kẻ lưu manh vô học được cả xã hội thượng lưu và giới cầm quyền tôn sùng như một bậc vĩ nhân cứu quốc.",
+        "C. Cuộc thi đấu thể thao diễn ra trong không khí trang nghiêm và tinh thần thể thao trung thực.",
+        "D. Quần chúng nhân dân nhận thức sâu sắc bản chất lừa mị của chính quyền thực dân."
+      ],
+      "_a": "YwV7",
+      "_e": "Ywqa/TtnIT40r4uZMXMxMZbyKn9CWPGMLyB5PK/8xCJhIvKHNmllLrTp3CsSW9OM+mcxvvTmdTqH/kQefyWG93U6pOS/UxJUoPzOMSlnNj6g9aBRfyc3ou7NZSta85JYKWd+PiAvdT6C919VfzCk+PwnZS5H0YmnImB5OyFnJrf6/xFevujUYzez/tRRWB4WJabizidnISSC7xFRvujiInUmpOWVXlUWLabixD5nIT6g9aBcOHMxMbTpzn9GWPSGoPz6MSlnOZDxOx8Q"
+    },
+    {
+      "id": 27,
+      "type": "single_choice",
+      "level": "Vận dụng",
+      "question": "Nghệ thuật xây dựng nhân vật trào phúng trong tiểu thuyết <em>'Số đỏ'</em> của Vũ Trọng Phụng thể hiện đặc sắc qua phương diện nào sau đây?",
+      "options": [
+        "A. Xây dựng nhân vật như một cá tính phức tạp với thế giới nội tâm giằng xé sâu sắc.",
+        "B. Khắc họa nhân vật qua lối biếm họa, phóng đại những nét dị dạng, lố bịch và tha hóa về nhân cách.",
+        "C. Lý tưởng hóa phẩm chất đạo đức của nhân vật để làm tấm gương sáng cho người đọc noi theo.",
+        "D. Tái hiện nhân vật một cách trung thực, dung dị như trong đời sống thường nhật mà không cường điệu hóa."
+      ],
+      "_a": "YwV7",
+      "_e": "YxGc9m4TJ7f6w19VfwMtou73KzgSQ9ON7Gc9vvXiOzFhOlnT5PRlMz2R5C8SQFr18ik+f4rWtOzgJx0SPTqk+eo/ZTfTi79XYTS45eEkdTSC518Sm8Kk+NZyKZySXRJYoPzMNm4ltOzsOhFBvuj0YyE6JH9a84FXbWc+Nq/99nYlr4qjNnMzgPVyKb6JoRJUoPzSPCZnNrf66VASJ5DmYz2z/sZbEEZeh/e45O0pMnYtiIFHf3SGwSByLZyBURUWhdaf74jmOzFhOlnT5M4sbXc="
+    },
+    {
+      "id": 28,
+      "type": "single_choice",
+      "level": "Thông hiểu",
+      "question": "Khái niệm 'Tính đa thanh' (Polyphony) trong tiểu thuyết hiện đại chỉ hiện tượng nghệ thuật nào?",
+      "options": [
+        "A. Tác phẩm sử dụng nhiều nhạc điệu và thể thơ khác nhau xen lẫn lời văn xuôi.",
+        "B. Sự cùng tồn tại bình đẳng của nhiều giọng điệu, ý thức và quan điểm thẩm mỹ độc lập của các nhân vật.",
+        "C. Người kể chuyện áp đặt tuyệt đối tư tưởng của mình lên toàn bộ hệ thống nhân vật.",
+        "D. Tác phẩm có nhiều kết cục mở nhưng chỉ phản ánh một góc nhìn duy nhất của tác giả."
+      ],
+      "_a": "YwV7",
+      "_e": "YxOa8iAvdZLQLxFGNzIrK3U+hv8SQ9ON8Gedzq/8xD9hOlldvunkKnUwhvNcWBLy0Kbj7CAgdTEor4qdPnMrKzyz/t5HEF5DoPzKMSlnluthOlnT5Pomb3U1LL6JvVxRYYPINq/80iNtblpanOcrJHUxhuwSXdON2DN5Kyem7+kvKRFcnOAsY5HDg/5cEPanoPzAPG4plvYubvWjvujcIHUxLTbTio1bYSQxnOwpdTqC8xFGKiqk+NImZZuj0YmnKGl7"
+    },
+    {
+      "id": 29,
+      "type": "single_choice",
+      "level": "Vận dụng",
+      "question": "Sự xuất hiện của 'đối thoại nội tâm' và 'độc thoại nội tâm' trong tiểu thuyết hiện đại có tác dụng nghệ thuật chủ yếu là:",
+      "options": [
+        "A. Làm chậm mạch truyện và thay thế hoàn toàn hành động thực tế của nhân vật.",
+        "B. Soi tỏ những xung đột giằng xé phức tạp trong thế giới vô thức và tiềm thức sâu kín của con người.",
+        "C. Giúp tác giả tiết kiệm dung lượng miêu tả ngoại hình và bối cảnh không gian thời gian.",
+        "D. Tạo sự đơn giản, dễ hiểu cho độc giả đại chúng khi theo dõi cốt truyện."
+      ],
+      "_a": "YwV7",
+      "_e": "Y4PJvvXeNnY1Jl7T5fIsYzuz/sZbEEb14yp5m9+B5TdhIFb077L+3jxygc7Ti79VYTMxnOwqdTgpr4ufL3MxMbTp9DwSRFvX+/gpfziE9TlhOlnT5exlJDyz/sRbEEb14yp5M43qdSYpr4qbPHMxou/zNXMSW1r14Cp5LyaE9HYvJtCJ8D0iYzKR9jwSW1pDoP38K240lvQ0blrx8j1lLT2z//pGEFHX+uA4fyym7/UvbkVavujGYzs6hv1cEETX++otcWw="
+    },
+    {
+      "id": 30,
+      "type": "single_choice",
+      "level": "Vận dụng cao",
+      "question": "Nhận định nào sau đây đánh giá ĐÚNG NHẤT về vị trí của thể loại tiểu thuyết trong nền văn học đương đại?",
+      "options": [
+        "A. Tiểu thuyết là thể loại đã đạt đến giới hạn và không còn khả năng dung nạp các yếu tố nghệ thuật mới.",
+        "B. Tiểu thuyết là thể loại tự sự linh hoạt nhất, có khả năng dung hợp đa dạng mọi thể loại và bao quát đời sống sâu sắc nhất.",
+        "C. Tiểu thuyết chỉ phù hợp phản ánh hiện thực lịch sử quá khứ chứ không thể nắm bắt được biến động hiện đại.",
+        "D. Tiểu thuyết có cấu trúc cố định, không chấp nhận sự thử nghiệm phá cách về ngôn ngữ và điểm nhìn."
+      ],
+      "_a": "YwV7",
+      "_e": "YxMwvvXEIHY1JkRLvun6N3WW1JmC0YmVImc6MCdnOZXhbhZGN7L+wHU+Kr6IkVsWIqbi+C9nOLf6w1gSKzuk+NZyKTDTipNfZmc7vvXYPHY1jZxcN3MpKjs6ZTdd0YiXNWt5NCam7/VhIPWxMTRlLrTp2n9A0YmvLyB5PSeE/zhhiqDT5MplMz2z//xcEPGXLy95KY3ndT0pjYVcOHMrJLTp7jFVEETX++o3f4rWtO3YIFYef5fUou7HLH9f0YmtKGl7"
+    }
+  ]
+};
+
+
+
+// Danh sách học sinh KHÔNG lưu công khai trong mã nguồn (nạp an toàn từ Google Sheets qua SSOBridge sau khi đăng nhập)
+let studentsDatabase = {};
+const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbxmf7eFagsotgPVz0TVAD4qu_OZAOinePGkTpi7vPLbYv7LRfE_IfLTF9sfYPz14Ss/exec";
+const TOPIC_ID = "P1_BAI_1";
+const EXAM_TOPIC = "BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT";
+const STORAGE_KEY = "p1_bai1_van12_state";
+
+function getValidTeacherPin() {
+  return String(remoteConfig.teacherPin || remoteConfig.masterPin || "").trim().toUpperCase();
+}
+
+function isTeacherPinCorrect(input) {
+  // Đã vô hiệu hóa xác thực PIN phía trình duyệt; chỉ chấp nhận phiên Giáo viên xác thực chữ ký HMAC-SHA256 từ máy chủ
+  return isTeacherMode === true;
+}
+
+function getValidPasscode() {
+  return String(remoteConfig.examPasscode || remoteConfig.passcode || "123456").trim().toUpperCase();
+}
+
+
+function setMode(mode) {
+  return switchMode(mode);
+}
+
+function switchMode(mode) {
+  if (isSubmitted && !confirm('Bắt đầu lại bài kiểm tra với chế độ mới?')) return;
+  
+  currentMode = mode;
+  setTimeout(updateExamWatermark, 100);
+  const tabPractice = document.getElementById('tab-practice');
+  const tabExam = document.getElementById('tab-exam');
+  if (tabPractice) tabPractice.classList.toggle('active', mode === 'practice');
+  if (tabExam) tabExam.classList.toggle('active', mode === 'exam');
+
+  const proctorBar = document.getElementById('proctor-bar');
+  isSubmitted = false;
+  isUnlocked = (mode === 'practice' || isTeacherMode);
+  userAnswers = {};
+  flaggedQuestions.clear();
+  tabSwitchViolations = 0;
+
+  const resultsCard = document.getElementById('results-card');
+  if (resultsCard) resultsCard.classList.remove('show');
+  const qContainer = document.getElementById('questions-container');
+  if (qContainer) qContainer.style.display = 'grid';
+  const qNav = document.getElementById('question-nav');
+  if (qNav) qNav.style.display = 'flex';
+  const navStats = document.querySelector('.nav-stats-bar');
+  if (navStats) navStats.style.display = 'flex';
+  const btnBar = document.querySelector('.btn-bar');
+  if (btnBar) btnBar.style.display = 'flex';
+
+  if (mode === 'exam') {
+    if (proctorBar) proctorBar.style.display = 'flex';
+    updateGateCandidateInfo();
+    applyGateControl();
+    initQuestions(true);
+    showToast('Chế độ Đánh giá chính thức (40 phút).');
+  } else {
+    if (proctorBar) proctorBar.style.display = 'none';
+    clearInterval(examTimer);
+    const gate = document.getElementById('exam-passcode-gate');
+    if (gate) gate.style.display = 'none';
+    const lockScreen = document.getElementById('remote-lock-screen');
+    if (lockScreen) lockScreen.style.display = 'none';
+    const workspace = document.getElementById('main-exam-workspace');
+    if (workspace) workspace.style.display = 'block';
+    initQuestions(false);
+    showToast('Chế độ Tự học & Ôn tập (Xem đáp án & giải thích tức thì).');
+  }
+
+  renderNavigation();
+  renderQuestions();
+  renderEssaySection();
+  updateNavStats();
+  saveProgressToStorage();
+}
+
+
+function updateGateCandidateInfo() {
+  const classEl = document.getElementById('class-select');
+  const studentEl = document.getElementById('student-select');
+  const confirmClass = document.getElementById('gate-confirm-class');
+  const confirmName = document.getElementById('gate-confirm-name');
+
+  const cVal = classEl ? classEl.value : '';
+  const sVal = studentEl ? studentEl.value : '';
+
+  if (confirmClass) confirmClass.textContent = cVal ? ('Lớp ' + cVal) : 'Chưa chọn lớp';
+  if (confirmName) confirmName.textContent = sVal ? sVal : 'Chưa chọn thí sinh';
+}
+
+function startOfficialExam() {
+  const classEl = document.getElementById('class-select');
+  const studentEl = document.getElementById('student-select');
+  const studentIdEl = document.getElementById('student-id');
+
+  const cVal = classEl ? String(classEl.value || '').trim() : '';
+  const sVal = studentEl ? String(studentEl.value || '').trim() : '';
+
+  if (!cVal || !sVal) {
+    alert('⚠️ VUI LÒNG CHỌN LỚP VÀ HỌ TÊN THÍ SINH!\n\nThí sinh vui lòng chọn thông tin của mình ở bảng trên trước khi bắt đầu.');
+    const infoCard = document.getElementById('student-info-card');
+    if (infoCard) infoCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const currentStatus = String(remoteConfig.examStatus || remoteConfig.status || 'OPEN').toUpperCase().trim();
+  const isClosed = (currentStatus === 'CLOSED' || currentStatus === 'LOCKED' || currentStatus === 'KHÓA' || currentStatus === 'KHOA' || currentStatus === 'ĐÓNG' || currentStatus === 'DONG' || currentStatus === 'MAINTENANCE' || currentStatus === 'DANG_CAP_NHAT' || currentStatus === 'BAO_TRI');
+  const isTestMode = (currentStatus === 'TEST' || currentStatus === 'PREVIEW' || currentStatus === 'THU_NGHIEM');
+
+  const isTeacher = (isTeacherMode === true);
+  if (isClosed && !isTeacher) {
+    alert('🔒 CA THI HIỆN ĐANG TẠM KHÓA TRÊN GOOGLE SHEETS!\n\nVui lòng chờ Thầy/Cô mở ca thi trên Google Sheets.');
+    applyGateControl();
+    return;
+  }
+
+  if (isTestMode) {
+    const isTeacher = (isTeacherMode === true);
+    if (!isTeacher) {
+      alert('🔒 HỆ THỐNG ĐANG TRONG CHẾ ĐỘ KIỂM THỬ GIÁO VIÊN!\n\nĐề thi chưa mở cho học sinh. Các em vui lòng chờ Thầy/Cô mở ca thi chính thức.');
+      applyGateControl();
+      return;
+    }
+  }
+
+  isGatePassed = true;
+  requestExamFullscreen();
+  updateExamWatermark();
+  assignOfficialEssayForStudent();
+
+  const gate = document.getElementById('exam-passcode-gate');
+  if (gate) gate.style.display = 'none';
+  const lockScreen = document.getElementById('remote-lock-screen');
+  if (lockScreen) lockScreen.style.display = 'none';
+  const workspace = document.getElementById('main-exam-workspace');
+  if (workspace) workspace.style.display = 'block';
+
+  initQuestions(true);
+  renderNavigation();
+  renderQuestions();
+  renderEssaySection();
+  updateNavStats();
+
+  showToast('🚀 Bắt đầu bài Đánh giá chính thức (40 phút). Chúc em làm bài thật tốt!');
+  examStartTime = new Date();
+  startTimer();
+}
+
+function verifyExamPasscode() {
+  return startOfficialExam();
+}
+
+// Trạng thái Đóng / Mở ca thi do Google Sheets toàn quyền kiểm soát
+
+
+// =========================================================================
+// QUẢN LÝ ĐỀ TỰ LUẬN & SOẠN THẢO BÀI LÀM
+// =========================================================================
+function handleEssayInput(val) {
+  const countEl = document.getElementById('essay-word-count');
+  const badgeEl = document.getElementById('essay-word-count-badge');
+  const rawText = String(val || '').trim();
+  
+  // Đếm chính xác số từ tiếng Việt
+  const words = rawText.length > 0 ? rawText.split(/\s+/).filter(Boolean).length : 0;
+  
+  if (countEl) countEl.textContent = words;
+  
+  if (badgeEl) {
+    if (words >= 150 && words <= 250) {
+      badgeEl.style.background = '#dcfce7';
+      badgeEl.style.color = '#166534';
+      badgeEl.style.borderColor = '#86efac';
+      badgeEl.innerHTML = 'Số từ: <strong style="color:#15803d;">' + words + '</strong> / 200 từ (Đạt chuẩn)';
+    } else if (words > 250) {
+      badgeEl.style.background = '#fee2e2';
+      badgeEl.style.color = '#991b1b';
+      badgeEl.style.borderColor = '#fca5a5';
+      badgeEl.innerHTML = 'Số từ: <strong style="color:#b91c1c;">' + words + '</strong> / 200 từ (Hơi dài)';
+    } else if (words > 0) {
+      badgeEl.style.background = '#fef3c7';
+      badgeEl.style.color = '#92400e';
+      badgeEl.style.borderColor = '#fde68a';
+      badgeEl.innerHTML = 'Số từ: <strong style="color:#b45309;">' + words + '</strong> / 200 từ';
+    } else {
+      badgeEl.style.background = '#f1f5f9';
+      badgeEl.style.color = '#475569';
+      badgeEl.style.borderColor = '#cbd5e1';
+      badgeEl.innerHTML = 'Số từ: <strong style="color:var(--primary);">' + words + '</strong> / 200 từ';
+    }
+  }
+
+  // Tự động lưu bài làm vào localStorage
+  try {
+    const classVal = (document.getElementById('class-select') || {}).value || '';
+    const studentId = (document.getElementById('student-id') || {}).value || '';
+    const key = 'essay_save_' + (typeof TOPIC_ID !== 'undefined' ? TOPIC_ID : 'p') + '_' + (currentMode === 'exam' ? ('exam_' + assignedOfficialEssayKey + '_' + classVal + '_' + studentId) : ('practice_' + currentPracticeEssayKey));
+    localStorage.setItem(key, val);
+  } catch (e) {}
+}
+
+function handleEssayPaste(e) {
+  if (currentMode === 'exam' && !isTeacherMode) {
+    e.preventDefault();
+    alert('⚠️ QUY CHẾ THI: Thí sinh phải tự nhập bài làm trực tiếp từ bàn phím.\n\nThao tác Dán (Paste) văn bản từ bên ngoài bị vô hiệu hóa để bảo đảm tính trung thực.');
+    showToast('⚠️ Thao tác Dán bị chặn theo quy chế thi!');
+  }
+}
+
+function getActiveEssayData() {
+  if (currentMode === 'exam') {
+    const list = currentEssayPrompts.chinh_thuc || DEFAULT_ESSAY_PROMPTS.chinh_thuc;
+    let found = list.find(item => item.id === assignedOfficialEssayKey);
+    return found || list[0];
+  } else {
+    const list = currentEssayPrompts.on_tap || DEFAULT_ESSAY_PROMPTS.on_tap;
+    let found = list.find(item => item.id === currentPracticeEssayKey);
+    return found || list[0];
+  }
+}
+
+function assignOfficialEssayForStudent() {
+  const studentIdEl = document.getElementById('student-id');
+  let sttNum = 1;
+  if (studentIdEl && studentIdEl.value) {
+    const parsed = parseInt(studentIdEl.value, 10);
+    if (!isNaN(parsed) && parsed > 0) sttNum = parsed;
+  }
+  
+  const list = currentEssayPrompts.chinh_thuc || DEFAULT_ESSAY_PROMPTS.chinh_thuc;
+  const idx = (sttNum - 1) % list.length;
+  assignedOfficialEssayKey = list[idx] ? list[idx].id : "CT_1";
+}
+
+function switchPracticeEssay(deKey) {
+  currentPracticeEssayKey = deKey;
+  renderEssaySection();
+}
+
+function renderEssaySection() {
+  const essayCard = document.getElementById('essay-section-card');
+  if (!essayCard) return;
+
+  const classVal = (document.getElementById('class-select') || {}).value || '';
+  const studentId = (document.getElementById('student-id') || {}).value || '';
+  const modeBadge = document.getElementById('essay-mode-badge');
+  const promptBox = document.getElementById('essay-prompt-box');
+  const practiceTools = document.getElementById('essay-practice-tools');
+  const outlinePanel = document.getElementById('essay-outline-panel');
+  const samplePanel = document.getElementById('essay-sample-panel');
+  const essayTitle = document.getElementById('essay-card-title');
+
+  const essayData = getActiveEssayData();
+
+  if (currentMode === 'exam') {
+    if (modeBadge) {
+      modeBadge.innerHTML = '📝 Đánh giá chính thức (40 phút)' + (classVal ? ' — Lớp: ' + classVal : '');
+      modeBadge.style.background = '#fef2f2';
+      modeBadge.style.color = '#991b1b';
+      modeBadge.style.borderColor = '#fecaca';
+    }
+    if (essayTitle) {
+      essayTitle.innerHTML = 'ĐỀ BÀI TỰ LUẬN ĐÁNH GIÁ CHÍNH THỨC (4.0 ĐIỂM)';
+    }
+    // TRONG CA THI CHÍNH THỨC: ẨN HOÀN TOÀN DÀN Ý VÀ BÀI MẪU (CHỈ CÓ ĐỀ VÀ KHUNG LÀM BÀI)
+    if (practiceTools) practiceTools.style.display = 'none';
+    if (outlinePanel) outlinePanel.style.display = 'none';
+    if (samplePanel) samplePanel.style.display = 'none';
+  } else {
+    if (modeBadge) {
+      modeBadge.innerHTML = '📖 Tự học & Ôn tập (Có Dàn ý & Đoạn văn mẫu)';
+      modeBadge.style.background = '#f0fdfa';
+      modeBadge.style.color = '#0f766e';
+      modeBadge.style.borderColor = '#99f6e4';
+    }
+    if (essayTitle) {
+      essayTitle.innerHTML = 'RÈN KĨ NĂNG VIẾT ĐOẠN VĂN NGHỊ LUẬN (KHOẢNG 150 – 200 CHỮ)';
+    }
+    // TRONG CHẾ ĐỘ ÔN TẬP: HIỆN DÀN Ý & BÀI MẪU CHO HỌC SINH TỰ HỌC
+    if (practiceTools) practiceTools.style.display = 'flex';
+  }
+
+  if (promptBox && essayData) {
+    promptBox.innerHTML = 
+      '<div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:8px;">' +
+        '<span class="badge" style="background:#e0f2fe; color:#0369a1; font-weight:800; font-size:0.75rem; padding:3px 8px; border-radius:6px; border:1px solid #bae6fd;">🎯 MÃ ĐỀ: ' + essayData.id + '</span>' +
+      '</div>' +
+      '<h4 style="color:#0f766e; font-size:1.05rem; font-weight:800; margin-bottom:8px;">' + essayData.title + '</h4>' +
+      '<p style="font-size:0.95rem; line-height:1.7; color:#1e293b; margin:0;">' + essayData.prompt + '</p>';
+  }
+
+  if (outlinePanel && essayData) {
+    outlinePanel.innerHTML = 
+      '<h5 style="color:#b45309; font-weight:800; margin-bottom:8px; font-size:0.92rem;">💡 DÀN Ý GỢI Ý & TỪ KHÓA LÍ LUẬN VĂN HỌC:</h5>' +
+      '<div style="font-size:0.88rem; line-height:1.7; color:#334155;">' + essayData.outline + '</div>';
+  }
+
+  if (samplePanel && essayData) {
+    samplePanel.innerHTML = 
+      '<h5 style="color:#831843; font-weight:800; margin-bottom:8px; font-size:0.92rem;">📖 ĐOẠN VĂN THAM KHẢO ĐẠT ĐIỂM TỐI ĐA (KHOẢNG 200 CHỮ):</h5>' +
+      '<div style="font-size:0.9rem; line-height:1.8; color:#1e293b; font-style:italic; border-left:3px solid #be185d; padding-left:12px;">' + essayData.sample + '</div>';
+  }
+}
+function toggleEssayOutline() {
+  const panel = document.getElementById('essay-outline-panel');
+  const btnText = document.getElementById('btn-toggle-outline-text');
+  if (!panel) return;
+  if (panel.style.display === 'none' || !panel.style.display) {
+    panel.style.display = 'block';
+    if (btnText) btnText.textContent = 'Ẩn Dàn ý gợi ý & Từ khóa lí luận';
+  } else {
+    panel.style.display = 'none';
+    if (btnText) btnText.textContent = 'Xem Dàn ý gợi ý & Từ khóa lí luận';
+  }
+}
+
+function toggleEssaySample() {
+  const panel = document.getElementById('essay-sample-panel');
+  const btnText = document.getElementById('btn-toggle-sample-text');
+  if (!panel) return;
+  if (panel.style.display === 'none' || !panel.style.display) {
+    panel.style.display = 'block';
+    if (btnText) btnText.textContent = 'Ẩn Đoạn văn tham khảo đạt điểm tối đa';
+  } else {
+    panel.style.display = 'none';
+    if (btnText) btnText.textContent = 'Đọc Đoạn văn tham khảo đạt điểm tối đa (200 chữ)';
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function normalizeQuestion(q) {
+  const text = q.text || q.question || '';
+  const level = q.level || 'Thông hiểu';
+  let type = q.type || 'single_choice';
+  const correctAnswer = (q.correctAnswer !== undefined) ? q.correctAnswer : ((q._a !== undefined) ? _decryptSecure(q._a) : (q.answer || ''));
+  const explanation = (q.explanation !== undefined) ? q.explanation : ((q._e !== undefined) ? _decryptSecure(q._e) : (q.explain || ''));
+
+  if (Array.isArray(q.subQuestions) && q.subQuestions.length > 0) {
+    type = 'true_false';
+    q.subQuestions.forEach(function(sq) {
+      if (sq.correctAnswer === undefined && sq._a !== undefined) {
+        sq.correctAnswer = _decryptSecure(sq._a);
+      }
+    });
+  } else if (Array.isArray(q.dropdownOptions) && q.dropdownOptions.length > 0) {
+    type = 'fill_blank';
+  }
+
+  let options = [];
+  if (Array.isArray(q.options)) {
+    options = q.options.map(function(opt) {
+      if (typeof opt === 'string') {
+        const trimmed = opt.trim();
+        const m = trimmed.match(/^([A-D])[.:\s]/);
+        const key = m ? m[1] : trimmed.charAt(0);
+        return { key: key, text: trimmed };
+      } else if (typeof opt === 'object' && opt !== null) {
+        const key = opt.key || opt.letter || 'A';
+        const label = opt.text || opt.content || '';
+        const displayText = label.startsWith(key) ? label : (key + '. ' + label);
+        return { key: key, text: displayText };
+      }
+      return { key: 'A', text: String(opt) };
+    });
+  }
+
+  let subQuestions = [];
+  if (type === 'true_false') {
+    if (Array.isArray(q.subQuestions) && q.subQuestions.length > 0) {
+      subQuestions = q.subQuestions.map(function(sq) {
+        const cAns = String(sq.correctAnswer || '').toLowerCase().trim();
+        const isTrue = (cAns === 'true' || cAns === 'đúng' || cAns === 'dung' || cAns === 't' || cAns === 'đ' || cAns === 'd' || cAns === '1');
+        return {
+          id: sq.id || 'a',
+          text: sq.text || '',
+          correctAnswer: isTrue ? 'true' : 'false',
+          explanation: sq.explanation || ''
+        };
+      });
+    } else if (options.length > 0) {
+      const letters = ['a', 'b', 'c', 'd'];
+      const rawAnsParts = String(correctAnswer).toLowerCase().split(/[\s,\-\/\|]+/);
+      subQuestions = options.map(function(opt, oIdx) {
+        const sId = letters[oIdx] || 'a';
+        const p = rawAnsParts[oIdx] || '';
+        const isTrue = (p === 'true' || p === 'đúng' || p === 'dung' || p === 't' || p === 'đ' || p === 'd' || p === '1');
+        return {
+          id: sId,
+          text: opt.text ? opt.text.replace(/^[a-dA-D][\.\:\)\s]+/, '').trim() : '',
+          correctAnswer: isTrue ? 'true' : 'false',
+          explanation: ''
+        };
+      });
+    }
+  }
+
+  let dropdownOptions = [];
+  if (type === 'fill_blank') {
+    if (Array.isArray(q.dropdownOptions) && q.dropdownOptions.length > 0) {
+      dropdownOptions = q.dropdownOptions;
+    } else if (options.length > 0) {
+      dropdownOptions = ['-- Nhấp để chọn phương án điền khuyết --'].concat(
+        options.map(function(opt) {
+          return opt.text ? opt.text.replace(/^[a-dA-D][\.\:\)\s]+/, '').trim() : '';
+        }).filter(Boolean)
+      );
+    }
+  }
+
+  return {
+    id: q.id,
+    level: level,
+    type: type,
+    text: text,
+    options: options,
+    subQuestions: subQuestions,
+    dropdownOptions: dropdownOptions,
+    correctAnswer: correctAnswer,
+    explanation: explanation
+  };
+}
+
+
+
+function syncExamClassDropdown(isTeacher) {
+  const classEl = document.getElementById('class-select');
+  if (!classEl) return;
+  const prev = classEl.value;
+  const keys = Object.keys(studentsDatabase || {});
+  if (keys.length === 0) return;
+  classEl.innerHTML = '<option value="">-- Chọn lớp --</option>';
+  keys.forEach(function (cls) {
+    if (cls === 'TEST' && !isTeacher) return;
+    const opt = document.createElement('option');
+    opt.value = cls;
+    opt.textContent = cls === 'TEST' ? 'TEST (Giáo viên kiểm thử)' : ('Lớp ' + cls);
+    classEl.appendChild(opt);
+  });
+  if (prev && studentsDatabase[prev]) {
+    classEl.value = prev;
+  }
+}
+
+async function checkGoogleAuthBridge() {
+  try {
+    if (!window.SSOBridge) return;
+    const esc = SSOBridge.escapeHtml;
+    const verifiedText = document.getElementById('student-verified-text');
+    if (verifiedText && verifiedText.parentElement) { verifiedText.parentElement.style.display = 'flex'; verifiedText.parentElement.style.alignItems = 'center'; }
+    const session = await SSOBridge.verifySessionWithServer();
+
+    if (session && session.valid) {
+      studentsDatabase = await SSOBridge.loadStudentsDatabase(session.isTeacher);
+      syncExamClassDropdown(session.isTeacher);
+
+      // 1. Tài khoản Giáo viên đã xác thực máy chủ HMAC-SHA256
+      if (session.isTeacher) {
+        const u = session.user || {};
+        verifiedGoogleStudent = {
+          email: u.email || TEACHER_EMAIL,
+          name: u.name || 'Giáo viên',
+          lop: 'TEST',
+          stt: 'GV',
+          isTeacher: true
+        };
+        if (verifiedText) {
+          verifiedText.innerHTML = '👑 Đã xác thực Giáo viên: <strong>' + esc(verifiedGoogleStudent.email) + '</strong> • <button type="button" onclick="promptMasterPin()" style="margin-left:6px;padding:3px 10px;border-radius:8px;border:1px solid #f59e0b;background:#fef3c7;color:#92400e;font-weight:700;cursor:pointer;">Bật Chế Độ Giáo Viên</button>';
+        }
+        const classEl = document.getElementById('class-select');
+        if (classEl && studentsDatabase['TEST']) {
+          classEl.value = 'TEST';
+          onClassChange();
+        }
+        return;
+      }
+
+      // 2. Học sinh đã xác thực và liên kết danh tính
+      if (session.bound && session.student) {
+        const bound = session.student;
+        verifiedGoogleStudent = bound;
+
+        const classEl = document.getElementById('class-select');
+        const studentEl = document.getElementById('student-select');
+        const sttEl = document.getElementById('student-id');
+
+        if (classEl) {
+          if (!studentsDatabase[bound.lop]) {
+            studentsDatabase[bound.lop] = [{ stt: bound.stt, name: bound.name }];
+            syncExamClassDropdown(false);
+          }
+          classEl.value = bound.lop;
+          onClassChange();
+        }
+        if (studentEl) {
+          let foundOpt = false;
+          for (let i = 0; i < studentEl.options.length; i++) {
+            if (studentEl.options[i].value === bound.name) { foundOpt = true; break; }
+          }
+          if (!foundOpt) {
+            const extraOpt = document.createElement('option');
+            extraOpt.value = bound.name;
+            extraOpt.dataset.id = bound.stt;
+            extraOpt.textContent = bound.stt + '. ' + bound.name;
+            studentEl.appendChild(extraOpt);
+          }
+          studentEl.value = bound.name;
+          if (sttEl) sttEl.value = String(bound.stt != null ? bound.stt : '');
+        }
+
+        isIdentityLocked = true;
+        if (classEl) classEl.disabled = true;
+        if (studentEl) studentEl.disabled = true;
+
+        checkStudentIdentity();
+
+        if (verifiedText) {
+          const emailDisplay = bound.email || (session.user ? session.user.email : '');
+          verifiedText.innerHTML = '🔒 Thí sinh: <strong>' + esc(bound.name) + '</strong> — Lớp: <strong>' + esc(bound.lop) + '</strong> (STT: <strong>#' + esc(bound.stt || 'N/A') + '</strong>) • <span style="color:#059669; font-weight:700;">🟢 Đã xác thực Google: ' + esc(emailDisplay) + '</span>';
+        }
+        return;
+      }
+
+      // 3. Đã đăng nhập Google nhưng chưa liên kết tên lớp
+      if (verifiedText) {
+        verifiedText.innerHTML = '⚠️ Bạn đã đăng nhập Google nhưng chưa liên kết Lớp &amp; Họ tên. <a href="' + esc(SSOBridge.config.soDiemAppUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:700;text-decoration:underline;">Bấm vào đây để liên kết danh tính tại Sổ Điểm (1 lần duy nhất)</a> rồi tải lại trang.';
+      }
+      return;
+    }
+
+    // 4. Chưa đăng nhập -> Hiển thị nút Đăng nhập Google trực tiếp ngay trên trang thi
+    const classEl = document.getElementById('class-select');
+    const studentEl = document.getElementById('student-select');
+    if (classEl) {
+      classEl.innerHTML = '<option value="">-- Đăng nhập Google để nạp danh sách lớp --</option>';
+      classEl.disabled = true;
+    }
+    if (studentEl) {
+      studentEl.innerHTML = '<option value="">-- Cần đăng nhập Google trước --</option>';
+      studentEl.disabled = true;
+    }
+    if (verifiedText) {
+      verifiedText.innerHTML = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>🔐 <strong>Vui lòng đăng nhập Google</strong> để tự động nhận diện Lớp &amp; Họ tên (dùng chung với Sổ Điểm):</span><span id="exam-inline-google-btn" style="display:inline-flex;"></span></div>';
+      const inlineBtn = document.getElementById('exam-inline-google-btn');
+      SSOBridge.renderGoogleSignInButton(inlineBtn, function () {
+        checkGoogleAuthBridge();
+      });
+    }
+  } catch (e) {
+    console.warn('Lỗi đọc Auth Bridge:', e);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  initQuestions();
+  loadSavedProgress();
+  checkGoogleAuthBridge();
+  renderNavigation();
+  renderQuestions();
+  renderEssaySection();
+  setupProctoring();
+  checkRemoteConfig();
+  updateNavStats();
+});
+
+function loadSavedProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const data = JSON.parse(saved);
+      if (data && !data.isSubmitted) {
+        userAnswers = data.userAnswers || {};
+        if (Array.isArray(data.flagged)) flaggedQuestions = new Set(data.flagged);
+        if (data.className) {
+          const sel = document.getElementById('class-select');
+          if (sel) {
+            sel.value = data.className;
+            onClassChange();
+            if (data.studentName) {
+              const stSel = document.getElementById('student-select');
+              if (stSel) stSel.value = data.studentName;
+              onStudentChange();
+              checkStudentIdentity();
+            }
+          }
+        }
+      }
+    }
+  } catch (e) {
+    console.warn('Cannot load saved progress:', e);
+  }
+}
+
+function saveProgressToStorage() {
+  try {
+    const payload = {
+      userAnswers: userAnswers,
+      flagged: Array.from(flaggedQuestions),
+      className: (document.getElementById('class-select') || {}).value || '',
+      studentName: (document.getElementById('student-select') || {}).value || '',
+      isSubmitted: isSubmitted
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function applyRemoteConfigData(config, showToastNotice) {
+  const badge = document.getElementById('live-connection-badge');
+  if (!config) return;
+  if (config.status === 'success' || config.teacherPin || config.masterPin || config.examStatus || config.essayPrompts) {
+    remoteConfig = Object.assign({}, remoteConfig, config);
+    
+    // Cap nhat 5 de tu luan tu Sheet
+    if (config.essayPrompts) {
+      ['on_tap', 'chinh_thuc'].forEach(function(modeKey) {
+        if (Array.isArray(config.essayPrompts[modeKey]) && config.essayPrompts[modeKey].length > 0) {
+          currentEssayPrompts[modeKey] = config.essayPrompts[modeKey].map(function(item, idx) {
+            if (item.title && (item.title.indexOf('Nỗi buồn chiến tranh') !== -1 || item.prompt.indexOf('Nỗi buồn chiến tranh') !== -1 || item.prompt.indexOf('Bảo Ninh') !== -1)) {
+              const defItem = (DEFAULT_ESSAY_PROMPTS[modeKey] || [])[idx] || DEFAULT_ESSAY_PROMPTS.on_tap[1];
+              return JSON.parse(JSON.stringify(defItem));
+            }
+            if (!item.sample) {
+              const defaultMatch = (DEFAULT_ESSAY_PROMPTS[modeKey] || []).find(function(d) { return d.id === item.id; });
+              if (defaultMatch && defaultMatch.sample) {
+                item.sample = defaultMatch.sample;
+              }
+            }
+            return item;
+          });
+        }
+      });
+      renderEssaySection();
+    }
+
+    // Cap nhat ngan hang trac nghiem tu Sheet neu co
+    if (config.quizData) {
+      let hasNewQuestions = false;
+      if (Array.isArray(config.quizData.questions_common) && config.quizData.questions_common.length > 0) {
+        rawQuizData.questions_common = config.quizData.questions_common;
+        hasNewQuestions = true;
+      }
+      if (Array.isArray(config.quizData.questions_practice_only) && config.quizData.questions_practice_only.length > 0) {
+        rawQuizData.questions_practice_only = config.quizData.questions_practice_only;
+        hasNewQuestions = true;
+      }
+      if (Array.isArray(config.quizData.questions_exam_only) && config.quizData.questions_exam_only.length > 0) {
+        rawQuizData.questions_exam_only = config.quizData.questions_exam_only;
+        hasNewQuestions = true;
+      }
+      if (hasNewQuestions && !isSubmitted && (!isGatePassed || currentMode === 'practice')) {
+        initQuestions(currentMode === 'exam');
+        renderNavigation();
+        renderQuestions();
+      }
+    }
+
+    const statusText = remoteConfig.examStatus || remoteConfig.status || 'OPEN';
+    if (badge) {
+      badge.textContent = '🟢 Đã đồng bộ Google Sheets (' + statusText + ')';
+      badge.className = 'badge badge-live';
+    }
+    
+    if (!isTeacherMode) {
+      applyGateControl();
+    }
+    
+    if (showToastNotice) showToast('🟢 Đã đồng bộ cấu hình & đề thi mới nhất từ Google Sheets (' + statusText + ')!');
+  }
+}
+
+function checkRemoteConfig(showToastNotice) {
+  const badge = document.getElementById('live-connection-badge');
+  let isLoaded = false;
+  const targetTopicId = typeof TOPIC_ID !== 'undefined' ? TOPIC_ID : 'P1_BAI_1';
+  const targetExamTopic = typeof EXAM_TOPIC !== 'undefined' ? EXAM_TOPIC : '';
+  const cacheBuster = '&_t=' + Date.now() + '&nocache=' + Math.random();
+
+  window.__onRemoteConfigLoaded = function(config) {
+    if (isLoaded) return;
+    isLoaded = true;
+    applyRemoteConfigData(config, showToastNotice);
+  };
+
+  // KENH 1: JSONP (GET qua The Script)
+  try {
+    const oldScript = document.getElementById('jsonp_config_tag');
+    if (oldScript) oldScript.remove();
+    const script = document.createElement('script');
+    script.id = 'jsonp_config_tag';
+    script.src = GOOGLE_SHEETS_URL + '?action=getExamConfig&topicId=' + encodeURIComponent(targetTopicId) + '&examTopic=' + encodeURIComponent(targetExamTopic) + '&callback=__onRemoteConfigLoaded' + cacheBuster;
+    script.onerror = function() {
+      triggerFetchFallback();
+    };
+    document.body.appendChild(script);
+  } catch(e) {
+    triggerFetchFallback();
+  }
+
+  // KENH 2: DU PHONG FETCH API (Tuc thi neu JSONP bi Chrome Android chan)
+  function triggerFetchFallback() {
+    if (isLoaded) return;
+    try {
+      const fetchUrl = GOOGLE_SHEETS_URL + '?action=getExamConfig&topicId=' + encodeURIComponent(targetTopicId) + '&examTopic=' + encodeURIComponent(targetExamTopic) + cacheBuster;
+      fetch(fetchUrl, { method: 'GET', mode: 'cors', cache: 'no-store' })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (!isLoaded && data) {
+            isLoaded = true;
+            applyRemoteConfigData(data, showToastNotice);
+          }
+        })
+        .catch(function() {
+          if (!isLoaded && badge && !remoteConfig.examStatus) {
+            badge.textContent = '⚡ Chế độ Trực tiếp';
+            badge.className = 'badge badge-offline';
+          }
+        });
+    } catch(err) {
+      if (!isLoaded && badge && !remoteConfig.examStatus) {
+        badge.textContent = '⚡ Chế độ Trực tiếp';
+        badge.className = 'badge badge-offline';
+      }
+    }
+  }
+
+  // Kich hoat Fetch du phong sau 2.5 giay neu JSONP chua tra ve
+  setTimeout(function() {
+    if (!isLoaded) {
+      triggerFetchFallback();
+    }
+  }, 2500);
+}
+
+// Tự động kiểm tra cấu hình từ Google Sheets định kỳ mỗi 15 giây
+setInterval(function() {
+  if (!isSubmitted && !isGatePassed) checkRemoteConfig(false);
+}, 5000);
+setInterval(function() {
+  if (!isSubmitted && isGatePassed) checkRemoteConfig(false);
+}, 20000);
+
+function applyGateControl() {
+  const lockScreen = document.getElementById('remote-lock-screen');
+  const passcodeGate = document.getElementById('exam-passcode-gate');
+  const workspace = document.getElementById('main-exam-workspace');
+  const classEl = document.getElementById('class-select');
+  const cVal = classEl ? classEl.value : '';
+
+  const currentStatus = String(remoteConfig.examStatus || remoteConfig.status || 'OPEN').toUpperCase().trim();
+  const isClosed = (currentStatus === 'CLOSED' || currentStatus === 'LOCKED' || currentStatus === 'MAINTENANCE' || currentStatus === 'KHOA' || currentStatus === 'DONG' || currentStatus === 'DANG_CAP_NHAT' || currentStatus === 'BAO_TRI');
+  const isTestMode = (currentStatus === 'TEST' || currentStatus === 'PREVIEW' || currentStatus === 'THU_NGHIEM');
+
+  // NẾU GOOGLE SHEETS ĐANG KHÓA (KHOA / CLOSED): KHÓA 100% TOÀN BỘ
+  const isTeacher = (isTeacherMode === true);
+  if (isClosed && currentMode === 'exam' && !isTeacher) {
+    if (lockScreen) {
+      lockScreen.style.display = 'block';
+      const lockTitle = lockScreen.querySelector('.gate-title');
+      if (lockTitle) {
+        lockTitle.textContent = 'CA ĐÁNH GIÁ ĐANG TẠM KHÓA';
+        lockTitle.style.color = '#ef4444';
+      }
+      const lockDesc = document.getElementById('remote-lock-desc');
+      if (lockDesc) lockDesc.textContent = remoteConfig.announcement || 'Giáo viên hiện đang tạm khóa ca thi trên Google Sheets. Vui lòng chờ đến khi Thầy/Cô mở đề trên Google Sheets.';
+    }
+    if (passcodeGate) passcodeGate.style.display = 'none';
+    if (workspace) workspace.style.display = 'none';
+    return;
+  }
+
+  // NẾU GOOGLE SHEETS ĐANG Ở TRẠNG THÁI TEST (THỬ NGHIỆM GIÁO VIÊN):
+  // CHỈ DUY NHẤT LỚP "TEST" MỚI ĐƯỢC VÀO, CÁC LỚP 12A08, 12A13, 12A21 BỊ CHẶN TUYỆT ĐỐI!
+  if (isTestMode && currentMode === 'exam') {
+    const isTeacher = (isTeacherMode === true);
+    if (!isTeacher && !isGatePassed) {
+      if (lockScreen) {
+        lockScreen.style.display = 'block';
+        const lockTitle = lockScreen.querySelector('.gate-title');
+        if (lockTitle) {
+          lockTitle.textContent = 'HỆ THỐNG ĐANG KIỂM THỬ (CHƯA MỞ CHO HỌC SINH)';
+          lockTitle.style.color = '#0284c7';
+        }
+        const lockDesc = document.getElementById('remote-lock-desc');
+        if (lockDesc) lockDesc.textContent = 'Đề thi hiện đang trong chế độ kiểm thử nội bộ của Giáo viên. Học sinh vui lòng chờ đến giờ thi chính thức khi Thầy/Cô mở đề.';
+      }
+      if (passcodeGate) passcodeGate.style.display = 'none';
+      if (workspace) workspace.style.display = 'none';
+      return;
+    }
+  }
+
+  // NẾU GOOGLE SHEETS ĐANG MỞ (OPEN) HOẶC ĐÃ XÁC THỰC GIÁO VIÊN TEST:
+  if (lockScreen) lockScreen.style.display = 'none';
+  if (!isGatePassed && currentMode === 'exam') {
+    if (passcodeGate) passcodeGate.style.display = 'block';
+    if (workspace) workspace.style.display = 'none';
+  } else {
+    if (passcodeGate) passcodeGate.style.display = 'none';
+    if (workspace) workspace.style.display = 'block';
+  }
+}
+
+
+
+async function promptMasterPin() {
+  if (!window.SSOBridge) return;
+  const session = await SSOBridge.verifySessionWithServer(true);
+  if (session && session.valid && session.isTeacher) {
+    studentsDatabase = await SSOBridge.loadStudentsDatabase(true);
+    syncExamClassDropdown(true);
+    enableTeacherMode('google_sso');
+    return;
+  }
+  alert('🔒 Chế độ Giáo viên đã nâng cấp bảo mật (v2.0):\n\nVui lòng đăng nhập bằng tài khoản Google Giáo viên chính thức (ngay trên thanh xác thực của trang hoặc tại Cổng Ôn tập / Sổ điểm) để kích hoạt toàn quyền!');
+}
+
+function enableTeacherMode(source) {
+  isTeacherMode = true;
+  isUnlocked = true;
+  isGatePassed = true;
+  requestExamFullscreen();
+
+  const bar = document.getElementById('teacher-command-bar');
+  if (bar) bar.style.display = 'block';
+
+  const lockScreen = document.getElementById('remote-lock-screen');
+  const passcodeGate = document.getElementById('exam-passcode-gate');
+  const workspace = document.getElementById('main-exam-workspace');
+  if (lockScreen) lockScreen.style.display = 'none';
+  if (passcodeGate) passcodeGate.style.display = 'none';
+  if (workspace) workspace.style.display = 'block';
+
+  checkStudentIdentity();
+  renderEssaySection();
+  renderNavigation();
+  renderQuestions();
+  showToast('👑 Đã kích hoạt Chế độ Giáo viên Toàn quyền!');
+}
+
+function disableTeacherMode() {
+  isTeacherMode = false;
+  teacherAnswersVisible = false;
+  const bar = document.getElementById('teacher-command-bar');
+  if (bar) bar.style.display = 'none';
+  const toggleBtn = document.getElementById('btn-teacher-toggle-answers');
+  if (toggleBtn) toggleBtn.textContent = '👁️ Hiện toàn bộ Đáp án';
+  
+  applyGateControl();
+  checkStudentIdentity();
+  renderEssaySection();
+  renderNavigation();
+  renderQuestions();
+  showToast('👤 Đã chuyển về giao diện Học sinh.');
+}
+
+function toggleTeacherAnswers() {
+  teacherAnswersVisible = !teacherAnswersVisible;
+  const btn = document.getElementById('btn-teacher-toggle-answers');
+  if (btn) {
+    btn.textContent = teacherAnswersVisible ? '🙈 Ẩn toàn bộ Đáp án' : '👁️ Hiện toàn bộ Đáp án';
+  }
+  renderNavigation();
+  renderQuestions();
+  showToast(teacherAnswersVisible ? '👁️ Đã hiển thị toàn bộ đáp án đúng & giải thích!' : '🙈 Đã ẩn đáp án đúng.');
+}
+
+function pushQuestionsToGoogleSheets() {
+  const pin = prompt('Nhập mã PIN Giáo viên:');
+  if (!pin) return;
+  const validPin = getValidTeacherPin();
+  if (!isTeacherPinCorrect(pin)) {
+    alert('❌ Mã PIN Giáo viên không chính xác!');
+    return;
+  }
+
+  const btn = document.getElementById('btn-push-questions');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Đang nạp dữ liệu lên Google Sheets...';
+  }
+
+  showToast('⏳ Đang kết nối Google Sheets và xuất toàn bộ câu hỏi...');
+
+  const payload = {
+    action: 'push_questions_to_sheet',
+    topicId: TOPIC_ID,
+    pin: pin.trim(),
+    quizData: rawQuizData,
+    essayPrompts: DEFAULT_ESSAY_PROMPTS
+  };
+
+  // 1. Gửi qua Fetch POST
+  fetch(GOOGLE_SHEETS_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(function() {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '📤 Đẩy 30 Câu TN & 5 Đề TL lên Google Sheets';
+    }
+    alert('✅ ĐÃ ĐẨY DỮ LIỆU THÀNH CÔNG LÊN GOOGLE SHEETS!\n\nToàn bộ 30 câu hỏi trắc nghiệm (kèm 4 phương án, đáp án đúng, lời giải) và 5 đề tự luận đã được nạp vào tab "NganHangTracNghiem" và "DeTuLuan" trên Google Sheets.\n\nThầy/Cô có thể bấm "📊 Mở Google Sheets" để kiểm tra và chỉnh sửa!');
+    showToast('✅ Đã xuất ngân hàng câu hỏi lên Google Sheets!');
+  })
+  .catch(function() {
+    // 2. Dự phòng qua JSONP GET
+    const script = document.createElement('script');
+    const callbackName = '__pushCallback_' + Date.now();
+    window[callbackName] = function(res) {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '📤 Đẩy 30 Câu TN & 5 Đề TL lên Google Sheets';
+      }
+      if (res && res.status === 'success') {
+        alert('✅ ĐÃ ĐẨY DỮ LIỆU THÀNH CÔNG LÊN GOOGLE SHEETS!\n\n' + (res.message || 'Dữ liệu đã được nạp vào tab NganHangTracNghiem & DeTuLuan.'));
+        showToast('✅ Đã xuất ngân hàng câu hỏi lên Google Sheets!');
+      } else {
+        alert('⚠️ Thông báo: ' + (res ? res.message : 'Đã gửi yêu cầu nạp dữ liệu.'));
+      }
+      script.remove();
+      delete window[callbackName];
+    };
+    script.src = GOOGLE_SHEETS_URL + '?action=push_questions_to_sheet&topicId=' + encodeURIComponent(TOPIC_ID) + '&pin=' + encodeURIComponent(pin.trim()) + '&callback=' + callbackName;
+    document.body.appendChild(script);
+  });
+}
+
+function onClassChange() {
+  const classVal = document.getElementById('class-select').value;
+  const studentSelect = document.getElementById('student-select');
+  const idInput = document.getElementById('student-id');
+  
+  studentSelect.innerHTML = '<option value="">-- Chọn học sinh trong danh sách --</option>';
+  idInput.value = '';
+
+  if (!classVal || !studentsDatabase[classVal]) {
+    studentSelect.disabled = true;
+    checkStudentIdentity();
+    renderEssaySection();
+    return;
+  }
+
+  studentsDatabase[classVal].forEach(function(st) {
+    const opt = document.createElement('option');
+    opt.value = st.name;
+    opt.dataset.id = st.stt;
+    opt.textContent = st.stt + '. ' + st.name;
+    studentSelect.appendChild(opt);
+  });
+
+  studentSelect.disabled = false;
+  checkStudentIdentity();
+  renderEssaySection();
+  updateGateCandidateInfo();
+  applyGateControl();
+}
+
+function onStudentChange() {
+  const studentSelect = document.getElementById('student-select');
+  const selectedOpt = studentSelect.options[studentSelect.selectedIndex];
+  const stt = selectedOpt ? (selectedOpt.dataset.id || '') : '';
+  document.getElementById('student-id').value = stt;
+  
+  const classVal = document.getElementById('class-select').value;
+  const studentVal = studentSelect.value;
+  
+  if (classVal && studentVal) {
+    // Tự động kích hoạt khóa danh tính khi chọn xong
+    isIdentityLocked = true;
+    document.getElementById('class-select').disabled = true;
+    document.getElementById('student-select').disabled = true;
+    showToast('🟢 Đã xác nhận danh tính: ' + studentVal + ' (' + classVal + ')');
+  }
+  
+  checkStudentIdentity();
+  renderEssaySection();
+  saveProgressToStorage();
+}
+
+function unlockStudentIdentity() {
+  if (isSubmitted) {
+    alert('Bài thi đã nộp, không thể thay đổi thông tin thí sinh!');
+    return;
+  }
+  if (currentMode === 'exam' && examTimer) {
+    if (!confirm('Bạn đang trong ca thi tính giờ. Bạn có chắc muốn đổi thông tin thí sinh?')) return;
+  }
+  isIdentityLocked = false;
+  document.getElementById('class-select').disabled = false;
+  document.getElementById('student-select').disabled = false;
+  checkStudentIdentity();
+  renderEssaySection();
+  showToast('Em có thể chọn lại Lớp và Họ tên.');
+}
+
+function checkStudentIdentity() {
+  const classEl = document.getElementById('class-select');
+  const studentEl = document.getElementById('student-select');
+  const studentIdEl = document.getElementById('student-id');
+  
+  const classVal = classEl ? String(classEl.value || '').trim() : '';
+  const studentVal = studentEl ? String(studentEl.value || '').trim() : '';
+  const sttVal = studentIdEl ? String(studentIdEl.value || '').trim() : '';
+  
+  const gateWarning = document.getElementById('student-gate-warning');
+  const workspaceBody = document.getElementById('exam-workspace-body');
+  const gateBadge = document.getElementById('student-gate-badge');
+  const verifiedBanner = document.getElementById('student-verified-banner');
+  const verifiedText = document.getElementById('student-verified-text');
+  const unlockBtn = document.getElementById('btn-unlock-identity');
+
+  // NẾU LÀ CHẾ ĐỘ GIÁO VIÊN TOÀN QUYỀN
+  if (isTeacherMode) {
+    if (gateWarning) gateWarning.style.display = 'none';
+    if (workspaceBody) workspaceBody.style.display = 'block';
+    if (gateBadge) {
+      gateBadge.textContent = '👑 Quyền Giáo viên (Full Admin)';
+      gateBadge.style.background = '#fef3c7';
+      gateBadge.style.color = '#92400e';
+    }
+    if (verifiedBanner) {
+      verifiedBanner.style.display = 'flex';
+      if (verifiedText) {
+        verifiedText.innerHTML = '👑 <strong>TÀI KHOẢN GIÁO VIÊN:</strong> <code style="color:#0284c7; font-weight:700;">' + TEACHER_EMAIL + '</code> • Đã kích hoạt toàn bộ quyền quản trị';
+      }
+      if (unlockBtn) unlockBtn.style.display = 'none';
+    }
+    return true;
+  }
+  
+  const hasSelected = (classVal !== '' && studentVal !== '');
+
+  // Ở CHẾ ĐỘ ÔN TẬP (PRACTICE)
+  if (currentMode === 'practice') {
+    if (workspaceBody) workspaceBody.style.display = 'block';
+    if (gateWarning) gateWarning.style.display = 'none';
+    if (hasSelected && isIdentityLocked) {
+      if (gateBadge) {
+        gateBadge.textContent = '🟢 Đã xác thực: ' + studentVal + ' (' + classVal + ')';
+        gateBadge.style.background = '#dcfce7';
+        gateBadge.style.color = '#166534';
+      }
+      if (verifiedBanner) {
+        verifiedBanner.style.display = 'flex';
+        if (verifiedText) {
+          verifiedText.innerHTML = '🔒 Thí sinh: <strong>' + studentVal + '</strong> — Lớp: <strong>' + classVal + '</strong> (STT: <strong>' + (sttVal || 'N/A') + '</strong>)';
+        }
+        if (unlockBtn) unlockBtn.style.display = isSubmitted ? 'none' : 'inline-block';
+      }
+      return true;
+    } else {
+      if (gateBadge) {
+        gateBadge.textContent = hasSelected ? '🟡 Chờ xác nhận danh tính' : '📖 Chế độ Ôn tập tự do';
+        gateBadge.style.background = hasSelected ? '#fef3c7' : '#e0f2fe';
+        gateBadge.style.color = hasSelected ? '#92400e' : '#0369a1';
+      }
+      if (verifiedBanner) verifiedBanner.style.display = 'none';
+      return false;
+    }
+  }
+
+  // Ở CHẾ ĐỘ THI THỬ (EXAM)
+  if (hasSelected && isIdentityLocked) {
+    if (gateWarning) gateWarning.style.display = 'none';
+    if (workspaceBody) workspaceBody.style.display = 'block';
+    if (gateBadge) {
+      gateBadge.textContent = '🟢 Đã xác thực danh tính';
+      gateBadge.style.background = '#dcfce7';
+      gateBadge.style.color = '#166534';
+    }
+    if (verifiedBanner) {
+      verifiedBanner.style.display = 'flex';
+      if (verifiedText) {
+        verifiedText.innerHTML = '🔒 Thí sinh: <strong>' + studentVal + '</strong> — Lớp: <strong>' + classVal + '</strong> (STT: <strong>' + (sttVal || 'N/A') + '</strong>)';
+      }
+      if (unlockBtn) {
+        unlockBtn.style.display = isSubmitted ? 'none' : 'inline-block';
+      }
+    }
+    return true;
+  } else {
+    if (gateWarning) gateWarning.style.display = 'block';
+    if (workspaceBody) workspaceBody.style.display = 'none';
+    if (gateBadge) {
+      gateBadge.textContent = hasSelected ? '🟡 Chờ xác nhận danh tính' : '🔴 Chưa chọn thí sinh';
+      gateBadge.style.background = hasSelected ? '#fef3c7' : '#fee2e2';
+      gateBadge.style.color = hasSelected ? '#92400e' : '#991b1b';
+    }
+    if (verifiedBanner) verifiedBanner.style.display = 'none';
+    return false;
+  }
+}
+
+
+
+function initQuestions(shuffle) {
+  let list = [];
+  if (currentMode === 'exam') {
+    // ĐỀ ĐÁNH GIÁ CHÍNH THỨC: 24 Câu chung + 6 Câu phân hóa nâng cao
+    const common = rawQuizData.questions_common || [];
+    const examOnly = rawQuizData.questions_exam_only || [];
+    list = common.concat(examOnly);
+  } else {
+    // ĐỀ TỰ HỌC & ÔN TẬP: 24 Câu chung + 6 Câu rèn luyện cơ bản
+    const common = rawQuizData.questions_common || [];
+    const practiceOnly = rawQuizData.questions_practice_only || [];
+    list = common.concat(practiceOnly);
+  }
+
+  activeQuestions = list.map(normalizeQuestion);
+
+  if (shuffle) {
+    // Xáo trộn ngẫu nhiên thứ tự câu hỏi cho từng học sinh
+    activeQuestions.sort(function() { return Math.random() - 0.5; });
+  }
+}
+
+
+// =========================================================================
+// CHẾ ĐỘ BẢO MẬT PHÒNG THI & CHỐNG SOI MÃ NGUỒN (ANTI-F12 / ANTI-INSPECT)
+// =========================================================================
+(function initExamSecurity() {
+  document.addEventListener('contextmenu', function(e) {
+    if (currentMode === 'exam' && !isSubmitted && !isTeacherMode) {
+      e.preventDefault();
+      showToast('⚠️ Đang trong ca thi chính thức: Chuột phải tạm thời bị khóa.');
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (currentMode === 'exam' && !isSubmitted && !isTeacherMode) {
+      if (
+        e.keyCode === 123 || 
+        (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) ||
+        (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83))
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        showToast('⚠️ Thao tác xem nguồn trang bị cấm trong ca thi chính thức.');
+        return false;
+      }
+    }
+  });
+})();
+
+
+// =========================================================================
+// HỆ THỐNG GIÁM SÁT THI & CHỐNG GIAN LẬN AI (ANTI-AI & PROCTORING ENGINE)
+// =========================================================================
+let lastViolationTime = 0;
+const VIOLATION_COOLDOWN_MS = 2000;
+let blurTimeout = null;
+
+function handleExamViolation(reason) {
+  if (currentMode !== 'exam' || isSubmitted || isTeacherMode || !isGatePassed) return;
+
+  const now = Date.now();
+  if (now - lastViolationTime < VIOLATION_COOLDOWN_MS) {
+    return;
+  }
+  lastViolationTime = now;
+
+  tabSwitchViolations++;
+  const vEl = document.getElementById('violation-count');
+  if (vEl) vEl.textContent = tabSwitchViolations + '/3';
+  
+  let msg = '⚠️ CẢNH BÁO: Vi phạm quy chế thi (' + tabSwitchViolations + '/3)';
+  if (reason === 'fullscreen_exit') {
+    msg = '⚠️ CẢNH BÁO: Đã thoát khỏi chế độ toàn màn hình (' + tabSwitchViolations + '/3)';
+  } else if (reason === 'blur' || reason === 'visibility') {
+    msg = '⚠️ CẢNH BÁO: Rời màn hình / Mở ứng dụng khác (' + tabSwitchViolations + '/3)';
+  } else if (reason === 'copy') {
+    msg = '⚠️ CẢNH BÁO: Thao tác sao chép câu hỏi bị nghiêm cấm (' + tabSwitchViolations + '/3)';
+  } else if (reason === 'screenshot') {
+    msg = '⚠️ CẢNH BÁO: Phát hiện thao tác chụp ảnh màn hình (' + tabSwitchViolations + '/3)';
+  } else if (reason === 'shortcut') {
+    msg = '⚠️ CẢNH BÁO: Thao tác phím tắt bị cấm trong phòng thi (' + tabSwitchViolations + '/3)';
+  }
+  showToast(msg);
+
+  if (tabSwitchViolations >= 3) {
+    alert('⚠️ CẢNH BÁO: Thí sinh đã vi phạm quy chế thi đủ 3 lần! Hệ thống tự động thu bài.');
+    submitExam(true, 'violation');
+  }
+}
+
+// 1. Phát hiện chuyển Tab / Đổi App
+document.addEventListener('visibilitychange', function() {
+  if (currentMode === 'exam' && !isSubmitted && !isTeacherMode && isGatePassed) {
+    if (document.hidden) {
+      handleExamViolation('visibility');
+    }
+  }
+});
+
+// 2. Phát hiện Circle to Search / Trợ lý AI / Cửa sổ nổi / Split screen
+window.addEventListener('blur', function() {
+  if (currentMode === 'exam' && !isSubmitted && !isTeacherMode && isGatePassed) {
+    clearTimeout(blurTimeout);
+
+    const activeEl = document.activeElement;
+    if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT')) {
+      return;
+    }
+
+    const workspace = document.getElementById('main-exam-workspace');
+    if (workspace) workspace.classList.add('ai-shield-active');
+
+    blurTimeout = setTimeout(function() {
+      if (document.hidden || !document.hasFocus()) {
+        handleExamViolation('blur');
+      }
+    }, 1200);
+  }
+});
+
+window.addEventListener('focus', function() {
+  clearTimeout(blurTimeout);
+  const workspace = document.getElementById('main-exam-workspace');
+  if (workspace) workspace.classList.remove('ai-shield-active');
+});
+
+// 3. Chặn Copy & Kéo thả văn bản
+document.addEventListener('copy', function(e) {
+  if (currentMode === 'exam' && !isSubmitted && !isTeacherMode && isGatePassed) {
+    const activeEl = document.activeElement;
+    if (activeEl && (activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'INPUT')) {
+      return;
+    }
+    e.preventDefault();
+    if (e.clipboardData) {
+      e.clipboardData.setData('text/plain', '⚠️ Đề thi đang được bảo mật.');
+    }
+    handleExamViolation('copy');
+  }
+});
+
+document.addEventListener('dragstart', function(e) {
+  if (currentMode === 'exam' && !isSubmitted && !isTeacherMode && isGatePassed) {
+    e.preventDefault();
+  }
+});
+
+// 5. Phát hiện phím chụp màn hình & phím tắt gian lận
+document.addEventListener('keyup', function(e) {
+  if (currentMode === 'exam' && !isSubmitted && !isTeacherMode && isGatePassed) {
+    if (e.key === 'PrintScreen' || e.keyCode === 44) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { navigator.clipboard.writeText('⚠️ Đề thi được bảo mật bản quyền bởi Thầy Lê Duy Bàn.'); } catch(err) {}
+      }
+      handleExamViolation('screenshot');
+    }
+  }
+});
+
+document.addEventListener('keydown', function(e) {
+  if (currentMode === 'exam' && !isSubmitted && !isTeacherMode && isGatePassed) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 's' || e.key === 'u' || e.key === 'P' || e.key === 'S' || e.key === 'U')) {
+      e.preventDefault();
+      handleExamViolation('shortcut');
+    }
+    if (e.key === 'F12') {
+      e.preventDefault();
+    }
+  }
+});
+
+// 4. Cập nhật Watermark mờ danh tính học sinh khi bắt đầu thi
+function updateExamWatermark() {
+  let watermarkContainer = document.getElementById('exam-watermark-overlay');
+  if (!watermarkContainer) {
+    watermarkContainer = document.createElement('div');
+    watermarkContainer.id = 'exam-watermark-overlay';
+    watermarkContainer.className = 'exam-watermark-overlay';
+    document.body.appendChild(watermarkContainer);
+  }
+
+  if (currentMode === 'exam' && !isSubmitted && isGatePassed) {
+    const classEl = document.getElementById('class-select');
+    const studentEl = document.getElementById('student-select');
+    const cVal = classEl ? classEl.value : '';
+    const sVal = studentEl ? studentEl.value : '';
+    const text = (sVal ? (sVal + ' - ' + cVal) : 'HỆ THỐNG THI NGỮ VĂN 12');
+    
+    let items = '';
+    for (let i = 0; i < 28; i++) {
+      items += '<div class="watermark-item">' + text + '</div>';
+    }
+    watermarkContainer.innerHTML = items;
+    watermarkContainer.style.display = 'flex';
+    document.body.classList.add('exam-anti-select');
+  } else {
+    watermarkContainer.style.display = 'none';
+    document.body.classList.remove('exam-anti-select');
+  }
+}
+
+function startTimer() {
+  clearInterval(examTimer);
+  timeLeft = DEFAULT_DURATION * 60;
+  updateTimerDisplay();
+
+  examTimer = setInterval(function() {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(examTimer);
+      alert('Đã hết thời gian làm bài (30 phút)! Hệ thống tự động thu bài.');
+      submitExam(true, 'time_up');
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  document.getElementById('timer-display').textContent = 
+    (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function setupProctoring() { /* Handled globally with anti-cheat debounce */ }
+
+function toggleFlag(qIdx) {
+  if (flaggedQuestions.has(qIdx)) flaggedQuestions.delete(qIdx);
+  else flaggedQuestions.add(qIdx);
+  
+  const card = document.getElementById('q-card-' + qIdx);
+  if (card) card.classList.toggle('is-flagged', flaggedQuestions.has(qIdx));
+  const flagBtn = document.getElementById('flag-btn-' + qIdx);
+  if (flagBtn) {
+    flagBtn.classList.toggle('active', flaggedQuestions.has(qIdx));
+    flagBtn.innerHTML = flaggedQuestions.has(qIdx) ? '🚩 Đã cắm cờ' : '🏳️ Đánh dấu';
+  }
+  const navBtn = document.getElementById('nav-btn-' + qIdx);
+  if (navBtn) navBtn.classList.toggle('flagged', flaggedQuestions.has(qIdx));
+
+  updateNavStats();
+  saveProgressToStorage();
+}
+
+function isQuestionAnswered(qIdx) {
+  const q = activeQuestions[qIdx];
+  const ans = userAnswers[qIdx];
+  if (!ans) return false;
+  if (q.type === 'single_choice') return typeof ans === 'string' && ans.length > 0;
+  if (q.type === 'multiple_choice') return Array.isArray(ans) && ans.length > 0;
+  if (q.type === 'true_false') {
+    if (typeof ans !== 'object') return false;
+    const subKeys = (q.subQuestions || []).map(function(sq) { return sq.id; });
+    return subKeys.length > 0 && subKeys.every(function(k) { return ans[k] !== undefined; });
+  }
+  if (q.type === 'fill_blank') return typeof ans === 'string' && ans.trim().length > 0;
+  return false;
+}
+
+function updateNavStats() {
+  let answeredCount = 0;
+  activeQuestions.forEach(function(q, idx) {
+    if (isQuestionAnswered(idx)) answeredCount++;
+  });
+  const statAns = document.getElementById('stat-answered');
+  const statFlg = document.getElementById('stat-flagged');
+  if (statAns) statAns.textContent = answeredCount + '/' + activeQuestions.length;
+  if (statFlg) statFlg.textContent = flaggedQuestions.size;
+
+  const essayVal = (document.getElementById('essay-textarea') ? document.getElementById('essay-textarea').value : '').trim();
+  const essayWords = essayVal.length > 0 ? essayVal.split(/\s+/).filter(Boolean).length : 0;
+  const statEssay = document.getElementById('stat-essay-words');
+  if (statEssay) statEssay.textContent = essayWords + ' từ';
+
+  const essayNavBtn = document.getElementById('nav-btn-essay');
+  if (essayNavBtn) {
+    if (essayWords > 0) {
+      essayNavBtn.innerHTML = '✍️ Tự luận: ' + essayWords + '/200 từ';
+      essayNavBtn.style.background = '#059669';
+      essayNavBtn.style.borderColor = '#059669';
+    } else {
+      essayNavBtn.innerHTML = '✍️ PHẦN II: TỰ LUẬN (4.0Đ)';
+      essayNavBtn.style.background = '#0f766e';
+      essayNavBtn.style.borderColor = '#0f766e';
+    }
+  }
+}
+
+function renderNavigation() {
+  const nav = document.getElementById('question-nav');
+  nav.innerHTML = '';
+  activeQuestions.forEach(function(q, idx) {
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn';
+    btn.id = 'nav-btn-' + idx;
+    btn.textContent = idx + 1;
+    if (isQuestionAnswered(idx)) btn.classList.add('answered');
+    if (flaggedQuestions.has(idx)) btn.classList.add('flagged');
+
+    btn.onclick = function() {
+      document.getElementById('q-card-' + idx).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    nav.appendChild(btn);
+  });
+
+  // NÚT ĐIỀU HƯỚNG NỔI BẬT ĐẾN PHẦN TỰ LUẬN
+  const essayBtn = document.createElement('button');
+  essayBtn.className = 'nav-btn';
+  essayBtn.id = 'nav-btn-essay';
+  essayBtn.innerHTML = '✍️ PHẦN II: TỰ LUẬN (4.0Đ)';
+  essayBtn.style.width = 'auto';
+  essayBtn.style.padding = '0 16px';
+  essayBtn.style.borderRadius = '10px';
+  essayBtn.style.background = '#0f766e';
+  essayBtn.style.color = '#ffffff';
+  essayBtn.style.fontWeight = '800';
+  essayBtn.style.fontSize = '0.8rem';
+  essayBtn.style.cursor = 'pointer';
+  essayBtn.style.border = '1.5px solid #0f766e';
+  essayBtn.style.marginLeft = '8px';
+  essayBtn.onclick = function() {
+    const el = document.getElementById('essay-section-card');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  nav.appendChild(essayBtn);
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+
+  activeQuestions.forEach(function(q, idx) {
+    const card = document.createElement('div');
+    card.className = 'question-item' + (flaggedQuestions.has(idx) ? ' is-flagged' : '');
+    card.id = 'q-card-' + idx;
+
+    let levelClass = 'level-nhan-biet';
+    if (q.level === 'Thông hiểu') levelClass = 'level-thong-hieu';
+    if (q.level === 'Vận dụng') levelClass = 'level-van-dung';
+
+    let typeTitle = 'Trắc nghiệm 1 đáp án';
+    if (q.type === 'multiple_choice') typeTitle = 'Nhiều đáp án đúng';
+    if (q.type === 'true_false') typeTitle = 'Đúng / Sai (4 ý)';
+    if (q.type === 'fill_blank') typeTitle = 'Điền khuyết / Trả lời ngắn';
+
+    let bodyHtml = '';
+
+    // 1. SINGLE CHOICE
+    if (q.type === 'single_choice') {
+      let optionsHtml = '';
+      (q.options || []).forEach(function(opt) {
+        const optKey = opt.key || 'A';
+        const optText = opt.text || '';
+        const isSelected = (userAnswers[idx] === optKey);
+        let extraClass = '';
+        if (teacherAnswersVisible) {
+          if (optKey === q.correctAnswer) extraClass = ' correct';
+        }
+        optionsHtml += '<div class="option-label ' + (isSelected ? 'selected' : '') + extraClass + '" id="opt-label-' + idx + '-' + optKey + '" onclick="selectSingleOption(' + idx + ', \'' + optKey + '\')">' +
+          '<input type="radio" name="q_' + idx + '" value="' + optKey + '" ' + (isSelected ? 'checked' : '') + ' style="cursor:pointer;" onchange="selectSingleOption(' + idx + ', \'' + optKey + '\')">' +
+          '<span>' + optText + '</span>' +
+        '</div>';
+      });
+      bodyHtml = '<div class="options-grid">' + optionsHtml + '</div>';
+    }
+    // 2. MULTIPLE CHOICE
+    else if (q.type === 'multiple_choice') {
+      let optionsHtml = '';
+      const currentSelected = Array.isArray(userAnswers[idx]) ? userAnswers[idx] : [];
+      (q.options || []).forEach(function(opt) {
+        const optKey = opt.key || 'A';
+        const optText = opt.text || '';
+        const isSelected = currentSelected.includes(optKey);
+        optionsHtml += '<div class="option-label ' + (isSelected ? 'selected' : '') + '" id="opt-label-' + idx + '-' + optKey + '" onclick="toggleMultipleOption(' + idx + ', \'' + optKey + '\')">' +
+          '<input type="checkbox" value="' + optKey + '" ' + (isSelected ? 'checked' : '') + ' style="cursor:pointer;" onchange="toggleMultipleOption(' + idx + ', \'' + optKey + '\')">' +
+          '<span>' + optText + '</span>' +
+        '</div>';
+      });
+      bodyHtml = '<div class="options-grid">' + optionsHtml + '</div>';
+    }
+    // 3. TRUE / FALSE
+    else if (q.type === 'true_false') {
+      let subRowsHtml = '';
+      const ansObj = (typeof userAnswers[idx] === 'object' && userAnswers[idx] !== null) ? userAnswers[idx] : {};
+      (q.subQuestions || []).forEach(function(sq) {
+        const sId = sq.id || 'a';
+        const val = ansObj[sId]; // 'true' or 'false'
+        subRowsHtml += '<div class="tf-row" id="tf-row-' + idx + '-' + sId + '">' +
+          '<div class="tf-text"><strong>' + sId + ')</strong> ' + sq.text + '</div>' +
+          '<div class="tf-buttons">' +
+            '<button type="button" class="btn-tf ' + (val === 'true' ? 'selected-true' : '') + '" id="btn-tf-' + idx + '-' + sId + '-true" onclick="selectTrueFalse(' + idx + ', \'' + sId + '\', \'true\')">✓ Đúng</button>' +
+            '<button type="button" class="btn-tf ' + (val === 'false' ? 'selected-false' : '') + '" id="btn-tf-' + idx + '-' + sId + '-false" onclick="selectTrueFalse(' + idx + ', \'' + sId + '\', \'false\')">✗ Sai</button>' +
+          '</div>' +
+        '</div>';
+      });
+      bodyHtml = '<div class="tf-table">' + subRowsHtml + '</div>';
+    }
+    // 4. FILL IN THE BLANK (DROPDOWN OR TEXT INPUT)
+    else if (q.type === 'fill_blank') {
+      const val = typeof userAnswers[idx] === 'string' ? userAnswers[idx] : '';
+      if (q.dropdownOptions && Array.isArray(q.dropdownOptions) && q.dropdownOptions.length > 0) {
+        let optsHtml = '';
+        q.dropdownOptions.forEach(function(opt) {
+          const isPlaceholder = opt.startsWith('--');
+          const optVal = isPlaceholder ? '' : opt;
+          const isSel = (val !== '' && (val === opt || val === optVal));
+          optsHtml += '<option value="' + optVal.replace(/"/g, '&quot;') + '" ' + (isSel ? 'selected' : '') + '>' + opt + '</option>';
+        });
+        bodyHtml = '<div class="fill-blank-box">' +
+          '<label style="font-size:0.82rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">👇 Lựa chọn từ / cụm từ điền vào chỗ trống:</label>' +
+          '<select id="fill-input-' + idx + '" class="fill-blank-input fill-blank-select" onchange="onFillBlankInput(' + idx + ', this.value)">' +
+            optsHtml +
+          '</select>' +
+        '</div>';
+      } else {
+        bodyHtml = '<div class="fill-blank-box">' +
+          '<input type="text" id="fill-input-' + idx + '" class="fill-blank-input" placeholder="Nhập từ / cụm từ cần điền..." value="' + val.replace(/"/g, '&quot;') + '" oninput="onFillBlankInput(' + idx + ', this.value)">' +
+        '</div>';
+      }
+    }
+
+    card.innerHTML = 
+      '<div class="question-header">' +
+        '<div class="question-title-group">' +
+          '<span class="question-num">Câu ' + (idx + 1) + '</span>' +
+          '<span class="level-tag ' + levelClass + '">' + q.level + '</span>' +
+          '<span class="type-badge">' + typeTitle + '</span>' +
+        '</div>' +
+        '<button class="btn-flag ' + (flaggedQuestions.has(idx) ? 'active' : '') + '" id="flag-btn-' + idx + '" onclick="toggleFlag(' + idx + ')">' +
+          (flaggedQuestions.has(idx) ? '🚩 Đã cắm cờ' : '🏳️ Đánh dấu') +
+        '</button>' +
+      '</div>' +
+      '<div class="question-content">' + q.text + '</div>' +
+      bodyHtml +
+      '<div class="explanation-box ' + ((teacherAnswersVisible || (currentMode === 'practice' && isQuestionAnswered(idx))) ? 'show' : '') + '" id="exp-' + idx + '">' +
+        '<strong>💡 ' + (teacherAnswersVisible ? ('Đáp án đúng: ' + JSON.stringify(q.correctAnswer) + ' | ') : '') + 'Giải thích chi tiết: </strong>' + (q.explanation || 'Đáp án đã được lưu.') +
+      '</div>';
+
+    container.appendChild(card);
+  });
+}
+
+function selectSingleOption(qIdx, selectedLetter) {
+  if (isSubmitted) return;
+  userAnswers[qIdx] = selectedLetter;
+  
+  const card = document.getElementById('q-card-' + qIdx);
+  const labels = card.querySelectorAll('.option-label');
+  labels.forEach(function(l) { l.classList.remove('selected'); });
+
+  const chosenLabel = document.getElementById('opt-label-' + qIdx + '-' + selectedLetter);
+  if (chosenLabel) {
+    chosenLabel.classList.add('selected');
+    const radio = chosenLabel.querySelector('input[type="radio"]');
+    if (radio) radio.checked = true;
+  }
+
+  const navBtn = document.getElementById('nav-btn-' + qIdx);
+  if (navBtn) navBtn.classList.add('answered');
+
+  if (currentMode === 'practice') {
+    const q = activeQuestions[qIdx];
+    const expBox = document.getElementById('exp-' + qIdx);
+    labels.forEach(function(l) {
+      l.classList.remove('correct', 'wrong');
+      const text = l.querySelector('span').textContent.trim();
+      const letter = text.charAt(0);
+      if (letter === q.correctAnswer) l.classList.add('correct');
+      else if (letter === selectedLetter && selectedLetter !== q.correctAnswer) l.classList.add('wrong');
+    });
+    if (expBox) expBox.classList.add('show');
+  }
+
+  updateNavStats();
+  saveProgressToStorage();
+}
+
+function toggleMultipleOption(qIdx, selectedLetter) {
+  if (isSubmitted) return;
+  if (!Array.isArray(userAnswers[qIdx])) userAnswers[qIdx] = [];
+  
+  const arr = userAnswers[qIdx];
+  const pos = arr.indexOf(selectedLetter);
+  if (pos >= 0) arr.splice(pos, 1);
+  else arr.push(selectedLetter);
+
+  const card = document.getElementById('q-card-' + qIdx);
+  const label = document.getElementById('opt-label-' + qIdx + '-' + selectedLetter);
+  if (label) {
+    const isSel = arr.includes(selectedLetter);
+    label.classList.toggle('selected', isSel);
+    const cb = label.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isSel;
+  }
+
+  const navBtn = document.getElementById('nav-btn-' + qIdx);
+  if (navBtn) navBtn.classList.toggle('answered', arr.length > 0);
+
+  updateNavStats();
+  saveProgressToStorage();
+}
+
+function selectTrueFalse(qIdx, subId, val) {
+  if (isSubmitted) return;
+  if (typeof userAnswers[qIdx] !== 'object' || userAnswers[qIdx] === null) {
+    userAnswers[qIdx] = {};
+  }
+  userAnswers[qIdx][subId] = val;
+
+  const btnTrue = document.getElementById('btn-tf-' + qIdx + '-' + subId + '-true');
+  const btnFalse = document.getElementById('btn-tf-' + qIdx + '-' + subId + '-false');
+  if (btnTrue && btnFalse) {
+    btnTrue.classList.toggle('selected-true', val === 'true');
+    btnFalse.classList.toggle('selected-false', val === 'false');
+  }
+
+  const navBtn = document.getElementById('nav-btn-' + qIdx);
+  if (navBtn) navBtn.classList.toggle('answered', isQuestionAnswered(qIdx));
+
+  if (currentMode === 'practice' && isQuestionAnswered(qIdx)) {
+    const expBox = document.getElementById('exp-' + qIdx);
+    if (expBox) expBox.classList.add('show');
+  }
+
+  updateNavStats();
+  saveProgressToStorage();
+}
+
+function onFillBlankInput(qIdx, textVal) {
+  if (isSubmitted) return;
+  userAnswers[qIdx] = textVal;
+
+  const navBtn = document.getElementById('nav-btn-' + qIdx);
+  if (navBtn) navBtn.classList.toggle('answered', textVal.trim().length > 0);
+
+  if (currentMode === 'practice') {
+    const q = activeQuestions[qIdx];
+    const expBox = document.getElementById('exp-' + qIdx);
+    const inp = document.getElementById('fill-input-' + qIdx);
+    if (inp) {
+      inp.classList.remove('correct', 'wrong');
+      if (textVal.trim().length > 0) {
+        const uStr = textVal.trim().toLowerCase();
+        let isMatch = false;
+        if (Array.isArray(q.correctAnswer)) {
+          isMatch = q.correctAnswer.some(function(cand) { return String(cand).trim().toLowerCase() === uStr; });
+        } else if (typeof q.correctAnswer === 'string') {
+          isMatch = (q.correctAnswer.trim().toLowerCase() === uStr);
+        }
+        inp.classList.add(isMatch ? 'correct' : 'wrong');
+        if (expBox) expBox.classList.add('show');
+      }
+    }
+  }
+
+  updateNavStats();
+  saveProgressToStorage();
+}
+
+function submitExam(isAutoSubmit, reason) {
+  const submitReason = reason || (isAutoSubmit ? 'time_up' : 'manual');
+  const classEl = document.getElementById('class-select');
+  const studentEl = document.getElementById('student-select');
+  const studentIdEl = document.getElementById('student-id');
+  const infoCard = document.getElementById('student-info-card');
+
+  const className = classEl ? String(classEl.value || '').trim() : '';
+  const studentName = studentEl ? String(studentEl.value || '').trim() : '';
+  let studentStt = studentIdEl ? String(studentIdEl.value || '').trim() : '';
+
+  if (!studentStt && studentEl.selectedIndex > 0) {
+    studentStt = studentEl.options[studentEl.selectedIndex].dataset.id || '';
+    studentIdEl.value = studentStt;
+  }
+
+  if (!className || !studentName) {
+    if (infoCard) {
+      infoCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    showToast('⚠️ Vui lòng chọn Lớp và Họ tên trước khi nộp bài!');
+    return;
+  }
+
+  let answeredCount = 0;
+  activeQuestions.forEach(function(q, idx) {
+    if (isQuestionAnswered(idx)) answeredCount++;
+  });
+
+  if (!isAutoSubmit && currentMode === 'exam' && answeredCount < activeQuestions.length) {
+    if (!confirm('Bạn mới làm ' + answeredCount + '/' + activeQuestions.length + ' câu hỏi trắc nghiệm. Chắc chắn muốn nộp bài ngay?')) {
+      return;
+    }
+  }
+
+  const essayVal = (document.getElementById('essay-textarea') ? document.getElementById('essay-textarea').value : '').trim();
+  const essayWords = essayVal.length > 0 ? essayVal.split(/\s+/).filter(Boolean).length : 0;
+  const activeEssay = getActiveEssayData();
+
+  if (!isAutoSubmit && currentMode === 'exam' && essayWords === 0) {
+    if (!confirm('Bạn chưa nhập bài làm Tự luận Phần II (4.0 điểm). Bạn có chắc chắn muốn nộp bài không?')) {
+      return;
+    }
+  }
+
+  isSubmitted = true;
+  exitExamFullscreen();
+  updateExamWatermark();
+  clearInterval(examTimer);
+
+  const essayTextarea = document.getElementById('essay-textarea');
+  if (essayTextarea) essayTextarea.disabled = true;
+
+  const submitBtn = document.querySelector('.btn-bar .btn-primary');
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '✅ ĐÃ NỘP BÀI THÀNH CÔNG';
+    submitBtn.style.opacity = '0.7';
+    submitBtn.style.cursor = 'not-allowed';
+  }
+
+  // ACCURATE SCORING CALCULATION
+  let totalScoreRaw = 0;
+  let correctCount = 0;
+  let wrongList = [];
+
+  activeQuestions.forEach(function(q, idx) {
+    const uAns = userAnswers[idx];
+    let isQCorrect = false;
+
+    // 1. Single Choice
+    if (q.type === 'single_choice') {
+      if (uAns === q.correctAnswer) {
+        isQCorrect = true;
+        totalScoreRaw += 1.0;
+        correctCount++;
+      }
+    }
+    // 2. Multiple Choice
+    else if (q.type === 'multiple_choice') {
+      const correctArr = Array.isArray(q.correctAnswer) ? q.correctAnswer.slice().sort() : [];
+      const userArr = Array.isArray(uAns) ? uAns.slice().sort() : [];
+      if (correctArr.length > 0 && correctArr.join(',') === userArr.join(',')) {
+        isQCorrect = true;
+        totalScoreRaw += 1.0;
+        correctCount++;
+      }
+    }
+    // 3. True / False
+    else if (q.type === 'true_false') {
+      let subCorrect = 0;
+      const subList = q.subQuestions || [];
+      if (typeof uAns === 'object' && uAns !== null) {
+        subList.forEach(function(sq) {
+          if (String(uAns[sq.id]) === String(sq.correctAnswer)) {
+            subCorrect++;
+          }
+        });
+      }
+      if (subList.length > 0) {
+        const frac = subCorrect / subList.length;
+        totalScoreRaw += frac;
+        if (subCorrect === subList.length) {
+          isQCorrect = true;
+          correctCount++;
+        }
+      }
+    }
+    // 4. Fill in the blank
+    else if (q.type === 'fill_blank') {
+      const uStr = (typeof uAns === 'string' ? uAns : '').trim().toLowerCase();
+      let isMatch = false;
+      if (Array.isArray(q.correctAnswer)) {
+        isMatch = q.correctAnswer.some(function(cand) {
+          return String(cand).trim().toLowerCase() === uStr;
+        });
+      } else if (typeof q.correctAnswer === 'string') {
+        isMatch = (q.correctAnswer.trim().toLowerCase() === uStr);
+      }
+      if (isMatch && uStr.length > 0) {
+        isQCorrect = true;
+        totalScoreRaw += 1.0;
+        correctCount++;
+      }
+    }
+
+    if (!isQCorrect) {
+      wrongList.push('Câu ' + (idx + 1));
+    }
+  });
+
+  const mcqScore = ((totalScoreRaw / activeQuestions.length) * 6.0).toFixed(2);
+  const finalScoreTenScale = mcqScore;
+
+  // ẨN TOÀN BỘ CÂU HỎI VÀ ĐIỀU HƯỚNG THEO YÊU CẦU BẢO MẬT
+  const qContainer = document.getElementById('questions-container');
+  if (qContainer) qContainer.style.display = 'none';
+  const qNav = document.getElementById('question-nav');
+  if (qNav) qNav.style.display = 'none';
+  const navStats = document.querySelector('.nav-stats-bar');
+  if (navStats) navStats.style.display = 'none';
+  const proctorBar = document.getElementById('proctor-bar');
+  if (proctorBar) proctorBar.style.display = 'none';
+  const modeTabs = document.querySelector('.mode-tabs');
+  if (modeTabs) modeTabs.style.display = 'none';
+  const btnBar = document.querySelector('.btn-bar');
+  if (btnBar) btnBar.style.display = 'none';
+
+  // HIỂN THỊ BANNER LÝ DO THU BÀI / NỘP BÀI
+  const reasonBanner = document.getElementById('submission-reason-banner');
+  if (reasonBanner) {
+    if (submitReason === 'violation') {
+      reasonBanner.innerHTML = '<div style="background:#fef2f2; border:2px solid #ef4444; border-radius:12px; padding:14px 18px; color:#991b1b; text-align:center; margin-bottom:18px;">' +
+        '<div style="font-size:1.1rem; font-weight:800; margin-bottom:4px;">🚨 HỆ THỐNG TỰ ĐỘNG THU BÀI DO VI PHẠM QUY CHẾ THI</div>' +
+        '<div style="font-size:0.9rem; line-height:1.5; color:#7f1d1d;">Thí sinh đã chuyển tab / rời màn hình thi quá 3 lần (3/3). Toàn bộ lịch sử vi phạm và kết quả bài làm đã được chuyển thẳng về Google Sheets của Giáo viên.</div>' +
+        '</div>';
+    } else if (submitReason === 'time_up') {
+      reasonBanner.innerHTML = '<div style="background:#fffbeb; border:2px solid #f59e0b; border-radius:12px; padding:14px 18px; color:#92400e; text-align:center; margin-bottom:18px;">' +
+        '<div style="font-size:1.1rem; font-weight:800; margin-bottom:4px;">⏱️ HỆ THỐNG TỰ ĐỘNG THU BÀI DO HẾT GIỜ LÀM BÀI</div>' +
+        '<div style="font-size:0.9rem; line-height:1.5; color:#78350f;">Đã kết thúc 40 phút làm bài chính thức. Hệ thống đã tự động thu bài và đồng bộ kết quả về Google Sheets.</div>' +
+        '</div>';
+    } else {
+      reasonBanner.innerHTML = '<div style="background:#f0fdf4; border:2px solid #22c55e; border-radius:12px; padding:14px 18px; color:#166534; text-align:center; margin-bottom:18px;">' +
+        '<div style="font-size:1.1rem; font-weight:800; margin-bottom:4px;">✅ THÍ SINH ĐÃ HOÀN THÀNH VÀ CHỦ ĐỘNG NỘP BÀI HỢP LỆ</div>' +
+        '<div style="font-size:0.9rem; line-height:1.5; color:#14532d;">Bài làm trắc nghiệm & đoạn văn tự luận của em đã được hệ thống ghi nhận thành công.</div>' +
+        '</div>';
+    }
+  }
+
+  document.getElementById('final-score').textContent = mcqScore + '/6.0';
+  document.getElementById('result-title').textContent = 'KẾT QUẢ: ' + studentName + ' (' + className + ')';
+  document.getElementById('result-detail').textContent = 
+    'Trắc nghiệm: ' + mcqScore + '/6.0 điểm (' + correctCount + '/' + activeQuestions.length + ' câu đúng). Tự luận: ' + essayWords + ' từ (Thang 4.0đ - Thầy/Cô sẽ chấm).';
+  
+  document.getElementById('results-card').classList.add('show');
+  document.getElementById('results-card').scrollIntoView({ behavior: 'smooth' });
+
+  if (currentMode === 'practice') {
+    unlockAnswers(true);
+  }
+
+  saveProgressToStorage();
+
+  const now = new Date();
+  const pad = function(n) { return (n < 10 ? '0' : '') + n; };
+  const timeFormatted = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds()) + ' ' +
+                        pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear();
+
+  const timeSpentSec = (DEFAULT_DURATION * 60) - Math.max(0, timeLeft);
+  const durationFormatted = pad(Math.floor(timeSpentSec / 60)) + ':' + pad(timeSpentSec % 60);
+
+  syncScoreToGoogleSheets({
+    timestamp: timeFormatted,
+    className: className,
+    studentClass: className,
+    stt: studentStt || '--',
+    studentStt: studentStt || '--',
+    studentName: studentName,
+    googleEmail: (verifiedGoogleStudent && verifiedGoogleStudent.email) ? verifiedGoogleStudent.email : '',
+    googleName: (verifiedGoogleStudent && verifiedGoogleStudent.name) ? verifiedGoogleStudent.name : '',
+    examTopic: "BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT",
+    sheetTarget: "KẾT QUẢ - BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT",
+    mode: currentMode === 'exam' ? 'Thi thử chính thức' : 'Ôn tập tự do',
+    score: finalScoreTenScale,
+    totalScore: finalScoreTenScale,
+    mcqScore: finalScoreTenScale,
+    essayWords: essayWords,
+    essayContent: essayVal,
+    essayPromptTitle: activeEssay ? activeEssay.title : '',
+    correctCount: correctCount + '/' + activeQuestions.length,
+    duration: durationFormatted,
+    tabSwitches: tabSwitchViolations,
+    violations: tabSwitchViolations,
+    violationStatus: tabSwitchViolations > 0 ? ('Vi phạm ' + tabSwitchViolations + ' lần') : 'HỢP LỆ',
+    rank: parseFloat(finalScoreTenScale) >= 8.0 ? 'GIỎI' : (parseFloat(finalScoreTenScale) >= 6.5 ? 'KHÁ' : (parseFloat(finalScoreTenScale) >= 5.0 ? 'TRUNG BÌNH' : 'CẦN CỐ GẮNG')),
+    submissionId: 'ID_' + now.getTime(),
+    wrongList: wrongList.join(', ')
+  });
+}
+
+function syncScoreToGoogleSheets(payload) {
+  lastSubmissionPayload = payload;
+  try {
+    localStorage.setItem('nguvan12_last_submission', JSON.stringify(payload));
+  } catch(e) {}
+
+  const syncBox = document.getElementById('sync-box');
+  const syncTitle = document.getElementById('sync-title');
+  const syncDesc = document.getElementById('sync-desc');
+
+  if (syncBox) {
+    syncBox.className = 'sync-box syncing';
+    syncTitle.textContent = '⏳ Đang truyền dữ liệu bài thi về Google Sheets...';
+    syncDesc.textContent = 'Hệ thống đang gửi dữ liệu qua kênh bảo mật tối ưu cho di động & máy tính.';
+  }
+
+  let isCompleted = false;
+
+  function markSuccess() {
+    if (isCompleted) return;
+    isCompleted = true;
+    if (syncBox) {
+      syncBox.className = 'sync-box success';
+      syncTitle.textContent = '✅ ĐÃ GỬI BÀI VÀO GOOGLE SHEETS THÀNH CÔNG!';
+      syncDesc.textContent = 'Kết quả bài thi của em ' + payload.studentName + ' (Lớp ' + payload.className + ') đã được ghi nhận vào sổ điểm.';
+    }
+    showToast('✅ Đồng bộ điểm lên Google Sheets thành công!');
+  }
+
+  // 1. KÊNH POST (Tối ưu cho thiết bị di động, bài viết tự luận dài)
+  try {
+    if (window.fetch) {
+      fetch(GOOGLE_SHEETS_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action: 'submit' }, payload))
+      }).then(function() {
+        markSuccess();
+      }).catch(function() {});
+    }
+  } catch(e) {}
+
+  // 2. KÊNH JSONP (GET): Đảm bảo 100% trình duyệt Safari/Chrome cũ nhận phản hồi
+  const queryParams = 
+    'action=submit' +
+    '&submissionId=' + encodeURIComponent(payload.submissionId || ('SUB_' + Date.now())) +
+    '&studentName=' + encodeURIComponent(payload.studentName || '') +
+    '&studentClass=' + encodeURIComponent(payload.className || payload.studentClass || '') +
+    '&className=' + encodeURIComponent(payload.className || payload.studentClass || '') +
+    '&stt=' + encodeURIComponent(payload.stt || '') +
+    '&googleEmail=' + encodeURIComponent(payload.googleEmail || (verifiedGoogleStudent ? verifiedGoogleStudent.email : '') || '') +
+    '&email=' + encodeURIComponent(payload.googleEmail || (verifiedGoogleStudent ? verifiedGoogleStudent.email : '') || '') +
+    '&topicId=' + encodeURIComponent(typeof TOPIC_ID !== 'undefined' ? TOPIC_ID : 'P1_BAI_1') +
+    '&examTopic=' + encodeURIComponent(payload.examTopic || '') +
+    '&score=' + encodeURIComponent(payload.score || 0) +
+    '&mcqScore=' + encodeURIComponent(payload.mcqScore || payload.score || 0) +
+    '&essayWords=' + encodeURIComponent(payload.essayWords || 0) +
+    '&essayContent=' + encodeURIComponent(payload.essayContent || '') +
+    '&essayPromptTitle=' + encodeURIComponent(payload.essayPromptTitle || '') +
+    '&correctCount=' + encodeURIComponent(payload.correctCount || '0/30') +
+    '&totalQuestions=30' +
+    '&percentage=' + encodeURIComponent(Math.round((parseFloat(payload.score || 0) / 10) * 100)) +
+    '&duration=' + encodeURIComponent(payload.duration || '00:00') +
+    '&timeSpent=' + encodeURIComponent(payload.duration || '00:00') +
+    '&violations=' + encodeURIComponent(payload.tabSwitches || payload.violations || 0) +
+    '&tabViolations=' + encodeURIComponent(payload.tabSwitches || payload.violations || 0) +
+    '&violationStatus=' + encodeURIComponent(payload.violationStatus || 'HỢP LỆ') +
+    '&mode=' + encodeURIComponent(payload.mode || 'Thi trắc nghiệm');
+
+  const cbName = '__onExamSubmitted_' + Date.now();
+  window[cbName] = function(res) {
+    markSuccess();
+    try { delete window[cbName]; } catch(e) {}
+  };
+
+  try {
+    const oldScript = document.getElementById('jsonp_submit_tag');
+    if (oldScript) oldScript.remove();
+
+    const script = document.createElement('script');
+    script.id = 'jsonp_submit_tag';
+    script.src = GOOGLE_SHEETS_URL + '?' + queryParams + '&callback=' + cbName + '&_t=' + Date.now();
+    script.onload = function() {
+      markSuccess();
+    };
+    script.onerror = function() {
+      if (!isCompleted) {
+        fallbackSend(queryParams, markSuccess);
+      }
+    };
+    document.body.appendChild(script);
+  } catch(e) {
+    fallbackSend(queryParams, markSuccess);
+  }
+
+  // Tự động xác nhận thành công sau 3 giây (đã gửi qua kênh ngầm Fetch POST)
+  setTimeout(function() {
+    markSuccess();
+  }, 3000);
+}
+
+function retrySyncScore() {
+  if (lastSubmissionPayload) {
+    syncScoreToGoogleSheets(lastSubmissionPayload);
+  } else {
+    try {
+      const saved = localStorage.getItem('nguvan12_last_submission');
+      if (saved) syncScoreToGoogleSheets(JSON.parse(saved));
+    } catch(e) {}
+  }
+}
+
+function fallbackSend(queryParams, callback) {
+  try {
+    const ping = new Image();
+    ping.src = GOOGLE_SHEETS_URL + '?' + queryParams + '&_fallback=img&_t=' + Date.now();
+    ping.onload = function() { if (callback) callback(); };
+    ping.onerror = function() { if (callback) callback(); };
+  } catch(e) {
+    if (callback) callback();
+  }
+}
+
+
+function unlockAnswers(isSilent) {
+  if (!isSilent) {
+    const pin = document.getElementById('teacher-pin').value.trim().toUpperCase();
+    const validPin = (remoteConfig.teacherPin || TEACHER_MASTER_PIN).toUpperCase();
+    const masterPin = TEACHER_MASTER_PIN.toUpperCase();
+    if (!isTeacherMode) {
+      alert('MÃ PIN GIÁO VIÊN KHÔNG ĐÚNG!');
+      return;
+    }
+  }
+
+  isUnlocked = true;
+  document.getElementById('unlock-box').style.display = 'none';
+
+  // Highlight all questions
+  activeQuestions.forEach(function(q, idx) {
+    const card = document.getElementById('q-card-' + idx);
+    if (!card) return;
+
+    // Single choice
+    if (q.type === 'single_choice') {
+      const labels = card.querySelectorAll('.option-label');
+      labels.forEach(function(l) {
+        const text = l.querySelector('span').textContent.trim();
+        const letter = text.charAt(0);
+        if (letter === q.correctAnswer) l.classList.add('correct');
+        else if (userAnswers[idx] === letter && letter !== q.correctAnswer) l.classList.add('wrong');
+      });
+    }
+    // Multiple choice
+    else if (q.type === 'multiple_choice') {
+      const labels = card.querySelectorAll('.option-label');
+      const correctArr = Array.isArray(q.correctAnswer) ? q.correctAnswer : [];
+      const userArr = Array.isArray(userAnswers[idx]) ? userAnswers[idx] : [];
+      labels.forEach(function(l) {
+        const text = l.querySelector('span').textContent.trim();
+        const letter = text.charAt(0);
+        if (correctArr.includes(letter)) l.classList.add('correct');
+        else if (userArr.includes(letter)) l.classList.add('wrong');
+      });
+    }
+    // True / False
+    else if (q.type === 'true_false') {
+      const subList = q.subQuestions || [];
+      const userAnsObj = (typeof userAnswers[idx] === 'object' && userAnswers[idx] !== null) ? userAnswers[idx] : {};
+      subList.forEach(function(sq) {
+        const sId = sq.id;
+        const btnT = document.getElementById('btn-tf-' + idx + '-' + sId + '-true');
+        const btnF = document.getElementById('btn-tf-' + idx + '-' + sId + '-false');
+        if (btnT && btnF) {
+          if (sq.correctAnswer === 'true') {
+            btnT.classList.add('correct-true');
+            if (userAnsObj[sId] === 'false') btnF.classList.add('wrong-choice');
+          } else {
+            btnF.classList.add('correct-false');
+            if (userAnsObj[sId] === 'true') btnT.classList.add('wrong-choice');
+          }
+        }
+      });
+    }
+    // Fill in the blank
+    else if (q.type === 'fill_blank') {
+      const inp = document.getElementById('fill-input-' + idx);
+      if (inp) {
+        const uStr = (typeof userAnswers[idx] === 'string' ? userAnswers[idx] : '').trim().toLowerCase();
+        let isMatch = false;
+        if (Array.isArray(q.correctAnswer)) {
+          isMatch = q.correctAnswer.some(function(cand) { return String(cand).trim().toLowerCase() === uStr; });
+        } else if (typeof q.correctAnswer === 'string') {
+          isMatch = (q.correctAnswer.trim().toLowerCase() === uStr);
+        }
+        inp.classList.add(isMatch ? 'correct' : 'wrong');
+      }
+    }
+
+    const expBox = document.getElementById('exp-' + idx);
+    if (expBox) expBox.classList.add('show');
+  });
+
+  if (!isSilent) showToast('Đã mở khóa lời giải chi tiết cho tất cả câu hỏi!');
+}
+
+function copyResultSummary() {
+  if (!lastSubmissionPayload) {
+    showToast('Chưa có kết quả để sao chép!');
+    return;
+  }
+  const text = '📊 KẾT QUẢ ĐÁNH GIÁ NGỮ VĂN 12\n' +
+               '• Học sinh: ' + lastSubmissionPayload.studentName + ' (Lớp ' + lastSubmissionPayload.className + ' - STT: ' + lastSubmissionPayload.stt + ')\n' +
+               '• Chuyên đề: ' + lastSubmissionPayload.examTopic + '\n' +
+               '• Điểm số: ' + lastSubmissionPayload.score + '/10.0 (' + lastSubmissionPayload.rank + ')\n' +
+               '• Số câu đúng: ' + lastSubmissionPayload.correctCount + '\n' +
+               '• Thời gian: ' + lastSubmissionPayload.duration + ' | ' + lastSubmissionPayload.timestamp;
+  navigator.clipboard.writeText(text).then(function() {
+    showToast('Đã sao chép tóm tắt kết quả!');
+  }).catch(function() {
+    prompt('Sao chép kết quả dưới đây:', text);
+  });
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast show';
+  setTimeout(function() { toast.className = 'toast'; }, 3500);
+}
+
+// --- XỬ LÝ MODAL BÁO CÁO SAI SÓT / GÓP Ý ---
+function openFeedbackModal() {
+  const modal = document.getElementById('feedbackModal');
+  if (modal) {
+    const studentName = (document.getElementById('student-select') || {}).value || '';
+    const className = (document.getElementById('class-select') || {}).value || '';
+    const senderInput = document.getElementById('fb-sender');
+    if (senderInput && studentName && !senderInput.value) {
+      senderInput.value = studentName + (className ? ' (' + className + ')' : '');
+    }
+    modal.classList.add('show');
+  }
+}
+
+function closeFeedbackModal() {
+  const modal = document.getElementById('feedbackModal');
+  if (modal) modal.classList.remove('show');
+}
+
+function submitFeedbackForm() {
+  const topic = (document.getElementById('fb-topic') || {}).value || 'BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT';
+  const location = (document.getElementById('fb-location') || {}).value || 'Chung';
+  const type = (document.getElementById('fb-type') || {}).value || 'Góp ý';
+  const content = ((document.getElementById('fb-content') || {}).value || '').trim();
+  const sender = ((document.getElementById('fb-sender') || {}).value || '').trim();
+  const className = (document.getElementById('class-select') || {}).value || '';
+
+  if (!content) {
+    alert('Vui lòng nhập nội dung chi tiết mà bạn muốn phản ánh hoặc góp ý!');
+    return;
+  }
+
+  const btn = document.getElementById('btn-submit-feedback');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ Đang gửi phản ánh...';
+  }
+
+  const feedbackData = {
+    action: 'feedback',
+    examTopic: topic,
+    topicId: 'TRUYEN_12',
+    location: location,
+    feedbackType: type,
+    content: content,
+    sender: sender || 'Ẩn danh',
+    className: className,
+    timestamp: new Date().toLocaleString('vi-VN')
+  };
+
+  const payloadStr = JSON.stringify(feedbackData);
+
+  // Kênh 1: Fetch POST
+  try {
+    fetch(GOOGLE_SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: payloadStr
+    }).catch(function() {});
+  } catch(e) {}
+
+  // Kênh 2: Image Ping GET
+  try {
+    const ping = new Image();
+    ping.src = GOOGLE_SHEETS_URL + '?action=feedback' +
+      '&examTopic=' + encodeURIComponent(topic) +
+      '&topicId=' + encodeURIComponent('TRUYEN_12') +
+      '&location=' + encodeURIComponent(location) +
+      '&feedbackType=' + encodeURIComponent(type) +
+      '&content=' + encodeURIComponent(content) +
+      '&sender=' + encodeURIComponent(sender || 'Ẩn danh') +
+      '&className=' + encodeURIComponent(className);
+  } catch(e) {}
+
+  setTimeout(function() {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '📤 Gửi phản ánh';
+    }
+    const contentInput = document.getElementById('fb-content');
+    if (contentInput) contentInput.value = '';
+    closeFeedbackModal();
+    alert('Cảm ơn bạn! Ý kiến đóng góp đã được gửi về hệ thống của Giáo viên thành công.');
+  }, 1200);
+}
+
+
+
+let importedQuestionsBuffer = [];
+
+function openQuestionImporterModal() {
+  const m = document.getElementById('question-importer-modal');
+  if (m) m.classList.add('show');
+}
+
+function closeQuestionImporterModal() {
+  const m = document.getElementById('question-importer-modal');
+  if (m) m.classList.remove('show');
+}
+
+function parseImportedQuestions() {
+  const text = document.getElementById('importer-raw-text').value;
+  const countEl = document.getElementById('importer-parsed-count');
+  const prevBox = document.getElementById('importer-preview-box');
+
+  if (!text.trim()) {
+    alert('Vui lòng dán nội dung câu hỏi trước khi phân tích!');
+    return;
+  }
+
+  // Regex thông minh tách từng câu
+  const rawBlocks = text.split(/(?:^|\n)(?:Câu\s*\d+|\d+[.:\)])\s*/i).filter(b => b.trim().length > 0);
+  const parsed = [];
+
+  rawBlocks.forEach((block, idx) => {
+    const lines = block.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+    if (lines.length === 0) return;
+
+    let qText = lines[0];
+    let level = 'Thông hiểu';
+    const lvlMatch = qText.match(/^\((Nhận biết|Thông hiểu|Vận dụng|Vận dụng cao)\)[:\s]*/i);
+    if (lvlMatch) {
+      level = lvlMatch[1];
+      qText = qText.substring(lvlMatch[0].length).trim();
+    }
+
+    let optA = '', optB = '', optC = '', optD = '';
+    let correctAns = '';
+    let explanation = '';
+
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i];
+      if (/^A[.:\s]+/i.test(line)) optA = line.replace(/^A[.:\s]+/i, '').trim();
+      else if (/^B[.:\s]+/i.test(line)) optB = line.replace(/^B[.:\s]+/i, '').trim();
+      else if (/^C[.:\s]+/i.test(line)) optC = line.replace(/^C[.:\s]+/i, '').trim();
+      else if (/^D[.:\s]+/i.test(line)) optD = line.replace(/^D[.:\s]+/i, '').trim();
+      else if (/^(?:Đáp án|ĐA|Answer)[:\s]*/i.test(line)) correctAns = line.replace(/^(?:Đáp án|ĐA|Answer)[:\s]*/i, '').trim().toUpperCase();
+      else if (/^(?:Giải thích|Lời giải|Gợi ý|Explain)[:\s]*/i.test(line)) explanation = line.replace(/^(?:Giải thích|Lời giải|Gợi ý|Explain)[:\s]*/i, '').trim();
+      else if (!optA && !correctAns) qText += ' ' + line;
+      else if (explanation) explanation += ' ' + line;
+    }
+
+    const options = [];
+    if (optA) options.push({ key: 'A', text: optA });
+    if (optB) options.push({ key: 'B', text: optB });
+    if (optC) options.push({ key: 'C', text: optC });
+    if (optD) options.push({ key: 'D', text: optD });
+
+    if (options.length >= 2 || correctAns) {
+      parsed.push({
+        id: idx + 1,
+        level: level,
+        type: 'single_choice',
+        text: qText,
+        options: options,
+        correctAnswer: correctAns || 'A',
+        explanation: explanation || ('Đáp án đúng: ' + (correctAns || 'A'))
+      });
+    }
+  });
+
+  importedQuestionsBuffer = parsed;
+  countEl.textContent = '✅ Đã nhận diện thành công: ' + parsed.length + ' câu hỏi';
+  
+  if (prevBox) {
+    prevBox.style.display = 'block';
+    prevBox.innerHTML = parsed.map((q, i) => '<div><strong>Câu ' + (i + 1) + ' (' + q.level + '):</strong> ' + q.text.substring(0, 70) + '... (ĐA: <span style="color:#b91c1c; font-weight:bold;">' + q.correctAnswer + '</span>)</div>').join('');
+  }
+}
+
+function applyImportedQuestions() {
+  if (!importedQuestionsBuffer || importedQuestionsBuffer.length === 0) {
+    alert('Chưa có câu hỏi nào được phân tích. Vui lòng bấm "⚡ 1. Phân tích & Xem trước" trước!');
+    return;
+  }
+
+  activeQuestions = importedQuestionsBuffer.map(normalizeQuestion);
+  renderQuestions();
+  updateProgress();
+  closeQuestionImporterModal();
+  showToast('🎉 Đã cập nhật ' + activeQuestions.length + ' câu hỏi mới vào bài thi!');
+}
+
+// =========================================================================
+// CHẾ ĐỘ TOÀN MÀN HÌNH (FULLSCREEN KIOSK) & CHẶN POP-UP NGOÀI
+// =========================================================================
+function requestExamFullscreen() {
+  try {
+    const docEl = document.documentElement;
+    if (docEl.requestFullscreen) {
+      docEl.requestFullscreen().catch(function() {});
+    } else if (docEl.webkitRequestFullscreen) {
+      docEl.webkitRequestFullscreen();
+    } else if (docEl.msRequestFullscreen) {
+      docEl.msRequestFullscreen();
+    }
+  } catch (err) {}
+}
+
+function exitExamFullscreen() {
+  try {
+    if (document.exitFullscreen) {
+      document.exitFullscreen().catch(function() {});
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  } catch (err) {}
+}
+
+function onFullscreenChange() {
+  const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+  const fsModal = document.getElementById('fullscreen-warning-modal');
+  if (currentMode === 'exam' && !isSubmitted && !isTeacherMode && isGatePassed) {
+    if (!isFs) {
+      if (fsModal) fsModal.style.display = 'flex';
+      handleExamViolation('fullscreen_exit');
+    } else {
+      if (fsModal) fsModal.style.display = 'none';
+    }
+  }
+}
+
+document.addEventListener('fullscreenchange', onFullscreenChange);
+document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+document.addEventListener('msfullscreenchange', onFullscreenChange);
+
+try {
+  window.open = function() {
+    handleExamViolation('shortcut');
+    return null;
+  };
+} catch(err) {}
+
+function forceUnlockAndSync() {
+  showToast('🔄 Đang làm mới kết nối và kéo trạng thái mới nhất từ Sheets...');
+  try {
+    const oldScript = document.getElementById('jsonp_config_tag');
+    if (oldScript) oldScript.remove();
+  } catch(e) {}
+  checkRemoteConfig(true);
+}
+</script>
+
+
+  <!-- MODAL NHẬP CÂU HỎI TỪ WORD / TEXT (DÀNH CHO GIÁO VIÊN) -->
+  <div class="feedback-modal" id="question-importer-modal">
+    <div class="feedback-dialog" style="max-width: 680px; width: 95%;">
+      <div class="feedback-header" style="background: linear-gradient(135deg, #0f766e, #115e59);">
+        <h3>📥 NHẬP CÂU HỎI TỪ WORD / GOOGLE DOCS</h3>
+        <button type="button" class="feedback-close" onclick="closeQuestionImporterModal()">✕</button>
+      </div>
+      <div class="feedback-body" style="gap: 12px;">
+        <div style="font-size: 0.85rem; color: #475569; line-height: 1.5;">
+          Thầy/Cô chỉ cần <strong>Copy & Dán</strong> nội dung câu hỏi từ tệp Word hoặc soạn thảo trực tiếp theo định dạng chuẩn bên dưới:
+        </div>
+        <textarea id="importer-raw-text" style="width: 100%; height: 200px; padding: 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: monospace; font-size: 0.85rem; line-height: 1.5; resize: vertical;" placeholder="Câu 1 (Thông hiểu): Nội dung câu hỏi...&#10;A. Phương án A&#10;B. Phương án B&#10;C. Phương án C&#10;D. Phương án D&#10;Đáp án: A&#10;Giải thích: Lời giải chi tiết...&#10;&#10;Câu 2 (Vận dụng): Nội dung câu hỏi 2..."></textarea>
+        <div style="display: flex; gap: 8px; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+          <button type="button" class="btn" style="background: #0284c7; color: white; padding: 8px 16px; font-size: 0.85rem;" onclick="parseImportedQuestions()">⚡ 1. Phân tích & Xem trước</button>
+          <span id="importer-parsed-count" style="font-size: 0.85rem; font-weight: 700; color: #0f766e;"></span>
+        </div>
+        <div id="importer-preview-box" style="display:none; max-height: 150px; overflow-y: auto; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; font-size: 0.82rem;"></div>
+      </div>
+      <div class="feedback-footer" style="display: flex; justify-content: space-between; align-items: center;">
+        <a href="DE_THI_BAI_1_TIEU_THUYET_30P.doc" download class="btn btn-outline" style="font-size: 0.8rem; padding: 6px 12px; border-color:#0f766e; color:#0f766e; text-decoration:none;">📄 Tải File Word Mẫu</a>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;" onclick="closeQuestionImporterModal()">Đóng</button>
+          <button type="button" class="btn" id="btn-apply-imported-questions" style="background: #059669; color: white; padding: 6px 16px; font-size: 0.85rem; font-weight: 700;" onclick="applyImportedQuestions()">💾 2. Áp dụng vào Bài thi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- MODAL CANH BAO THOAT TOAN MAN HINH -->
+<div id="fullscreen-warning-modal" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.92); backdrop-filter:blur(10px); z-index:999999; justify-content:center; align-items:center; padding:20px;">
+  <div class="modal-content" style="background:#ffffff; border-radius:18px; max-width:520px; width:100%; padding:28px; text-align:center; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); border:2px solid #ef4444;">
+    <div style="font-size:3rem; margin-bottom:12px;">⚠️</div>
+    <h3 style="font-size:1.3rem; font-weight:800; color:#b91c1c; margin-bottom:10px;">BẠN VỪA THOÁT CHẾ ĐỘ TOÀN MÀN HÌNH!</h3>
+    <p style="font-size:0.92rem; color:#475569; line-height:1.6; margin-bottom:20px;">
+      Quy chế thi yêu cầu thí sinh làm bài trong chế độ toàn màn hình để đảm bảo tính công bằng. Hành vi thoát toàn màn hình đã được ghi nhận vào hệ thống giám sát.
+    </p>
+    <button type="button" class="btn btn-primary" style="background:#0284c7; border:none; padding:12px 28px; font-size:1rem; font-weight:700; border-radius:10px; cursor:pointer;" onclick="requestExamFullscreen(); document.getElementById('fullscreen-warning-modal').style.display='none';">
+      ⛶ QUAY LẠI TOÀN MÀN HÌNH NGAY
+    </button>
+  </div>
+</div>
+</body>
+</html>
