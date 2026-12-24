@@ -1,8 +1,8 @@
 /**
  * =========================================================================
  * CẦU NỐI XÁC THỰC SSO 2 CHIỀU & NẠP DANH SÁCH AN TOÀN (PHIÊN BẢN 2.0)
- * Liên kết trực tiếp giữa Hệ thống Ôn tập Ngữ văn 12 (nguvan12)
- * và Hệ thống Sổ Điểm & Đánh Giá (so-diem-12 v2.1)
+ * Liên kết trực tiếp giữa Góc Tự Học, Ôn Tập Ngữ Văn 12 (nguvan12)
+ * và Nhật Kí Đánh Giá Thường Xuyên (so-diem-12 v2.2)
  * -------------------------------------------------------------------------
  * 1. Xác thực chữ ký Google id_token + Mã phiên HMAC-SHA256 từ máy chủ so-diem-12.
  * 2. Đăng nhập Google trực tiếp ở BẤT KỲ ứng dụng nào (nguvan12 hoặc so-diem-12)
@@ -305,7 +305,7 @@
       } else if (attemptsLeft > 0) {
         setTimeout(function () { tryRender(attemptsLeft - 1); }, 350);
       } else {
-        containerEl.innerHTML = '<a href="' + SSO_CONFIG.soDiemAppUrl + '" style="padding:7px 14px;background:#2563eb;color:#fff;border-radius:999px;font-size:0.8rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">🔐 Đăng nhập Google tại Sổ Điểm</a>';
+        containerEl.innerHTML = '<a href="' + SSO_CONFIG.soDiemAppUrl + '" style="padding:7px 14px;background:#2563eb;color:#fff;border-radius:999px;font-size:0.8rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">🔐 Đăng nhập Google tại Nhật Kí Đánh Giá</a>';
       }
     }
 

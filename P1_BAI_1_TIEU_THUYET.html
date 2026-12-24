@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="sso-bridge.js"></script>
-  <title>HỆ THỐNG ĐÁNH GIÁ NĂNG LỰC NGỮ VĂN 12 - BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT</title>
+  <title>GÓC TỰ HỌC, ÔN TẬP NGỮ VĂN 12 - BÀI 1: KHẢ NĂNG LỚN LAO CỦA TIỂU THUYẾT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -1045,13 +1045,13 @@
         </h2>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <a href="https://duyban86-svg.github.io/so-diem-12/" target="_blank" class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem; border-color:#6366f1; color:#4f46e5; background:#eef2ff; text-decoration:none; font-weight:700;">
-            📊 Sổ Điểm / Xác Thực Google
+            📊 Nhật Kí Đánh Giá / Xác Thực Google
           </a>
           <span class="badge" id="student-gate-badge" style="background:#fee2e2; color:#991b1b; font-weight:700; font-size:0.8rem; padding:4px 10px;">🔴 Chưa chọn thí sinh</span>
         </div>
       </div>
       <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
-        Học sinh vui lòng chọn đúng <strong>Lớp</strong> và <strong>Họ và tên</strong> (hoặc đã đăng nhập Google tại Sổ Điểm để hệ thống tự động nhận diện và khóa danh tính).
+        Học sinh vui lòng chọn đúng <strong>Lớp</strong> và <strong>Họ và tên</strong> (hoặc đã đăng nhập Google tại Nhật kí đánh giá để hệ thống tự động nhận diện và khóa danh tính).
       </p>
       
       <div class="info-grid">
@@ -1074,7 +1074,7 @@
         </div>
 
         <div class="input-group">
-          <label for="student-id">SỐ THỨ TỰ TRONG SỔ ĐIỂM</label>
+          <label for="student-id">SỐ THỨ TỰ TRONG LỚP</label>
           <input type="text" id="student-id" class="input-control" placeholder="STT" readonly style="background: #f1f5f9; font-weight:700; color:var(--primary);">
         </div>
       </div>
@@ -2781,7 +2781,7 @@ async function checkGoogleAuthBridge() {
 
       // 3. Đã đăng nhập Google nhưng chưa liên kết tên lớp
       if (verifiedText) {
-        verifiedText.innerHTML = '⚠️ Bạn đã đăng nhập Google nhưng chưa liên kết Lớp &amp; Họ tên. <a href="' + esc(SSOBridge.config.soDiemAppUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:700;text-decoration:underline;">Bấm vào đây để liên kết danh tính tại Sổ Điểm (1 lần duy nhất)</a> rồi tải lại trang.';
+        verifiedText.innerHTML = '⚠️ Bạn đã đăng nhập Google nhưng chưa liên kết Lớp &amp; Họ tên. <a href="' + esc(SSOBridge.config.soDiemAppUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:700;text-decoration:underline;">Bấm vào đây để liên kết danh tính tại Nhật Kí Đánh Giá (1 lần duy nhất)</a> rồi tải lại trang.';
       }
       return;
     }
@@ -2798,7 +2798,7 @@ async function checkGoogleAuthBridge() {
       studentEl.disabled = true;
     }
     if (verifiedText) {
-      verifiedText.innerHTML = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>🔐 <strong>Vui lòng đăng nhập Google</strong> để tự động nhận diện Lớp &amp; Họ tên (dùng chung với Sổ Điểm):</span><span id="exam-inline-google-btn" style="display:inline-flex;"></span></div>';
+      verifiedText.innerHTML = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>🔐 <strong>Vui lòng đăng nhập Google</strong> để tự động nhận diện Lớp &amp; Họ tên (dùng chung với Nhật Kí Đánh Giá):</span><span id="exam-inline-google-btn" style="display:inline-flex;"></span></div>';
       const inlineBtn = document.getElementById('exam-inline-google-btn');
       SSOBridge.renderGoogleSignInButton(inlineBtn, function () {
         checkGoogleAuthBridge();
@@ -3069,7 +3069,7 @@ async function promptMasterPin() {
     enableTeacherMode('google_sso');
     return;
   }
-  alert('🔒 Chế độ Giáo viên đã nâng cấp bảo mật (v2.0):\n\nVui lòng đăng nhập bằng tài khoản Google Giáo viên chính thức (ngay trên thanh xác thực của trang hoặc tại Cổng Ôn tập / Sổ điểm) để kích hoạt toàn quyền!');
+  alert('🔒 Chế độ Giáo viên đã nâng cấp bảo mật (v2.0):\n\nVui lòng đăng nhập bằng tài khoản Google Giáo viên chính thức (ngay trên thanh xác thực của trang hoặc tại Góc Tự Học / Nhật kí đánh giá) để kích hoạt toàn quyền!');
 }
 
 function enableTeacherMode(source) {
@@ -4157,7 +4157,7 @@ function syncScoreToGoogleSheets(payload) {
     if (syncBox) {
       syncBox.className = 'sync-box success';
       syncTitle.textContent = '✅ ĐÃ GỬI BÀI VÀO GOOGLE SHEETS THÀNH CÔNG!';
-      syncDesc.textContent = 'Kết quả bài thi của em ' + payload.studentName + ' (Lớp ' + payload.className + ') đã được ghi nhận vào sổ điểm.';
+      syncDesc.textContent = 'Kết quả bài thi của em ' + payload.studentName + ' (Lớp ' + payload.className + ') đã được ghi nhận vào Nhật kí đánh giá.';
     }
     showToast('✅ Đồng bộ điểm lên Google Sheets thành công!');
   }
